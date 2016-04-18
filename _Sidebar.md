@@ -2,7 +2,7 @@
 
 API Reference
 
-* [Bit7zLibrary](https://github.com/rikyoz/bit7z/wiki/Bit7zLibrary-Class)
-* [BitCompressor](https://github.com/rikyoz/bit7z/wiki/BitCompressor-Class)
-* [BitExtractor](https://github.com/rikyoz/bit7z/wiki/BitExtractor-Class)
+&nbsp;&nbsp;&nbsp;&nbsp;[Bit7zLibrary](https://github.com/rikyoz/bit7z/wiki/Bit7zLibrary-Class)
+&nbsp;&nbsp;&nbsp;&nbsp;[BitCompressor](https://github.com/rikyoz/bit7z/wiki/BitCompressor-Class)
+&nbsp;&nbsp;&nbsp;&nbsp;[BitExtractor](https://github.com/rikyoz/bit7z/wiki/BitExtractor-Class)
 
