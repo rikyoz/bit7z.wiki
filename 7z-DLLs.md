@@ -9,3 +9,5 @@ The following table shows the features supported by each dll of the 7z SDK
 | 7zxr.dll |                   | **&#10003;** (7z) |                             |                        |                     |
 
 ## How to build the DLLs
+
+TODO
