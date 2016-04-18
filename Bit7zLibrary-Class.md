@@ -1,26 +1,31 @@
-The Bit7zLibrary class allows the access to the basic functionalities provided by the 7z DLLs.
+# Bit7zLibrary class
 
-    #include "bitformat.hpp"
+The Bit7zLibrary class allows the access to the basic functionalities provided by the 7z DLLs. 
+
+~~~~{.cpp}
+#include "bit7zlibrary.hpp"
+~~~~
 
 ## List of all members
 
 ### Public Members
-|             | Name                                                                                                |
-|------------:|-----------------------------------------------------------------------------------------------------|
-|             | [Bit7zLibrary]()( const std::wstring& dll_path = DEFAULT_DLL )                                      |
-| virtual     | [~Bit7zLibrary]()()                                                                                 |
-| void        | [createArchiveObject]()( const GUID* format_ID, const GUID* interface_ID, void** out_object ) const |
+| Return type | Name     |
+|------------:|----------|
+|  | [Bit7zLibrary](#bit7zlibraryconst-std::wstring-dll_pathdefault_dll)( const std::wstring &dll_path=DEFAULT_DLL ) |
+|  | [~Bit7zLibrary](#virtual-~bit7zlibrary)(  ) |
+| void | [createArchiveObject](#void-createarchiveobjectconst-guid-format_id-const-guid-interface_id-void-out_object-const)( const GUID *format_ID, const GUID *interface_ID, void **out_object ) const  |
 
 ## Member Function Documentation
 
-#### Bit7zLibrary::Bit7zLibrary( const [std::wstring](http://www.cplusplus.com/reference/string/wstring/)& dll_path )
-Constructs a Bit7zLibrary object using the path of the wanted 7zip DLL.
-By default, it searches a 7z.dll in the same path of the application.
+#### Bit7zLibrary( const std::[**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &dll_path=DEFAULT_DLL )
+Constructs a Bit7zLibrary object using the path of the wanted 7zip DLL. 
 
 <br/>
-#### Bit7zLibrary::~Bit7zLibrary()
-Destroys the object.
+#### virtual ~Bit7zLibrary(  )
+Destructs the Bit7zLibrary object, freeing the loaded dynamic-link library (DLL) module. 
 
 <br/>
-#### void Bit7zLibrary::createArchiveObject( const GUID* format_ID, const GUID* interface_ID, void** out_object ) const
+#### void createArchiveObject( const GUID *format_ID, const GUID *interface_ID, void **out_object ) const 
+Initiates the object needed to create a new archive or use an old one. 
 
+<br/>
