@@ -1,6 +1,7 @@
 ## bit7z
 
 - [[Home]] 
+- [[7z DLLs]]
 
 ###[[API Reference]]
 - [[Bit7zLibrary Class]]
