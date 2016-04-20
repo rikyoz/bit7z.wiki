@@ -11,7 +11,7 @@
     - [[7z DLLs]]
 
 ###[[API Reference]]
-####classes
+_classes_
 - [[Bit7zLibrary]]
 - [[BitCompressor]]
 - [[BitException]]
@@ -21,4 +21,6 @@
 - [[BitMemCompressor]]
 - [[BitMemExtractor]]
 
-####namespaces
+_namespaces_
+
+TODO
