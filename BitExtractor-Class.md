@@ -29,7 +29,7 @@ The Bit7zLibrary parameter is needed in order to have access to the functionalit
 Returns the archive format used by the extractor 
 
 <br/>
-#### void setPassword( const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &password )
+#### void setPassword( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &password )
 Sets up a password to be used to open the archives.
 
 When setting a password, the opened archive will be decrypted using the default cryptographic method of the input format.
@@ -37,11 +37,11 @@ When setting a password, the opened archive will be decrypted using the default 
 **Note:** Calling setPassword when the input archive is not encrypted does not have effect on the extraction process.
 
 <br/>
-#### void extract( const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &in_file, const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &out_dir=L"" ) const 
+#### void extract( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &in_file, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &out_dir=L"" ) const 
 Extracts the given archive into the choosen directory.
 
 <br/>
-#### void extract( const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &in_file, [**vector**](http://www.cplusplus.com/reference/vector/vector/)< byte_t > &out_buffer, unsigned int index=0 )
+#### void extract( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &in_file, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &out_buffer, unsigned int index=0 )
 Extracts the given archive into the output buffer.
 
 <br/>

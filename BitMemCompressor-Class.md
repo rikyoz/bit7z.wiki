@@ -32,7 +32,7 @@ The Bit7zLibrary parameter is needed in order to have access to the functionalit
 Returns The archive format used by the compressor 
 
 <br/>
-#### void setPassword( const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &password, bool crypt_headers=false )
+#### void setPassword( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &password, bool crypt_headers=false )
 Sets up a password for the output archive.
 
 When setting a password, the produced archive will be encrypted using the default cryptographic method of the output format. If the format is 7z and the option "crypt_headers" is set to true, also the headers of the archive will be encrypted, resulting in a password request everytime the output file will be opened.
@@ -50,11 +50,11 @@ Sets whether to use solid compression or not.
 **Note:** Setting the solid compression mode to true has effect only when using the 7z format.
 
 <br/>
-#### void compress( const [**vector**](http://www.cplusplus.com/reference/vector/vector/)< byte_t > &in_buffer, const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &out_archive, [**wstring**](http://www.cplusplus.com/reference/string/wstring/) in_buffer_name=L"" ) const 
+#### void compress( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &in_buffer, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &out_archive, <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> in_buffer_name=L"" ) const 
 Compresses the given buffer to an archive on the filesystem.
 
 <br/>
-#### void compress( const [**vector**](http://www.cplusplus.com/reference/vector/vector/)< byte_t > &in_buffer, [**vector**](http://www.cplusplus.com/reference/vector/vector/)< byte_t > &out_buffer, [**wstring**](http://www.cplusplus.com/reference/string/wstring/) in_buffer_name=L"" ) const 
+#### void compress( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &in_buffer, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &out_buffer, <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> in_buffer_name=L"" ) const 
 Compresses the given input buffer to the output buffer.
 
 **Note:** If the format of the output archive doesn't support in memory compression, a 
