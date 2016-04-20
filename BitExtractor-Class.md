@@ -19,13 +19,13 @@ The BitExtractor class allows to extract the content of various file archives.
 
 ## Member Function Documentation
 
-#### [BitExtractor]( /BitExtractor-Class )( const [Bit7zLibrary]( /Bit7zLibrary-Class ) &lib, const [BitInFormat]( /BitInFormat-Class ) &format )
+#### [BitExtractor](./BitExtractor-Class)( const [Bit7zLibrary](./Bit7zLibrary-Class) &lib, const [BitInFormat](./BitInFormat-Class) &format )
 Constructs a BitExtractor object.
 
 The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitInFormat is required in order to know the format of the input archive.
 
 <br/>
-#### [BitInFormat]( /BitInFormat-Class ) extractionFormat(  )
+#### [BitInFormat](./BitInFormat-Class) extractionFormat(  )
 Returns the archive format used by the extractor 
 
 <br/>
