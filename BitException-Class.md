@@ -6,7 +6,7 @@ The BitException class represents a generic exception thrown from the bit7z clas
 #include "bitexception.hpp"
 ~~~~
 
-**inherits from [**runtime_error**](http://www.cplusplus.com/reference/stdexcept/runtime_error/)**
+**inherits from runtime_error**
 
 ## List of all members
 

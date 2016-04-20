@@ -26,7 +26,7 @@ Usually, the user of the library should not create new formats and, instead, use
 
 ## Member Function Documentation
 
-#### [BitInOutFormat](./BitInOutFormat-Class)( unsigned char value, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &ext, bit[**set**]( http://www.cplusplus.com/reference/set/set/ )< FEATURES_COUNT > features )
+#### [BitInOutFormat](./BitInOutFormat-Class)( unsigned char value, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &ext, [**bitset**]( http://www.cplusplus.com/reference/bitset/bitset/ )< FEATURES_COUNT > features )
 BitInOutFormat.
 
 <br/>
@@ -34,7 +34,7 @@ BitInOutFormat.
 extension
 
 <br/>
-#### const bit[**set**]( http://www.cplusplus.com/reference/set/set/ )< FEATURES_COUNT > features(  ) const 
+#### const [**bitset**]( http://www.cplusplus.com/reference/bitset/bitset/ )< FEATURES_COUNT > features(  ) const 
 Retrieves the bitset of the features supported by the format.
 
 Returns the bitset of the features supported by the format 
