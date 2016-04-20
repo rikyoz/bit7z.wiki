@@ -13,16 +13,16 @@ The BitException class represents a generic exception thrown from the bit7z clas
 ### Public Members
 | Return type | Name     |
 |------------:|----------|
-|  | [BitException](#bitexceptionconst-string-message)( const string &message ) |
-|  | [BitException](#bitexceptionconst-wstring-message)( const wstring &message ) |
+|  | [BitException](#bitexception-const-string-message-)( const string &message ) |
+|  | [BitException](#bitexception-const-wstring-message-)( const wstring &message ) |
 
 ## Member Function Documentation
 
-#### [BitException](./BitException-Class)( const [**string**]( http://www.cplusplus.com/reference/string/string/ ) &message )
+#### [BitException](./BitException-Class)( const [**string**](http://www.cplusplus.com/reference/string/string/) &message )
 Constructs a BitException object with the given message.
 
 <br/>
-#### [BitException](./BitException-Class)( const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &message )
+#### [BitException](./BitException-Class)( const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &message )
 Constructs a BitException object with the given message.
 
 **Note:** the wstring argument is converted into a string and then passed to the base class constructor

@@ -13,11 +13,11 @@ Usually, the user of the library should not create new formats and, instead, use
 ### Public Members
 | Return type | Name     |
 |------------:|----------|
-|  | [BitInFormat](#bitinformatunsigned-char-value)( unsigned char value ) |
-| int | [value](#int-value-const)(  ) const  |
-| const GUID | [guid](#const-guid-guid-const)(  ) const  |
-| bool | [operator==](#bool-operatorbitinformat-const-other-const)( BitInFormat const &other ) const  |
-| bool | [operator!=](#bool-operator!bitinformat-const-other-const)( BitInFormat const &other ) const  |
+|  | [BitInFormat](#bitinformat-unsigned-char-value-)( unsigned char value ) |
+| int | [value](#int-value-const)() const  |
+| const GUID | [guid](#const-guid-guid-const)() const  |
+| bool | [operator==](#bool-operator-bitinformat-const-other--const)( BitInFormat const &other ) const  |
+| bool | [operator!=](#bool-operator!-bitinformat-const-other--const)( BitInFormat const &other ) const  |
 
 ## Member Function Documentation
 

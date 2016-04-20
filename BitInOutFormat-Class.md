@@ -15,26 +15,26 @@ Usually, the user of the library should not create new formats and, instead, use
 ### Public Members
 | Return type | Name     |
 |------------:|----------|
-|  | [BitInOutFormat](#bitinoutformatunsigned-char-value-const-wstring-ext-bitset-features_count--features)( unsigned char value, const wstring &ext, bitset< FEATURES_COUNT > features ) |
-| const wstring & | [extension](#const-wstring-extension-const)(  ) const  |
-| const bitset< FEATURES_COUNT > | [features](#const-bitset-features_count--features-const)(  ) const  |
-| bool | [hasFeature](#bool-hasfeatureformatfeatures-feature-const)( FormatFeatures feature ) const  |
-| int | [value](#int-value-const)(  ) const  |
-| const GUID | [guid](#const-guid-guid-const)(  ) const  |
-| bool | [operator==](#bool-operatorbitinformat-const-other-const)( BitInFormat const &other ) const  |
-| bool | [operator!=](#bool-operator!bitinformat-const-other-const)( BitInFormat const &other ) const  |
+|  | [BitInOutFormat](#bitinoutformat-unsigned-char-value-const-wstring-ext-bitset-features_count--features-)( unsigned char value, const wstring &ext, bitset< FEATURES_COUNT > features ) |
+| const wstring & | [extension](#const-wstring-extension-const)() const  |
+| const bitset< FEATURES_COUNT > | [features](#const-bitset-features_count--features-const)() const  |
+| bool | [hasFeature](#bool-hasfeature-formatfeatures-feature--const)( FormatFeatures feature ) const  |
+| int | [value](#int-value-const)() const  |
+| const GUID | [guid](#const-guid-guid-const)() const  |
+| bool | [operator==](#bool-operator-bitinformat-const-other--const)( BitInFormat const &other ) const  |
+| bool | [operator!=](#bool-operator!-bitinformat-const-other--const)( BitInFormat const &other ) const  |
 
 ## Member Function Documentation
 
-#### [BitInOutFormat](./BitInOutFormat-Class)( unsigned char value, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &ext, [**bitset**]( http://www.cplusplus.com/reference/bitset/bitset/ )< FEATURES_COUNT > features )
+#### [BitInOutFormat](./BitInOutFormat-Class)( unsigned char value, const [**wstring**](http://www.cplusplus.com/reference/string/wstring/) &ext, [**bitset**](http://www.cplusplus.com/reference/bitset/bitset/)< FEATURES_COUNT > features )
 BitInOutFormat.
 
 <br/>
-#### const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ )& extension() const 
+#### const [**wstring**](http://www.cplusplus.com/reference/string/wstring/)& extension() const 
 extension
 
 <br/>
-#### const [**bitset**]( http://www.cplusplus.com/reference/bitset/bitset/ )< FEATURES_COUNT > features() const 
+#### const [**bitset**](http://www.cplusplus.com/reference/bitset/bitset/)< FEATURES_COUNT > features() const 
 Retrieves the bitset of the features supported by the format.
 
 Returns the bitset of the features supported by the format 

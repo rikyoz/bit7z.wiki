@@ -11,13 +11,13 @@ The Bit7zLibrary class allows the access to the basic functionalities provided b
 ### Public Members
 | Return type | Name     |
 |------------:|----------|
-|  | [Bit7zLibrary](#bit7zlibraryconst-std::wstring-dll_pathdefault_dll)( const std::wstring &dll_path=DEFAULT_DLL ) |
-|  | [~Bit7zLibrary](#virtual-bit7zlibrary)(  ) |
-| void | [createArchiveObject](#void-createarchiveobjectconst-guid-format_id-const-guid-interface_id-void-out_object-const)( const GUID *format_ID, const GUID *interface_ID, void **out_object ) const  |
+|  | [Bit7zLibrary](#bit7zlibrary-const-stdwstring-dll_pathdefault_dll-)( const std::wstring &dll_path=DEFAULT_DLL ) |
+|  | [~Bit7zLibrary](#virtual-bit7zlibrary)() |
+| void | [createArchiveObject](#void-createarchiveobject-const-guid-format_id-const-guid-interface_id-void-out_object--const)( const GUID *format_ID, const GUID *interface_ID, void **out_object ) const  |
 
 ## Member Function Documentation
 
-#### [Bit7zLibrary](./Bit7zLibrary-Class)( const std::[**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &dll_path=DEFAULT_DLL )
+#### [Bit7zLibrary](./Bit7zLibrary-Class)( const std::[**wstring**](http://www.cplusplus.com/reference/string/wstring/) &dll_path=DEFAULT_DLL )
 Constructs a Bit7zLibrary object using the path of the wanted 7zip DLL.
 
 By default, it searches a 7z.dll in the same path of the application.
