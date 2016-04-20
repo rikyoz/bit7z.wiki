@@ -13,7 +13,7 @@ It let decide various properties of the produced archive file, such as the passw
 | Return type | Name     |
 |------------:|----------|
 |  | [BitMemCompressor](#bitmemcompressorbit7zlibrary-const-lib-bitinoutformat-const-format)( Bit7zLibrary const &lib, BitInOutFormat const &format ) |
-|  | [compressionFormat](#bitinoutformat-compressionformat)(  ) |
+| BitInOutFormat | [compressionFormat](#bitinoutformat-compressionformat)(  ) |
 | void | [setPassword](#void-setpasswordconst-wstring-password-bool-crypt_headersfalse)( const wstring &password, bool crypt_headers=false ) |
 | void | [setCompressionLevel](#void-setcompressionlevelbitcompressionlevel-compression_level)( BitCompressionLevel compression_level ) |
 | void | [setSolidMode](#void-setsolidmodebool-solid_mode)( bool solid_mode ) |
@@ -22,27 +22,41 @@ It let decide various properties of the produced archive file, such as the passw
 
 ## Member Function Documentation
 
-#### BitMemCompressor( Bit7zLibrary const &lib, BitInOutFormat const &format )
-Constructs a BitMemCompressor object. 
+#### [BitMemCompressor]( /BitMemCompressor-Class )( [Bit7zLibrary]( /Bit7zLibrary-Class ) const &lib, [BitInOutFormat]( /BitInOutFormat-Class ) const &format )
+Constructs a BitMemCompressor object.
+
+The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitOutFormat is required in order to know the format of the output archive.
+
+<br/>
+#### [BitInOutFormat]( /BitInOutFormat-Class ) compressionFormat(  )
+Returns The archive format used by the compressor 
 
 <br/>
 #### void setPassword( const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &password, bool crypt_headers=false )
-Sets up a password for the output archive. 
+Sets up a password for the output archive.
+
+When setting a password, the produced archive will be encrypted using the default cryptographic method of the output format. If the format is 7z and the option "crypt_headers" is set to true, also the headers of the archive will be encrypted, resulting in a password request everytime the output file will be opened.
+
+**Note:** Calling setPassword when the output format doesn't support archive encryption (e.g. GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions and it has no effects on compression operations).
 
 <br/>
 #### void setCompressionLevel( BitCompressionLevel compression_level )
-Sets the compression level to use when creating an archive. 
+Sets the compression level to use when creating an archive.
 
 <br/>
 #### void setSolidMode( bool solid_mode )
-Sets whether to use solid compression or not. 
+Sets whether to use solid compression or not.
+
+**Note:** Setting the solid compression mode to true has effect only when using the 7z format.
 
 <br/>
 #### void compress( const [**vector**]( http://www.cplusplus.com/reference/vector/vector/ )< byte_t > &in_buffer, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &out_archive, [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) in_buffer_name=L"" ) const 
-Compresses the given buffer to an archive on the filesystem. 
+Compresses the given buffer to an archive on the filesystem.
 
 <br/>
 #### void compress( const [**vector**]( http://www.cplusplus.com/reference/vector/vector/ )< byte_t > &in_buffer, [**vector**]( http://www.cplusplus.com/reference/vector/vector/ )< byte_t > &out_buffer, [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) in_buffer_name=L"" ) const 
-Compresses the given input buffer to the output buffer. 
+Compresses the given input buffer to the output buffer.
+
+**Note:** If the format of the output archive doesn't support in memory compression, a 
 
 <br/>

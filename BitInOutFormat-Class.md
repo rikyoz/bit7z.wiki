@@ -1,25 +1,64 @@
 # BitInOutFormat class
 
-The BitInOutFormat class specifies the formats available for creating new archives and extract old ones. 
+The BitInOutFormat class specifies a format available for creating new archives and extract old ones. 
+Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace 
+
 
 ~~~~{.cpp}
 #include "bitformat.hpp"
 ~~~~
 
-**inherits from BitInFormat**
+**inherits from [BitInFormat](/BitInFormat-Class)**
 
 ## List of all members
 
 ### Public Members
 | Return type | Name     |
 |------------:|----------|
+|  | [BitInOutFormat](#bitinoutformatunsigned-char-value-const-wstring-ext-bitset-features_count--features)( unsigned char value, const wstring &ext, bitset< FEATURES_COUNT > features ) |
 | const wstring & | [extension](#const-wstring-extension-const)(  ) const  |
 | const bitset< FEATURES_COUNT > | [features](#const-bitset-features_count--features-const)(  ) const  |
 | bool | [hasFeature](#bool-hasfeatureformatfeatures-feature-const)( FormatFeatures feature ) const  |
 | int | [value](#int-value-const)(  ) const  |
+| const GUID | [guid](#const-guid-guid-const)(  ) const  |
 | bool | [operator==](#bool-operatorbitinformat-const-other-const)( BitInFormat const &other ) const  |
 | bool | [operator!=](#bool-operator!bitinformat-const-other-const)( BitInFormat const &other ) const  |
-| const GUID | [guid](#const-guid-guid-const)(  ) const  |
 
 ## Member Function Documentation
 
+#### [BitInOutFormat]( /BitInOutFormat-Class )( unsigned char value, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &ext, bit[**set**]( http://www.cplusplus.com/reference/set/set/ )< FEATURES_COUNT > features )
+BitInOutFormat.
+
+<br/>
+#### const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ )& extension(  ) const 
+extension
+
+<br/>
+#### const bit[**set**]( http://www.cplusplus.com/reference/set/set/ )< FEATURES_COUNT > features(  ) const 
+Retrieves the bitset of the features supported by the format.
+
+Returns the bitset of the features supported by the format 
+
+<br/>
+#### bool hasFeature( FormatFeatures feature ) const 
+Checks if the format has a specific feature (see FormatFeatures enum)
+
+Returns true if the format has the feature, false otherwise 
+
+<br/>
+#### int value(  ) const 
+value
+
+<br/>
+#### const GUID guid(  ) const 
+guid
+
+<br/>
+#### bool operator==( [BitInFormat]( /BitInFormat-Class ) const &other ) const 
+operator ==
+
+<br/>
+#### bool operator!=( [BitInFormat]( /BitInFormat-Class ) const &other ) const 
+operator !=
+
+<br/>

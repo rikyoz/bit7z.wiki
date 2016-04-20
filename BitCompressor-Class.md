@@ -13,7 +13,7 @@ It let decide various properties of the produced archive file, such as the passw
 | Return type | Name     |
 |------------:|----------|
 |  | [BitCompressor](#bitcompressorconst-bit7zlibrary-lib-const-bitinoutformat-format)( const Bit7zLibrary &lib, const BitInOutFormat &format ) |
-| const  | [compressionFormat](#const-bitinoutformat-compressionformat)(  ) |
+| const BitInOutFormat & | [compressionFormat](#const-bitinoutformat-compressionformat)(  ) |
 | void | [setPassword](#void-setpasswordconst-wstring-password-bool-crypt_headersfalse)( const wstring &password, bool crypt_headers=false ) |
 | void | [setCompressionLevel](#void-setcompressionlevelbitcompressionlevel-compression_level)( BitCompressionLevel compression_level ) |
 | void | [setSolidMode](#void-setsolidmodebool-solid_mode)( bool solid_mode ) |
@@ -26,43 +26,59 @@ It let decide various properties of the produced archive file, such as the passw
 
 ## Member Function Documentation
 
-#### BitCompressor( const Bit7zLibrary &lib, const BitInOutFormat &format )
-Constructs a BitCompressor object. 
+#### [BitCompressor]( /BitCompressor-Class )( const [Bit7zLibrary]( /Bit7zLibrary-Class ) &lib, const [BitInOutFormat]( /BitInOutFormat-Class ) &format )
+Constructs a BitCompressor object.
+
+The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitOutFormat is required in order to know the format of the output archive.
+
+<br/>
+#### const [BitInOutFormat]( /BitInOutFormat-Class )& compressionFormat(  )
+Returns the archive format used by the compressor 
 
 <br/>
 #### void setPassword( const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &password, bool crypt_headers=false )
-Sets up a password for the output archive. 
+Sets up a password for the output archive.
+
+When setting a password, the produced archive will be encrypted using the default cryptographic method of the output format. If the format is 7z and the option "crypt_headers" is set to true, also the headers of the archive will be encrypted, resulting in a password request everytime the output file will be opened.
+
+**Note:** Calling setPassword when the output format doesn't support archive encryption (e.g. GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions and it has no effects on compression operations).
 
 <br/>
 #### void setCompressionLevel( BitCompressionLevel compression_level )
-Sets the compression level to use when creating an archive. 
+Sets the compression level to use when creating an archive.
 
 <br/>
 #### void setSolidMode( bool solid_mode )
-Sets whether to use solid compression or not. 
+Sets whether to use solid compression or not.
+
+**Note:** Setting the solid compression mode to true has effect only when using the 7z format.
 
 <br/>
 #### void compress( const [**vector**]( http://www.cplusplus.com/reference/vector/vector/ )< [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) > &in_paths, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &out_archive ) const 
-Compresses the given files or directories. 
+Compresses the given files or directories.
+
+The items in the first argument must be the relative or absolute paths to files or directories existing on the filesystem.
 
 <br/>
 #### void compressFile( const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &in_file, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &out_archive ) const 
-Compresses a single file. 
+Compresses a single file.
 
 <br/>
 #### void compressFiles( const [**vector**]( http://www.cplusplus.com/reference/vector/vector/ )< [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) > &in_files, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &out_archive ) const 
-Compresses a group of files. 
+Compresses a group of files.
+
+**Note:** Any path to a directory or to a not-existing file will be ignored!
 
 <br/>
 #### void compressFiles( const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &in_dir, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &out_archive, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &filter=L"*", bool recursive=true ) const 
-Compresses the files contained in a directory. 
+Compresses the files contained in a directory.
 
 <br/>
 #### void compressDirectory( const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &in_dir, const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &out_archive, bool recursive=true ) const 
-Compresses an entire directory. 
+Compresses an entire directory.
+
+**Note:** This method is equivalent to compressFiles with filter set to L"*"
 
 <br/>
 #### void compressFile( const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ ) &in_file, [**vector**]( http://www.cplusplus.com/reference/vector/vector/ )< byte_t > &out_buffer ) const 
-Compresses a file to memory buffer. 
-
 <br/>

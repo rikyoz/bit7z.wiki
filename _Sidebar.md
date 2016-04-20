@@ -15,7 +15,6 @@
 - [[BitCompressor Class]]
 - [[BitException Class]]
 - [[BitExtractor Class]]
-- [[BitFormat Class]]
 - [[BitInFormat Class]]
 - [[BitInOutFormat Class]]
 - [[BitMemCompressor Class]]
