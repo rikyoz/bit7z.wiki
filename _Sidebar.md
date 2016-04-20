@@ -22,5 +22,5 @@ _classes_
 - [[BitMemExtractor]]
 
 _namespaces_
-
-TODO
+- [[bit7z]]
+- [[bit7z::BitFormat]]
