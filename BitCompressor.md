@@ -24,13 +24,13 @@ It let decide various properties of the produced archive file, such as the passw
 
 ## Member Function Documentation
 
-#### [BitCompressor](./BitCompressor-Class)( const [Bit7zLibrary](./Bit7zLibrary-Class) &lib, const [BitInOutFormat](./BitInOutFormat-Class) &format )
+#### [BitCompressor](./BitCompressor)( const [Bit7zLibrary](./Bit7zLibrary) &lib, const [BitInOutFormat](./BitInOutFormat) &format )
 Constructs a BitCompressor object.
 
 The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitOutFormat is required in order to know the format of the output archive.
 
 <br/>
-#### const [BitInOutFormat](./BitInOutFormat-Class)& compressionFormat()
+#### const [BitInOutFormat](./BitInOutFormat)& compressionFormat()
 Returns the archive format used by the compressor 
 
 <br/>

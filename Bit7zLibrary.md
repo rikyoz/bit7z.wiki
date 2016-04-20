@@ -15,13 +15,13 @@ The Bit7zLibrary class allows the access to the basic functionalities provided b
 
 ## Member Function Documentation
 
-#### [Bit7zLibrary](./Bit7zLibrary-Class)( const std::<a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &dll_path=DEFAULT_DLL )
+#### [Bit7zLibrary](./Bit7zLibrary)( const std::<a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &dll_path=DEFAULT_DLL )
 Constructs a Bit7zLibrary object using the path of the wanted 7zip DLL.
 
 By default, it searches a 7z.dll in the same path of the application.
 
 <br/>
-#### virtual ~[Bit7zLibrary](./Bit7zLibrary-Class)()
+#### virtual ~[Bit7zLibrary](./Bit7zLibrary)()
 Destructs the Bit7zLibrary object, freeing the loaded dynamic-link library (DLL) module.
 
 <br/>

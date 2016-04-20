@@ -19,7 +19,7 @@ Usually, the user of the library should not create new formats and, instead, use
 
 ## Member Function Documentation
 
-#### [BitInFormat](./BitInFormat-Class)( unsigned char value )
+#### [BitInFormat](./BitInFormat)( unsigned char value )
 Constructs a BitInFormat object with the id value used by the 7z SDK.
 
 <br/>
@@ -31,11 +31,11 @@ value
 guid
 
 <br/>
-#### bool operator==( [BitInFormat](./BitInFormat-Class) const &other ) const 
+#### bool operator==( [BitInFormat](./BitInFormat) const &other ) const 
 operator ==
 
 <br/>
-#### bool operator!=( [BitInFormat](./BitInFormat-Class) const &other ) const 
+#### bool operator!=( [BitInFormat](./BitInFormat) const &other ) const 
 operator !=
 
 <br/>

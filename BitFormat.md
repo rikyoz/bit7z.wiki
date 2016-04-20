@@ -1,0 +1,8 @@
+
+## Types
+
+|             | Name     |
+|------------:|----------|
+
+## Types Documentation
+

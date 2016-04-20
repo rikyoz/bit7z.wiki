@@ -23,4 +23,4 @@ _classes_
 
 _namespaces_
 - [[bit7z]]
-- [[bit7z::BitFormat]]
+	- [[BitFormat]]

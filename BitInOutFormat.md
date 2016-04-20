@@ -6,7 +6,7 @@ Usually, the user of the library should not create new formats and, instead, use
 #include "bitformat.hpp"
 ~~~~
 
-**inherits from [BitInFormat](./BitInFormat-Class)**
+**inherits from [BitInFormat](./BitInFormat)**
 
 ## List of all members
 
@@ -24,7 +24,7 @@ Usually, the user of the library should not create new formats and, instead, use
 
 ## Member Function Documentation
 
-#### [BitInOutFormat](./BitInOutFormat-Class)( unsigned char value, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &ext, <a href="http://www.cplusplus.com/reference/bitset/bitset/" target="_blank">bitset</a>< FEATURES_COUNT > features )
+#### [BitInOutFormat](./BitInOutFormat)( unsigned char value, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &ext, <a href="http://www.cplusplus.com/reference/bitset/bitset/" target="_blank">bitset</a>< FEATURES_COUNT > features )
 BitInOutFormat.
 
 <br/>
@@ -52,11 +52,11 @@ value
 guid
 
 <br/>
-#### bool operator==( [BitInFormat](./BitInFormat-Class) const &other ) const 
+#### bool operator==( [BitInFormat](./BitInFormat) const &other ) const 
 operator ==
 
 <br/>
-#### bool operator!=( [BitInFormat](./BitInFormat-Class) const &other ) const 
+#### bool operator!=( [BitInFormat](./BitInFormat) const &other ) const 
 operator !=
 
 <br/>

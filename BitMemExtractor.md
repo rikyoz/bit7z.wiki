@@ -17,13 +17,13 @@ The BitMemExtractor class allows to extract the content of in-memory archives.
 
 ## Member Function Documentation
 
-#### [BitMemExtractor](./BitMemExtractor-Class)( const [Bit7zLibrary](./Bit7zLibrary-Class) &lib, const [BitInFormat](./BitInFormat-Class) &format )
+#### [BitMemExtractor](./BitMemExtractor)( const [Bit7zLibrary](./Bit7zLibrary) &lib, const [BitInFormat](./BitInFormat) &format )
 Constructs a BitMemExtractor object.
 
 The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitInFormat is required in order to know the format of the input archive.
 
 <br/>
-#### const [BitInFormat](./BitInFormat-Class)& extractionFormat()
+#### const [BitInFormat](./BitInFormat)& extractionFormat()
 Returns the archive format used by the extractor 
 
 <br/>
