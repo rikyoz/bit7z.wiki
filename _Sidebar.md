@@ -11,11 +11,14 @@
     - [[7z DLLs]]
 
 ###[[API Reference]]
-- [[Bit7zLibrary Class]]
-- [[BitCompressor Class]]
-- [[BitException Class]]
-- [[BitExtractor Class]]
-- [[BitInFormat Class]]
-- [[BitInOutFormat Class]]
-- [[BitMemCompressor Class]]
-- [[BitMemExtractor Class]]
+####classes
+- [[Bit7zLibrary]]
+- [[BitCompressor]]
+- [[BitException]]
+- [[BitExtractor]]
+- [[BitInFormat]]
+- [[BitInOutFormat]]
+- [[BitMemCompressor]]
+- [[BitMemExtractor]]
+
+####namespaces

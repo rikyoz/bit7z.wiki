@@ -1,5 +1,3 @@
-# BitInFormat class
-
 The BitInFormat class specifies an extractable archive format. 
 Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace 
 

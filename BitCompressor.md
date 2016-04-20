@@ -1,5 +1,3 @@
-# BitCompressor class
-
 The BitCompressor class allows to compress files and directories. 
 It let decide various properties of the produced archive file, such as the password protection and the compression level desired. 
 

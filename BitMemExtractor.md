@@ -1,5 +1,3 @@
-# BitMemExtractor class
-
 The BitMemExtractor class allows to extract the content of in-memory archives. 
 
 ~~~~{.cpp}
