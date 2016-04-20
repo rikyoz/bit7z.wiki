@@ -12,7 +12,7 @@ The Bit7zLibrary class allows the access to the basic functionalities provided b
 | Return type | Name     |
 |------------:|----------|
 |  | [Bit7zLibrary](#bit7zlibraryconst-std::wstring-dll_pathdefault_dll)( const std::wstring &dll_path=DEFAULT_DLL ) |
-|  | [~Bit7zLibrary](#virtual-~bit7zlibrary)(  ) |
+|  | [~Bit7zLibrary](#virtual-bit7zlibrary)(  ) |
 | void | [createArchiveObject](#void-createarchiveobjectconst-guid-format_id-const-guid-interface_id-void-out_object-const)( const GUID *format_ID, const GUID *interface_ID, void **out_object ) const  |
 
 ## Member Function Documentation
@@ -23,7 +23,7 @@ Constructs a Bit7zLibrary object using the path of the wanted 7zip DLL.
 By default, it searches a 7z.dll in the same path of the application.
 
 <br/>
-#### virtual ~[Bit7zLibrary](./Bit7zLibrary-Class)(  )
+#### virtual ~[Bit7zLibrary](./Bit7zLibrary-Class)()
 Destructs the Bit7zLibrary object, freeing the loaded dynamic-link library (DLL) module.
 
 <br/>

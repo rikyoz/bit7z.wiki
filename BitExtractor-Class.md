@@ -25,7 +25,7 @@ Constructs a BitExtractor object.
 The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitInFormat is required in order to know the format of the input archive.
 
 <br/>
-#### [BitInFormat](./BitInFormat-Class) extractionFormat(  )
+#### [BitInFormat](./BitInFormat-Class) extractionFormat()
 Returns the archive format used by the extractor 
 
 <br/>

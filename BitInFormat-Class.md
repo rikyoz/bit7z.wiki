@@ -25,11 +25,11 @@ Usually, the user of the library should not create new formats and, instead, use
 Constructs a BitInFormat object with the id value used by the 7z SDK.
 
 <br/>
-#### int value(  ) const 
+#### int value() const 
 value
 
 <br/>
-#### const GUID guid(  ) const 
+#### const GUID guid() const 
 guid
 
 <br/>

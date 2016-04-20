@@ -30,11 +30,11 @@ Usually, the user of the library should not create new formats and, instead, use
 BitInOutFormat.
 
 <br/>
-#### const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ )& extension(  ) const 
+#### const [**wstring**]( http://www.cplusplus.com/reference/string/wstring/ )& extension() const 
 extension
 
 <br/>
-#### const [**bitset**]( http://www.cplusplus.com/reference/bitset/bitset/ )< FEATURES_COUNT > features(  ) const 
+#### const [**bitset**]( http://www.cplusplus.com/reference/bitset/bitset/ )< FEATURES_COUNT > features() const 
 Retrieves the bitset of the features supported by the format.
 
 Returns the bitset of the features supported by the format 
@@ -46,11 +46,11 @@ Checks if the format has a specific feature (see FormatFeatures enum)
 Returns true if the format has the feature, false otherwise 
 
 <br/>
-#### int value(  ) const 
+#### int value() const 
 value
 
 <br/>
-#### const GUID guid(  ) const 
+#### const GUID guid() const 
 guid
 
 <br/>
