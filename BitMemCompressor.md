@@ -23,7 +23,7 @@ It let decide various properties of the produced archive file, such as the passw
 #### [BitMemCompressor](./BitMemCompressor)( [Bit7zLibrary](./Bit7zLibrary) const &lib, [BitInOutFormat](./BitInOutFormat) const &format )
 Constructs a BitMemCompressor object.
 
-The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitOutFormat is required in order to know the format of the output archive.
+The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitInOutFormat is required in order to know the format of the output archive.
 
 <br/>
 #### const [BitInOutFormat](./BitInOutFormat)& compressionFormat()
