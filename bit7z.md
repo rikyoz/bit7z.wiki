@@ -5,7 +5,7 @@
 |------------:|----------|
 | enum | [BitCompressionLevel](#enum-bitcompressionlevel) { NONE, FASTEST, FAST, NORMAL, MAX, ULTRA } |
 | enum | [FormatFeatures](#enum-formatfeatures) { MULTIPLE_FILES, SOLID_ARCHIVE, COMPRESSION_LEVEL, ENCRYPTION, HEADER_ENCRYPTION, INMEM_COMPRESSION } |
-| typedef | [byte_t](#typedef-byte_t) {  } |
+| typedef | [byte_t](#typedef-byte_t) |
 
 ## Types Documentation
 
