@@ -35,11 +35,11 @@ When setting a password, the opened archive will be decrypted using the default 
 **Note:** Calling setPassword when the input archive is not encrypted does not have effect on the extraction process.
 
 <br/>
-#### void extract( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &in_buffer, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &out_dir=L"" ) const 
+#### void extract( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &in_buffer, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &out_dir=L"" ) const 
 Extracts the given buffer archive into the choosen directory.
 
 <br/>
-#### void extract( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &in_buffer, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &out_buffer, unsigned int index=0 ) const 
+#### void extract( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &in_buffer, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &out_buffer, unsigned int index=0 ) const 
 Extracts the given buffer archive into the output buffer.
 
 <br/>

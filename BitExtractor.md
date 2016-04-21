@@ -39,7 +39,7 @@ When setting a password, the opened archive will be decrypted using the default 
 Extracts the given archive into the choosen directory.
 
 <br/>
-#### void extract( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &in_file, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &out_buffer, unsigned int index=0 )
+#### void extract( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &in_file, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &out_buffer, unsigned int index=0 )
 Extracts the given archive into the output buffer.
 
 <br/>

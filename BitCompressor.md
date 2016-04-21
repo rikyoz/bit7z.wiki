@@ -42,7 +42,7 @@ When setting a password, the produced archive will be encrypted using the defaul
 **Note:** Calling setPassword when the output format doesn't support archive encryption (e.g. GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions and it has no effects on compression operations).
 
 <br/>
-#### void setCompressionLevel( BitCompressionLevel compression_level )
+#### void setCompressionLevel( [BitCompressionLevel](./bit7z) compression_level )
 Sets the compression level to use when creating an archive.
 
 <br/>
@@ -78,7 +78,7 @@ Compresses an entire directory.
 **Note:** This method is equivalent to compressFiles with filter set to L"*"
 
 <br/>
-#### void compressFile( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &in_file, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< byte_t > &out_buffer ) const 
+#### void compressFile( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &in_file, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &out_buffer ) const 
 Compresses the input file to the output buffer.
 
 **Note:** If the format of the output archive doesn't support in memory compression, a 

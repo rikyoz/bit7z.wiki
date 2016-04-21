@@ -36,7 +36,7 @@ Returns the default file estension of the archive format
 Returns the bitset of the features supported by the format 
 
 <br/>
-#### bool hasFeature( FormatFeatures feature ) const 
+#### bool hasFeature( [FormatFeatures](./bit7z) feature ) const 
 Checks if the format has a specific feature (see FormatFeatures enum)
 
 Returns true if the format has the feature, false otherwise 
