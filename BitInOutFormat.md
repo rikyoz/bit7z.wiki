@@ -25,16 +25,14 @@ Usually, the user of the library should not create new formats and, instead, use
 ## Member Function Documentation
 
 #### [BitInOutFormat](./BitInOutFormat)( unsigned char value, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &ext, <a href="http://www.cplusplus.com/reference/bitset/bitset/" target="_blank">bitset</a>< FEATURES_COUNT > features )
-BitInOutFormat.
+Constructs a BitInOutFormat object with a id value, an extension and a set of supported features.
 
 <br/>
 #### const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a>& extension() const 
-extension
+Returns the default file estension of the archive format 
 
 <br/>
 #### const <a href="http://www.cplusplus.com/reference/bitset/bitset/" target="_blank">bitset</a>< FEATURES_COUNT > features() const 
-Retrieves the bitset of the features supported by the format.
-
 Returns the bitset of the features supported by the format 
 
 <br/>
@@ -45,18 +43,18 @@ Returns true if the format has the feature, false otherwise
 
 <br/>
 #### int value() const 
-value
+Returns the value of the format in the 7z SDK 
 
 <br/>
 #### const GUID guid() const 
-guid
+Returns the GUID that identifies the file format in the 7z SDK 
 
 <br/>
 #### bool operator==( [BitInFormat](./BitInFormat) const &other ) const 
-operator ==
+Returns true if this format is equal to "other" 
 
 <br/>
 #### bool operator!=( [BitInFormat](./BitInFormat) const &other ) const 
-operator !=
+Returns true if this format is not equal to "other" 
 
 <br/>

@@ -24,18 +24,18 @@ Constructs a BitInFormat object with the id value used by the 7z SDK.
 
 <br/>
 #### int value() const 
-value
+Returns the value of the format in the 7z SDK 
 
 <br/>
 #### const GUID guid() const 
-guid
+Returns the GUID that identifies the file format in the 7z SDK 
 
 <br/>
 #### bool operator==( [BitInFormat](./BitInFormat) const &other ) const 
-operator ==
+Returns true if this format is equal to "other" 
 
 <br/>
 #### bool operator!=( [BitInFormat](./BitInFormat) const &other ) const 
-operator !=
+Returns true if this format is not equal to "other" 
 
 <br/>
