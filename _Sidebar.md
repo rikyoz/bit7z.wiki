@@ -3,7 +3,7 @@
 - [[Downloads]]
 - [[Requirements]]
 - [[License]]
-- [Support](https://github.com/rikyoz/bit7z/issues)
+- <a href="https://github.com/rikyoz/bit7z/issues" target="_blank">Support</a>
 
 ###[[Getting Started]]
 - [[Building bit7z]]
