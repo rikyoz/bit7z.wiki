@@ -1,5 +1,6 @@
 ## [bit7z](https://github.com/rikyoz/bit7z/wiki)
 
+- [[Downloads]]
 - [[Requirements]]
 - [[License]]
 - [Support](https://github.com/rikyoz/bit7z/issues)
