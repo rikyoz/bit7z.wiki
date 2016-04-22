@@ -17,13 +17,3 @@ bit7z supports the following features:
 + **Solid archives** (only for 7z).
 
 Please note that the presence or not of some of these features depends on the particular .dll used along with bit7z. For example, the 7z.dll should support all these features, while 7za.dll should support only the 7z file format and the 7zxa.dll can only extract 7z files. For more information about the 7z SDK DLLs, please see this [wiki page](https://github.com/rikyoz/bit7z/wiki/7z-DLLs).
-
-## Downloads
-
-[Latest stable release](https://github.com/rikyoz/bit7z/releases/latest)
-
-[Latest release](https://github.com/rikyoz/bit7z/releases/tag/v2.0.0-beta)
-
-The release packages contain a precompiled version of the library and they are available for both x86 and x64 architectures.
-
-Obviously, you can also clone/download repository this repository and build the library by yourself (please, see the [wiki](https://github.com/rikyoz/bit7z/wiki/Building-bit7z)).
