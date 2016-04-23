@@ -15,7 +15,7 @@ The 7zSDK folder should look like this:
 In order to build this library, you can choose one of the following methods:
 + build the project `bit7z.pro` using Qt Creator
 + run the `build.cmd` script in the project root folder
-+ run `qmake bit7z.pro` file and then use `nmake.exe`
++ run `qmake bit7z.pro` and then `nmake`
 
 *Note:* before using the build.cmd script, you should have the paths of Qt 5 (to use qmake) and MSVC in the PATH environment variable.
 
