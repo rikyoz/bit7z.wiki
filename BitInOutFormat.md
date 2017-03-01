@@ -1,5 +1,5 @@
 The BitInOutFormat class specifies a format available for creating new archives and extract old ones. 
-Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace 
+Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
 
 
 ~~~~{.cpp}
