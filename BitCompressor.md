@@ -81,6 +81,6 @@ Compresses an entire directory.
 #### void compressFile( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &in_file, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &out_buffer ) const 
 Compresses the input file to the output buffer.
 
-**Note:** If the format of the output archive doesn't support in memory compression, a 
+**Note:** If the format of the output archive doesn't support in memory compression, a BitException is thrown
 
 <br/>
