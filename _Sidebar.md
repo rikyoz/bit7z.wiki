@@ -5,12 +5,12 @@
 - [[License]]
 - <a href="https://github.com/rikyoz/bit7z/issues" target="_blank">Support</a>
 
-###[[Getting Started]]
+### [[Getting Started]]
 - [[Using bit7z]]
     - [[7z DLLs]]
 - [[Building bit7z]]
 
-###[[API Reference]]
+### [[API Reference]]
 _classes_
 - [[Bit7zLibrary]]
 - [[BitCompressor]]
