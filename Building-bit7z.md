@@ -1,10 +1,10 @@
 ## Building Requirements
 + **OS:** Windows
-+ **Compiler:** MSVC 2012/2013/2015
++ **Compiler:** MSVC 2010/2012/2013/2015
 + **Build Automation:** qmake (used only to maintain the project, bit7z does not depend on Qt libraries!)
-+ **Third-party libraries:** 7z SDK (at least version 9.20)
++ **Third-party libraries:** 7-zip SDK (v16.04) (http://7-zip.org/a/7z1604-src.7z)
 
-*Note:* the 7z SDK must be placed in the path "%PROJECT_ROOT%/lib/7zSDK/".
+*Note:* the 7z SDK must be placed in the path "%PROJECT_ROOT%/lib/7zSDK/". If you use the git repository, the SDK can be  downloaded as a git submodule.
 
 The 7zSDK folder should look like this:
 
