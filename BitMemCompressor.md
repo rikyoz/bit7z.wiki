@@ -1,7 +1,7 @@
 The BitMemCompressor class allows to compress memory buffers to the filesystem or to other memory buffers. 
 It let decide various properties of the produced archive file, such as the password protection and the compression level desired. 
 
-~~~~{.cpp}
+~~~~cpp
 #include "bitmemcompressor.hpp"
 ~~~~
 
@@ -26,10 +26,12 @@ Constructs a BitMemCompressor object.
 The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitInOutFormat is required in order to know the format of the output archive.
 
 <br/>
+
 #### const [BitInOutFormat](./BitInOutFormat)& compressionFormat()
 Returns The archive format used by the compressor 
 
 <br/>
+
 #### void setPassword( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &password, bool crypt_headers=false )
 Sets up a password for the output archive.
 
@@ -38,23 +40,25 @@ When setting a password, the produced archive will be encrypted using the defaul
 **Note:** Calling setPassword when the output format doesn't support archive encryption (e.g. GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions and it has no effects on compression operations).
 
 <br/>
+
 #### void setCompressionLevel( [BitCompressionLevel](./bit7z) compression_level )
 Sets the compression level to use when creating an archive.
 
 <br/>
+
 #### void setSolidMode( bool solid_mode )
 Sets whether to use solid compression or not.
 
 **Note:** Setting the solid compression mode to true has effect only when using the 7z format.
 
 <br/>
+
 #### void compress( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &in_buffer, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &out_archive, <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> in_buffer_name=L"" ) const 
 Compresses the given buffer to an archive on the filesystem.
 
 <br/>
+
 #### void compress( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &in_buffer, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &out_buffer, <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> in_buffer_name=L"" ) const 
 Compresses the given input buffer to the output buffer.
 
 **Note:** If the format of the output archive doesn't support in memory compression, a BitException is thrown
-
-<br/>
