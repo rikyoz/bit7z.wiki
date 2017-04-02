@@ -1,6 +1,6 @@
 The BitException class represents a generic exception thrown from the bit7z classes. 
 
-~~~~{.cpp}
+~~~~cpp
 #include "bitexception.hpp"
 ~~~~
 
