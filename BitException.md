@@ -20,9 +20,8 @@ The BitException class represents a generic exception thrown from the bit7z clas
 Constructs a BitException object with the given message.
 
 <br/>
+
 #### [BitException](./BitException)( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &message )
 Constructs a BitException object with the given message.
 
 **Note:** the wstring argument is converted into a string and then passed to the base class constructor
-
-<br/>
