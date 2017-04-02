@@ -22,11 +22,12 @@ The BitCompressionLevel enum represents the compression level used by 7z when cr
 | MAX | 7 | Maximum compressing. |
 | ULTRA | 9 | Ultra compressing. |
 
-~~~~{.cpp}
+~~~~cpp
 #include "bitcompressionlevel.hpp"
 ~~~~
 
 <br/>
+
 #### enum FormatFeatures
 
 The FormatFeatures enum specifies the features supported by an archive file format.
@@ -40,17 +41,16 @@ The FormatFeatures enum specifies the features supported by an archive file form
 | HEADER_ENCRYPTION | 1 << 4 | The format can encrypt the file names (2^4 = 010000) |
 | INMEM_COMPRESSION | 1 << 5 | The format is able to create archives in-memory (2^5 = 100000) |
 
-~~~~{.cpp}
+~~~~cpp
 #include "bitformat.hpp"
 ~~~~
 
 <br/>
+
 #### typedef byte_t
 
 A type representing a byte (equivalent to an unsigned char)
 
-~~~~{.cpp}
+~~~~cpp
 #include "bittypes.hpp"
 ~~~~
-
-<br/>
