@@ -1,6 +1,6 @@
 The Bit7zLibrary class allows the access to the basic functionalities provided by the 7z DLLs. 
 
-~~~~{.cpp}
+~~~~cpp
 #include "bit7zlibrary.hpp"
 ~~~~
 
