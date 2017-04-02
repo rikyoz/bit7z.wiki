@@ -1,6 +1,6 @@
 The BitExtractor class allows to extract the content of various file archives. 
 
-~~~~{.cpp}
+~~~~cpp
 #include "bitextractor.hpp"
 ~~~~
 
