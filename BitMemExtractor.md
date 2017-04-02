@@ -1,6 +1,6 @@
 The BitMemExtractor class allows to extract the content of in-memory archives. 
 
-~~~~{.cpp}
+~~~~cpp
 #include "bitmemextractor.hpp"
 ~~~~
 
@@ -23,10 +23,12 @@ Constructs a BitMemExtractor object.
 The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitInFormat is required in order to know the format of the input archive.
 
 <br/>
+
 #### const [BitInFormat](./BitInFormat)& extractionFormat()
 Returns the archive format used by the extractor 
 
 <br/>
+
 #### void setPassword( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &password )
 Sets up a password to be used to open the archives.
 
@@ -35,11 +37,11 @@ When setting a password, the opened archive will be decrypted using the default 
 **Note:** Calling setPassword when the input archive is not encrypted does not have effect on the extraction process.
 
 <br/>
+
 #### void extract( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &in_buffer, const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &out_dir=L"" ) const 
 Extracts the given buffer archive into the choosen directory.
 
 <br/>
+
 #### void extract( const <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &in_buffer, <a href="http://www.cplusplus.com/reference/vector/vector/" target="_blank">vector</a>< [byte_t](./bit7z) > &out_buffer, unsigned int index=0 ) const 
 Extracts the given buffer archive into the output buffer.
-
-<br/>
