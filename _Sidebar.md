@@ -4,12 +4,12 @@
 - [License](https://github.com/rikyoz/bit7z/blob/master/LICENSE)
 - [Support](https://github.com/rikyoz/bit7z/issues)
 
-### [[Getting Started]]
+#### Getting Started
+- [[Building bit7z]]
 - [[Using bit7z]]
     - [[7z DLLs]]
-- [[Building bit7z]]
 
-### API Reference (v2.0)
+#### API Reference (v2.0)
 _classes_
 - [[Bit7zLibrary]]
 - [[BitCompressor]]
