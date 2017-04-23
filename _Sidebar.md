@@ -1,7 +1,7 @@
 ## [bit7z](https://github.com/rikyoz/bit7z/wiki)
 
 - [[Downloads]]
-- [[License]]
+- <a href="https://github.com/rikyoz/bit7z/blob/master/LICENSE" target="_blank">License</a>
 - <a href="https://github.com/rikyoz/bit7z/issues" target="_blank">Support</a>
 
 ### [[Getting Started]]
