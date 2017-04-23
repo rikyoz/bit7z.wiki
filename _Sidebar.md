@@ -6,7 +6,7 @@
 
 #### Getting Started
 - [[Building]]
-- [[Usage Requirements]]
+- [[Requirements]]
     - [[7z DLLs]]
 - [[Basic Usage]]
 
