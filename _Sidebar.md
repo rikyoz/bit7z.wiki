@@ -9,7 +9,7 @@
     - [[7z DLLs]]
 - [[Building bit7z]]
 
-### [[API Reference]] (v2.0)
+### API Reference (v2.0)
 _classes_
 - [[Bit7zLibrary]]
 - [[BitCompressor]]
