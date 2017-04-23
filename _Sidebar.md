@@ -6,8 +6,9 @@
 
 #### Getting Started
 - [[Building]]
-- [[Using bit7z]]
+- [[Usage Requirements]]
     - [[7z DLLs]]
+- [[Basic Usage]]
 
 #### API Reference (v2.0)
 _classes_
