@@ -1,4 +1,4 @@
-## Building Requirements
+## Requirements
 + **OS:** Windows
 + **Compiler:** MSVC 2010/2012/2013/2015
 + **Build Automation:** qmake (used only to maintain the project, bit7z does not depend on Qt libraries!)
