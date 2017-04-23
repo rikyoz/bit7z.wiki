@@ -1,4 +1,4 @@
-In order to use the bit7z library within your project you need:
+In order to use the library within your project you need:
 + **Target OS:** Windows (both x86 and x64)
 + **Compiler:** MSVC (tested with versions 2010, 2013 and 2015)
 + **DLL:** A DLL from 7-zip (v16.04) project; to decide which DLL is the most suitable for your needs, please read [this wiki](https://github.com/rikyoz/bit7z/wiki/7z-DLLs).
