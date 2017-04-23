@@ -5,7 +5,7 @@
 - [Support](https://github.com/rikyoz/bit7z/issues)
 
 #### Getting Started
-- [[Building bit7z]]
+- [[Building]]
 - [[Using bit7z]]
     - [[7z DLLs]]
 
