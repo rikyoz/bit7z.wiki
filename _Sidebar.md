@@ -9,6 +9,7 @@
 - [[Requirements]]
     - [[7z DLLs]]
 - [[Basic Usage]]
+- [[Advanced Usage]]
 
 #### API Reference (v2.0)
 _classes_
