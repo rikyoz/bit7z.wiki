@@ -1,0 +1,1 @@
+Moved [here](https://github.com/rikyoz/bit7z/wiki/Building-the-library)
