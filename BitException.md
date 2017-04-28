@@ -1,10 +1,10 @@
 The BitException class represents a generic exception thrown from the bit7z classes. 
 
-~~~~cpp
+```cpp
 #include "bitexception.hpp"
-~~~~
+```
 
-**inherits from runtime_error**
+_inherits from **runtime_error**_
 
 ## List of all members
 
@@ -14,14 +14,18 @@ The BitException class represents a generic exception thrown from the bit7z clas
 |  | [BitException](#bitexception-const-string-message-)( const string &message ) |
 |  | [BitException](#bitexception-const-wstring-message-)( const wstring &message ) |
 
+
 ## Member Function Documentation
 
-#### [BitException](./BitException)( const <a href="http://www.cplusplus.com/reference/string/string/" target="_blank">string</a> &message )
+#### BitException( const [string](http://www.cplusplus.com/reference/string/string/) &message )
 Constructs a BitException object with the given message.
 
 <br/>
 
-#### [BitException](./BitException)( const <a href="http://www.cplusplus.com/reference/string/wstring/" target="_blank">wstring</a> &message )
+#### BitException( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &message )
 Constructs a BitException object with the given message.
 
-**Note:** the wstring argument is converted into a string and then passed to the base class constructor
+**Note:** The wstring argument is converted into a string and then passed to the base class constructor.
+
+<br/>
+

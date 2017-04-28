@@ -13,6 +13,14 @@ The namespace BitFormat contains a set of archive formats usable with bit7z clas
 | const [BitInFormat](./BitInFormat) | BitFormat::Lzma | LZMA Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Lzma86 | LZMA86 Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Ppmd | PPMD Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::Ext | EXT Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::VMDK | VMDK Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::VDI | VDI Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::QCow | QCOW Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::GPT | GPT Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::Rar5 | RAR5 Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::IHex | IHEX Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::Hxs | HXS Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::TE | TE Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::UEFIc | UEFIc Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::UEFIs | UEFIs Archive Format. |

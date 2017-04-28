@@ -1,5 +1,4 @@
 ## [bit7z](https://github.com/rikyoz/bit7z/wiki)
-
 - [Downloads](https://github.com/rikyoz/bit7z/releases)
 - [License](https://github.com/rikyoz/bit7z/blob/master/LICENSE)
 - [Support](https://github.com/rikyoz/bit7z/issues)
@@ -11,16 +10,19 @@
 - [[Basic Usage]]
 - [[Advanced Usage]]
 
-#### API Reference (v2.0)
+#### API Reference (v2.1)
 _classes_
 - [[Bit7zLibrary]]
 - [[BitCompressor]]
-- [[BitException]]
+- [[BitMemCompressor]]
 - [[BitExtractor]]
+- [[BitMemExtractor]]
 - [[BitInFormat]]
 - [[BitInOutFormat]]
-- [[BitMemCompressor]]
-- [[BitMemExtractor]]
+- [[BitException]]
+- [[BitArchiveCreator]]
+- [[BitArchiveOpener]]
+- [[BitArchiveHandler]]
 
 _namespaces_
 - [[bit7z]]
