@@ -10,7 +10,7 @@ Callbacks are stored as `std::function`s, hence callbacks can be lambdas, free f
 
 In order to set a callback you should call the appropriate setter function (inherited by the base class [BitArchiveHandler](./BitArchiveHandler)) of the compressor or extractor class being used.
 
-Code example:
+Example:
 ```cpp
 // ...
 compressor.setRatioCallback( []( uint64_t in_size, uint64_t out_size ) {
