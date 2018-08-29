@@ -5,7 +5,7 @@ The BitInOutFormat class specifies a format available for creating new archives 
 #include "bitformat.hpp"
 ```
 
-_inherits from **[BitInFormat](./BitInFormat)**_
+_inherits from **[BitInFormat](./BitInFormat)**_.
 
 ## List of all members
 

@@ -5,7 +5,7 @@ It let decide various properties of the produced archive file, such as the passw
 #include "bitcompressor.hpp"
 ```
 
-_inherits from **[BitArchiveCreator](./BitArchiveCreator)**_
+_inherits from **[BitArchiveCreator](./BitArchiveCreator)**_.
 
 ## List of all members
 
@@ -14,10 +14,11 @@ _inherits from **[BitArchiveCreator](./BitArchiveCreator)**_
 |------------:|----------|
 |  | [BitCompressor](#bitcompressor-const-bit7zlibrary-lib-const-bitinoutformat-format-)( const Bit7zLibrary &lib, const BitInOutFormat &format ) |
 | void | [compress](#void-compress-const-vector-wstring--in_paths-const-wstring-out_archive--const)( const vector< wstring > &in_paths, const wstring &out_archive ) const |
+| void | [compress](#void-compress-const-map-wstring-wstring--in_paths-const-wstring-out_archive--const)( const map< wstring, wstring > &in_paths, const wstring &out_archive ) const |
 | void | [compressFile](#void-compressfile-const-wstring-in_file-const-wstring-out_archive--const)( const wstring &in_file, const wstring &out_archive ) const |
 | void | [compressFiles](#void-compressfiles-const-vector-wstring--in_files-const-wstring-out_archive--const)( const vector< wstring > &in_files, const wstring &out_archive ) const |
-| void | [compressFiles](#void-compressfiles-const-wstring-in_dir-const-wstring-out_archive-const-wstring-filterl-bool-recursivetrue--const)( const wstring &in_dir, const wstring &out_archive, const wstring &filter=L"*", bool recursive=true ) const |
-| void | [compressDirectory](#void-compressdirectory-const-wstring-in_dir-const-wstring-out_archive-bool-recursivetrue--const)( const wstring &in_dir, const wstring &out_archive, bool recursive=true ) const |
+| void | [compressFiles](#void-compressfiles-const-wstring-in_dir-const-wstring-out_archive-bool-recursivetrue-const-wstring-filterl--const)( const wstring &in_dir, const wstring &out_archive, bool recursive=true, const wstring &filter=L"*.*" ) const |
+| void | [compressDirectory](#void-compressdirectory-const-wstring-in_dir-const-wstring-out_archive--const)( const wstring &in_dir, const wstring &out_archive ) const |
 | void | [compressFile](#void-compressfile-const-wstring-in_file-vector-byte_t--out_buffer--const)( const wstring &in_file, vector< byte_t > &out_buffer ) const |
 
 
@@ -37,6 +38,13 @@ The items in the first argument must be the relative or absolute paths to files 
 
 <br/>
 
+#### void compress( const [map](http://www.cplusplus.com/reference/map/map/)< wstring, [wstring](http://www.cplusplus.com/reference/string/wstring/) > &in_paths, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_archive ) const
+Compresses the given files or directories using the specified aliases.
+
+The items in the first argument must be the relative or absolute paths to files or directories existing on the filesystem. Each pair of the map must follow the following format: {L"path to file in the filesystem", L"alias path in the archive"}.
+
+<br/>
+
 #### void compressFile( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_archive ) const
 Compresses a single file.
 
@@ -49,15 +57,15 @@ Compresses a group of files.
 
 <br/>
 
-#### void compressFiles( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_dir, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_archive, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &filter=L"*", bool recursive=true ) const
+#### void compressFiles( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_dir, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_archive, bool recursive=true, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &filter=L"*.*" ) const
 Compresses the files contained in a directory.
 
 <br/>
 
-#### void compressDirectory( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_dir, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_archive, bool recursive=true ) const
+#### void compressDirectory( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_dir, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_archive ) const
 Compresses an entire directory.
 
-**Note:** This method is equivalent to compressFiles with filter set to L"*".
+**Note:** This method is equivalent to compressFiles with filter set to L"".
 
 <br/>
 

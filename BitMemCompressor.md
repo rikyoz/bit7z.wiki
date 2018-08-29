@@ -5,7 +5,7 @@ It let decide various properties of the produced archive file, such as the passw
 #include "bitmemcompressor.hpp"
 ```
 
-_inherits from **[BitArchiveCreator](./BitArchiveCreator)**_
+_inherits from **[BitArchiveCreator](./BitArchiveCreator)**_.
 
 ## List of all members
 
@@ -14,7 +14,7 @@ _inherits from **[BitArchiveCreator](./BitArchiveCreator)**_
 |------------:|----------|
 |  | [BitMemCompressor](#bitmemcompressor-bit7zlibrary-const-lib-bitinoutformat-const-format-)( Bit7zLibrary const &lib, BitInOutFormat const &format ) |
 | void | [compress](#void-compress-const-vector-byte_t--in_buffer-const-wstring-out_archive-wstring-in_buffer_namel--const)( const vector< byte_t > &in_buffer, const wstring &out_archive, wstring in_buffer_name=L"" ) const |
-| void | [compress](#void-compress-const-vector-byte_t--in_buffer-vector-byte_t--out_buffer-wstring-in_buffer_namel--const)( const vector< byte_t > &in_buffer, vector< byte_t > &out_buffer, wstring in_buffer_name=L"" ) const |
+| void | [compress](#void-compress-const-vector-byte_t--in_buffer-vector-byte_t--out_buffer-const-wstring-in_buffer_namel--const)( const vector< byte_t > &in_buffer, vector< byte_t > &out_buffer, const wstring &in_buffer_name=L"" ) const |
 
 
 ## Member Function Documentation
@@ -31,7 +31,7 @@ Compresses the given buffer to an archive on the filesystem.
 
 <br/>
 
-#### void compress( const [vector](http://www.cplusplus.com/reference/vector/vector/)< [byte_t](./bit7z) > &in_buffer, [vector](http://www.cplusplus.com/reference/vector/vector/)< [byte_t](./bit7z) > &out_buffer, [wstring](http://www.cplusplus.com/reference/string/wstring/) in_buffer_name=L"" ) const
+#### void compress( const [vector](http://www.cplusplus.com/reference/vector/vector/)< [byte_t](./bit7z) > &in_buffer, [vector](http://www.cplusplus.com/reference/vector/vector/)< [byte_t](./bit7z) > &out_buffer, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_buffer_name=L"" ) const
 Compresses the given input buffer to the output buffer.
 
 **Note:** If the format of the output doesn't support in memory compression, a BitException is thrown.

@@ -4,7 +4,7 @@ Abstract class representing a generic archive opener.
 #include "bitarchiveopener.hpp"
 ```
 
-_inherits from **[BitArchiveHandler](./BitArchiveHandler)**_
+_inherits from **[BitArchiveHandler](./BitArchiveHandler)**_.
 
 ## List of all members
 

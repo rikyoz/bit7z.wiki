@@ -4,7 +4,7 @@ The BitMemExtractor class allows to extract the content of in-memory archives.
 #include "bitmemextractor.hpp"
 ```
 
-_inherits from **[BitArchiveOpener](./BitArchiveOpener)**_
+_inherits from **[BitArchiveOpener](./BitArchiveOpener)**_.
 
 ## List of all members
 

@@ -4,7 +4,7 @@ Abstract class representing a generic archive creator.
 #include "bitarchivecreator.hpp"
 ```
 
-_inherits from **[BitArchiveHandler](./BitArchiveHandler)**_
+_inherits from **[BitArchiveHandler](./BitArchiveHandler)**_.
 
 ## List of all members
 
@@ -12,7 +12,7 @@ _inherits from **[BitArchiveHandler](./BitArchiveHandler)**_
 | Return type | Name     |
 |------------:|----------|
 |  | [BitArchiveCreator](#bitarchivecreator-const-bit7zlibrary-lib-const-bitinoutformat-format-)( const Bit7zLibrary &lib, const BitInOutFormat &format ) |
-|  | [~BitArchiveCreator](#pure-virtual-bitarchivecreator)() |
+|  | [~BitArchiveCreator](#pure-virtual-bitarchivecreator-override0)() override=0 |
 | const BitInOutFormat & | [compressionFormat](#const-bitinoutformat--compressionformat)() |
 | bool | [cryptHeaders](#bool-cryptheaders-const)() const |
 | BitCompressionLevel | [compressionLevel](#bitcompressionlevel-compressionlevel-const)() const |
@@ -30,7 +30,7 @@ _inherits from **[BitArchiveHandler](./BitArchiveHandler)**_
 #### BitArchiveCreator( const [Bit7zLibrary](./Bit7zLibrary) &lib, const [BitInOutFormat](./BitInOutFormat) &format )
 <br/>
 
-#### [pure virtual] ~BitArchiveCreator()
+#### [pure virtual] ~BitArchiveCreator() override=0
 <br/>
 
 #### const [BitInOutFormat](./BitInOutFormat) & compressionFormat()

@@ -20,11 +20,11 @@ Abstract class representing a generic archive handler.
 | PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
 | void | [setPassword](#virtual-void-setpassword-const-wstring-password-)( const wstring &password ) |
 | void | [clearPassword](#void-clearpassword)() |
-| void | [setTotalCallback](#void-settotalcallback-totalcallback-callback-)( TotalCallback callback ) |
-| void | [setProgressCallback](#void-setprogresscallback-progresscallback-callback-)( ProgressCallback callback ) |
-| void | [setRatioCallback](#void-setratiocallback-ratiocallback-callback-)( RatioCallback callback ) |
-| void | [setFileCallback](#void-setfilecallback-filecallback-callback-)( FileCallback callback ) |
-| void | [setPasswordCallback](#void-setpasswordcallback-passwordcallback-callback-)( PasswordCallback callback ) |
+| void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback &callback ) |
+| void | [setProgressCallback](#void-setprogresscallback-const-progresscallback-callback-)( const ProgressCallback &callback ) |
+| void | [setRatioCallback](#void-setratiocallback-const-ratiocallback-callback-)( const RatioCallback &callback ) |
+| void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback &callback ) |
+| void | [setPasswordCallback](#void-setpasswordcallback-const-passwordcallback-callback-)( const PasswordCallback &callback ) |
 
 
 ## Member Function Documentation
@@ -88,31 +88,31 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 <br/>
 
-#### void setTotalCallback( [TotalCallback](./bit7z) callback )
+#### void setTotalCallback( const [TotalCallback](./bit7z) &callback )
 Sets the callback to be called when the total size of an operation is available.
 
 <br/>
 
-#### void setProgressCallback( [ProgressCallback](./bit7z) callback )
+#### void setProgressCallback( const [ProgressCallback](./bit7z) &callback )
 Sets the callback to be called when the processed size of the ongoing operation is updated.
 
 **Note:** The percentage of completition of the current operation can be obtained by calculating static_cast<int>( ( 100.0 * processed_size ) / total_size ).
 
 <br/>
 
-#### void setRatioCallback( [RatioCallback](./bit7z) callback )
+#### void setRatioCallback( const [RatioCallback](./bit7z) &callback )
 Sets the callback to be called when the input processed size and current output size of the ongoing operation are known.
 
 **Note:** The ratio percentage of a compression operation can be obtained by calculating static_cast<int>( ( 100.0 * output_size ) / input_size ).
 
 <br/>
 
-#### void setFileCallback( [FileCallback](./bit7z) callback )
+#### void setFileCallback( const [FileCallback](./bit7z) &callback )
 Sets the callback to be called when the currently file being processed changes.
 
 <br/>
 
-#### void setPasswordCallback( [PasswordCallback](./bit7z) callback )
+#### void setPasswordCallback( const [PasswordCallback](./bit7z) &callback )
 Sets the callback to be called when a password is needed to complete the ongoing operation.
 
 <br/>
