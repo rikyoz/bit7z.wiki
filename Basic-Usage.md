@@ -62,7 +62,7 @@ compressor2.compressFile(files[0], buffer);
 
 ```cpp
 Bit7zLibrary lib(L"7za.dll");
-BitArchiveInfo info( lib, L"archive.7z", BitFormat::SevenZip);
+BitArchiveInfo info(lib, L"archive.7z", BitFormat::SevenZip);
 
 //printing archive metadata
 wcout << L"Archive properties" << endl;
