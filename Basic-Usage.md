@@ -1,4 +1,4 @@
-**bit7z** has four main classes:
+**bit7z** has six main classes:
 + [**BitExtractor**](https://github.com/rikyoz/bit7z/wiki/BitExtractor), which can be used to extract the content of file archives to the filesystem or memory.
 + [**BitMemExtractor**](https://github.com/rikyoz/bit7z/wiki/BitMemExtractor), usable to extract the content of in-memory archives to the filesystem or memory.
 + [**BitCompressor**](https://github.com/rikyoz/bit7z/wiki/BitCompressor), suitable to compress files into file/in-memory archives.
