@@ -13,5 +13,6 @@ The `lib` folder should look like this:
 ### How to Build
 
 In order to build this library, you can choose one of the following methods:
-+ build the project `bit7z.pro` using Qt Creator
++ opening and building the project file `bit7z.vcxproj` using Visual Studio
++ opening and building the project file `bit7z.pro` using Qt Creator
 + run `qmake bit7z.pro` and then `nmake`
