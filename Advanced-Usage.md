@@ -24,14 +24,10 @@ Each format supports only a limited number of compression methods, as summarized
 
 <table>
 <thead>
-<tr><th colspan=2 rowspan=2></th><th colspan=7>[[BitFormat]]</th></tr>
+<tr><th rowspan=2></th><th colspan=7>[[BitFormat]]</th></tr>
 <tr><th>SevenZip</th><th>Zip</th><th>Tar</th><th>Wim</th><th>Xz</th><th>BZip2</th><th>GZip</th></tr>
 </thead>
 <tbody>
-<tr>
-<td rowspan=8><a href="./bit7z#enum-bitcompressionmethodbit7z">BitCompressionMethod</a></td>
-</tr>
-<tr>
 <td>Copy</td>
 <td><strong>&#10003;</strong></td>
 <td><strong>&#10003;</strong></td>
