@@ -20,7 +20,7 @@ compressor.setRatioCallback( []( uint64_t in_size, uint64_t out_size ) {
 ```
 
 ## Compression Methods
-Each format supports only a limited number of compression methods, as summarized in the following table:
+Each format supports only a limited number of compression methods ([BitCompressionMethod](./bit7z#enum-bitcompressionmethod), as summarized in the following table:
 
 <table>
 <thead>
