@@ -18,9 +18,11 @@ int main(){
     Bit7zLibrary lib{ L"7za.dll" };
     BitExtractor extractor{ lib, BitFormat::SevenZip };
 
-    extractor.extract( L"path/to/archive.7z", L"out/dir/" ); //extracting a simple archive
+    //extracting a simple archive
+    extractor.extract( L"path/to/archive.7z", L"out/dir/" ); 
 
-    extractor.extractMatching( L"path/to/arc.7z", L"file.pdf", L"out/dir/" ); //extracting a specific file
+    //extracting a specific file
+    extractor.extractMatching( L"path/to/arc.7z", L"file.pdf", L"out/dir/" ); 
 
     //extracting the first file of an archive to a buffer
     std::vector< byte_t > buffer;
@@ -44,14 +46,16 @@ int main(){
 
     std::vector< std::wstring > files = { L"path/to/file1.jpg", L"path/to/file2.pdf" };
 
-    compressor.compress( files, L"output_archive.zip" ); //creating a simple zip archive
+    //creating a simple zip archive
+    compressor.compress( files, L"output_archive.zip" ); 
 
     //creating a zip archive with a custom directory structure
     std::map< std::wstring, std::wstring > files_map = { { L"path/to/file1.jpg",L"alias/path/file1.jpg" },
     { L"path/to/file2.pdf", L"alias/path/file2.pdf" } };
     compressor.compress( files_map, L"output_archive2.zip" );
 
-    compressor.compressDirectory( L"dir/path/", L"dir_archive.zip" ); //compressing a directory
+    //compressing a directory
+    compressor.compressDirectory( L"dir/path/", L"dir_archive.zip" ); 
 
     //creating an encrypted zip archive of two files
     compressor.setPassword( L"password" );
