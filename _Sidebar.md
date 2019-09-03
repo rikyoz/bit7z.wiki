@@ -13,13 +13,15 @@
 - [[Basic Usage]]
 - [[Advanced Usage]]
 
-#### API Reference (v3.0)
+#### API Reference (v3.1)
 _main classes_
 - [[Bit7zLibrary]]
 - [[BitCompressor]]
 - [[BitMemCompressor]]
+- [[BitStreamCompressor]]
 - [[BitExtractor]]
 - [[BitMemExtractor]]
+- [[BitStreamExtractor]]
 - [[BitArchiveInfo]]
 - [[BitArchiveItem]]
 - [[BitInFormat]]
@@ -31,6 +33,7 @@ _other classes_
 - [[BitArchiveOpener]]
 - [[BitArchiveHandler]]
 - [[BitPropVariant]]
+- [[BitInputArchive]]
 
 _namespaces_
 - [[bit7z]]

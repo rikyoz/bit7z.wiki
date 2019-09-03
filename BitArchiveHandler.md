@@ -9,8 +9,8 @@ Abstract class representing a generic archive handler.
 ### Public Members
 | Return type | Name     |
 |------------:|----------|
-|  | [BitArchiveHandler](#bitarchivehandler-const-bit7zlibrary-lib-)( const Bit7zLibrary &lib ) |
-|  | [~BitArchiveHandler](#pure-virtual-bitarchivehandler)() |
+| const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const)() const |
+| const BitInFormat & | [format](#pure-virtual-const-bitinformat--format-const-0)() const =0 |
 | const wstring | [password](#const-wstring-password-const)() const |
 | bool | [isPasswordDefined](#bool-ispassworddefined-const)() const |
 | TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
@@ -29,10 +29,14 @@ Abstract class representing a generic archive handler.
 
 ## Member Function Documentation
 
-#### BitArchiveHandler( const [Bit7zLibrary](./Bit7zLibrary) &lib )
+#### const [Bit7zLibrary](./Bit7zLibrary) & library() const
+Returns the Bit7zLibrary object used by the handler. 
+
 <br/>
 
-#### [pure virtual] ~BitArchiveHandler()
+#### [pure virtual] const [BitInFormat](./BitInFormat) & format() const =0
+Returns the format used by the handler for extracting or compressing. 
+
 <br/>
 
 #### const wstring password() const

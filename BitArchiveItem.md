@@ -1,4 +1,4 @@
-The BitArchiveItem class represents an item contained in an archive and contains all its properties.
+The BitArchiveItem class represents an item contained in an archive and contains all its properties. 
 
 ```cpp
 #include "bitarchiveitem.hpp"
@@ -17,7 +17,8 @@ The BitArchiveItem class represents an item contained in an archive and contains
 | wstring | [path](#wstring-path-const)() const |
 | uint64_t | [size](#uint64_t-size-const)() const |
 | uint64_t | [packSize](#uint64_t-packsize-const)() const |
-|  | [getProperty](#getproperty-bitproperty-property--const)( BitProperty property ) const |
+| bool | [isEncrypted](#bool-isencrypted-const)() const |
+| BitPropVariant | [getProperty](#bitpropvariant-getproperty-bitproperty-property--const)( BitProperty property ) const |
 | map< BitProperty, BitPropVariant > | [itemProperties](#map-bitproperty-bitpropvariant--itemproperties-const)() const |
 
 
@@ -29,49 +30,54 @@ BitArchiveItem destructor.
 <br/>
 
 #### uint32_t index() const
-Returns the index of the item in the archive.
+Returns the index of the item in the archive. 
 
 <br/>
 
 #### bool isDir() const
-Returns true if and only if the item is a directory (i.e. it has the property BitProperty::IsDir).
+Returns true if and only if the item is a directory (i.e. it has the property BitProperty::IsDir). 
 
 <br/>
 
 #### wstring name() const
-Returns the name of the item, if available or inferable from the path, or an empty string otherwise.
+Returns the name of the item, if available or inferable from the path, or an empty string otherwise. 
 
 <br/>
 
 #### wstring extension() const
-Returns the extension of the item, if available or inferable from the name, or an empty string otherwise (e.g. when the item is a folder).
+Returns the extension of the item, if available or inferable from the name, or an empty string otherwise (e.g. when the item is a folder). 
 
 <br/>
 
 #### wstring path() const
-Returns the path of the item in the archive, if available or inferable from the name, ora an empty string otherwise.
+Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise. 
 
 <br/>
 
 #### uint64_t size() const
-Returns the uncompressed size of the item.
+Returns the uncompressed size of the item. 
 
 <br/>
 
 #### uint64_t packSize() const
-Returns the compressed size of the item.
+Returns the compressed size of the item. 
 
 <br/>
 
-#### getProperty( [BitProperty](./bit7z) property ) const
+#### bool isEncrypted() const
+Returns true if and only if the item is encrypted. 
+
+<br/>
+
+#### BitPropVariant getProperty( [BitProperty](./bit7z) property ) const
 Gets the specified item property.
 
-Returns the value of the item property, if available, or an empty BitPropVariant.
+Returns the value of the item property, if available, or an empty BitPropVariant. 
 
 <br/>
 
 #### map< [BitProperty](./bit7z), BitPropVariant > itemProperties() const
-Returns a map of all the available (i.e. non empty) item properties and their respective values.
+Returns a map of all the available (i.e. non empty) item properties and their respective values. 
 
 <br/>
 

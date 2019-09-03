@@ -4,7 +4,8 @@
 |             | Name     |
 |------------:|----------|
 | enum | [BitCompressionLevel](#enum-bitcompressionlevel) { NONE, FASTEST, FAST, NORMAL, MAX, ULTRA } |
-| enum | [FormatFeatures](#enum-formatfeatures) { MULTIPLE_FILES, SOLID_ARCHIVE, COMPRESSION_LEVEL, ENCRYPTION, HEADER_ENCRYPTION, INMEM_COMPRESSION } |
+| enum | [BitCompressionMethod](#enum-bitcompressionmethod) { Copy, Deflate, Deflate64, BZip2, Lzma, Lzma2, Ppmd } |
+| enum | [FormatFeatures](#enum-formatfeatures) { MULTIPLE_FILES, SOLID_ARCHIVE, COMPRESSION_LEVEL, ENCRYPTION, HEADER_ENCRYPTION, INMEM_COMPRESSION, MULTIPLE_METHODS } |
 | enum | [BitProperty](#enum-bitproperty) { NoProperty, MainSubfile, HandlerItemIndex, Path, Name, Extension, IsDir, Size, PackSize, Attrib, CTime, ATime, MTime, Solid, Commented, Encrypted, SplitBefore, SplitAfter, DictionarySize, CRC, Type, IsAnti, Method, HostOS, FileSystem, User, Group, Block, Comment, Position, Prefix, NumSubDirs, NumSubFiles, UnpackVer, Volume, IsVolume, Offset, Links, NumBlocks, NumVolumes, TimeType, Bit64, BigEndian, Cpu, PhySize, HeadersSize, Checksum, Characts, Va, Id, ShortName, CreatorApp, SectorSize, PosixAttrib, SymLink, Error, TotalSize, FreeSpace, ClusterSize, VolumeName, LocalName, Provider, NtSecure, IsAltStream, IsAux, IsDeleted, IsTree, Sha1, Sha256, ErrorType, NumErrors, ErrorFlags, WarningFlags, Warning, NumStreams, NumAltStreams, AltStreamsSize, VirtualSize, UnpackSize, TotalPhySize, VolumeIndex, SubType, ShortComment, CodePage, IsNotArcType, PhySizeCantBeDetected, ZerosTailIsAllowed, TailSize, EmbeddedStubSize, NtReparse, HardLink, INode, StreamId, ReadOnly, OutName, CopyLink } |
 | enum | [BitPropVariantType](#enum-bitpropvarianttype) { Empty, Bool, String, UInt8, UInt16, UInt32, UInt64, Int8, Int16, Int32, Int64, Filetime } |
 | typedef | [TotalCallback](#typedef-totalcallback) |
@@ -12,6 +13,7 @@
 | typedef | [RatioCallback](#typedef-ratiocallback) |
 | typedef | [FileCallback](#typedef-filecallback) |
 | typedef | [PasswordCallback](#typedef-passwordcallback) |
+| typedef | [FeaturesSet](#typedef-featuresset) |
 | typedef | [byte_t](#typedef-byte_t) |
 
 ## Types Documentation
@@ -34,17 +36,35 @@ The BitCompressionLevel enum represents the compression level used by 7z when cr
 ```
 <br/>
 
+#### enum BitCompressionMethod
+| Constant | Value | Description |
+|----------|-------|-------------|
+| Copy | 0 |  |
+| Deflate | 1 |  |
+| Deflate64 | 2 |  |
+| BZip2 | 3 |  |
+| Lzma | 4 |  |
+| Lzma2 | 5 |  |
+| Ppmd | 6 |  |
+<br/>
+
+```cpp
+#include "bitcompressionmethod.hpp"
+```
+<br/>
+
 #### enum FormatFeatures
 The FormatFeatures enum specifies the features supported by an archive file format.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| MULTIPLE_FILES | 1 << 0 | The format can compress/extract multiple files (2^0 = 000001) |
-| SOLID_ARCHIVE | 1 << 1 | The format supports solid archives (2^1 = 000010) |
-| COMPRESSION_LEVEL | 1 << 2 | The format is able to use different compression levels (2^2 = 000100) |
-| ENCRYPTION | 1 << 3 | The format supports archive encryption (2^3 = 001000) |
-| HEADER_ENCRYPTION | 1 << 4 | The format can encrypt the file names (2^4 = 010000) |
-| INMEM_COMPRESSION | 1 << 5 | The format is able to create archives in-memory (2^5 = 100000) |
+| MULTIPLE_FILES | 1 << 0 | The format can compress/extract multiple files (2^0 = 0000001) |
+| SOLID_ARCHIVE | 1 << 1 | The format supports solid archives (2^1 = 0000010) |
+| COMPRESSION_LEVEL | 1 << 2 | The format is able to use different compression levels (2^2 = 0000100) |
+| ENCRYPTION | 1 << 3 | The format supports archive encryption (2^3 = 0001000) |
+| HEADER_ENCRYPTION | 1 << 4 | The format can encrypt the file names (2^4 = 0010000) |
+| INMEM_COMPRESSION | 1 << 5 | The format is able to create archives in-memory (2^5 = 0100000) |
+| MULTIPLE_METHODS | 1 << 6 | The format can use different compression methods (2^6 = 1000000) |
 <br/>
 
 ```cpp
@@ -181,6 +201,7 @@ The FormatFeatures enum specifies the features supported by an archive file form
 <br/>
 
 #### typedef TotalCallback
+Typedef for ```function< void(uint64_t total_size) >```.<br/>
 A std::function whose argument is the total size of the ongoing operation.
 
 ```cpp
@@ -189,6 +210,7 @@ A std::function whose argument is the total size of the ongoing operation.
 <br/>
 
 #### typedef ProgressCallback
+Typedef for ```function< void(uint64_t progress_size) >```.<br/>
 A std::function whose argument is the current processed size of the ongoing operation.
 
 ```cpp
@@ -197,6 +219,7 @@ A std::function whose argument is the current processed size of the ongoing oper
 <br/>
 
 #### typedef RatioCallback
+Typedef for ```function< void(uint64_t input_size, uint64_t output_size) >```.<br/>
 A std::function whose arguments are the current processed input size and the current output size of the ongoing operation.
 
 ```cpp
@@ -205,6 +228,7 @@ A std::function whose arguments are the current processed input size and the cur
 <br/>
 
 #### typedef FileCallback
+Typedef for ```function< void(wstring filename) >```.<br/>
 A std::function whose argument is the name of the file currently being processed by the ongoing operation.
 
 ```cpp
@@ -213,14 +237,23 @@ A std::function whose argument is the name of the file currently being processed
 <br/>
 
 #### typedef PasswordCallback
-A std::functions which returns the password to be used in order to handle an archive.
+Typedef for ```function< wstring() >```.<br/>
+A std::function which returns the password to be used in order to handle an archive.
 
 ```cpp
 #include "bitarchivehandler.hpp"
 ```
 <br/>
 
+#### typedef FeaturesSet
+Typedef for ```std::bitset< 7 >```.<br/>
+```cpp
+#include "bitformat.hpp"
+```
+<br/>
+
 #### typedef byte_t
+Typedef for ```unsigned char```.<br/>
 A type representing a byte (equivalent to an unsigned char).
 
 ```cpp
@@ -228,10 +261,3 @@ A type representing a byte (equivalent to an unsigned char).
 ```
 <br/>
 
-
-## Constants
-
-| Type        | Name     | Description |
-|------------:|----------|-------------|
-| const [array](http://www.cplusplus.com/reference/array/array/)< wstring, static_cast< int > [BitProperty](./bit7z)::CopyLink)+1 > | bit7z::propertyNames |  |
-| const [array](http://www.cplusplus.com/reference/array/array/)< wstring, static_cast< uint32_t > [BitPropVariantType](./bit7z)::Filetime)+1 > | bit7z::typeNames |  |
