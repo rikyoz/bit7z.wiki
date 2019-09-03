@@ -65,12 +65,12 @@ Constructs an empty BitPropVariant object.
 
 <br/>
 
-#### BitPropVariant( const BitPropVariant &other )
+#### BitPropVariant( const [BitPropVariant](./BitPropVariant) &other )
 Copy constructs this BitPropVariant from another one.
 
 <br/>
 
-#### BitPropVariant( BitPropVariant &&other )
+#### BitPropVariant( [BitPropVariant](./BitPropVariant) &&other )
 Move constructs this BitPropVariant from another one.
 
 <br/>
@@ -142,21 +142,21 @@ BitPropVariant destructor.
 
 <br/>
 
-#### BitPropVariant & operator=( const BitPropVariant &other )
+#### [BitPropVariant](./BitPropVariant) & operator=( const [BitPropVariant](./BitPropVariant) &other )
 Copy assignment operator.
 
 Returns a reference to *this object (with the copied values from other). 
 
 <br/>
 
-#### BitPropVariant & operator=( BitPropVariant &&other )
+#### [BitPropVariant](./BitPropVariant) & operator=( [BitPropVariant](./BitPropVariant) &&other )
 Move assignment operator.
 
 Returns a reference to *this object (with the moved values from other). 
 
 <br/>
 
-#### BitPropVariant & operator=( const T &value )
+#### [BitPropVariant](./BitPropVariant) & operator=( const T &value )
 Assignment operator.
 
 **Note:** this will work only for T types for which a BitPropVariant constructor is defined!

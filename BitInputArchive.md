@@ -39,14 +39,14 @@ Returns the detected format of the file.
 
 <br/>
 
-#### BitPropVariant getArchiveProperty( [BitProperty](./bit7z) property ) const
+#### [BitPropVariant](./BitPropVariant) getArchiveProperty( [BitProperty](./bit7z) property ) const
 Gets the specified archive property.
 
 Returns the current value of the archive property or an empty BitPropVariant if no value is specified. 
 
 <br/>
 
-#### BitPropVariant getItemProperty( uint32_t index, [BitProperty](./bit7z) property ) const
+#### [BitPropVariant](./BitPropVariant) getItemProperty( uint32_t index, [BitProperty](./bit7z) property ) const
 Gets the specified property of an item in the archive.
 
 Returns the current value of the item property or an empty BitPropVariant if the item has no value for the property. 

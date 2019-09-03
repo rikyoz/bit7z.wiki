@@ -69,14 +69,14 @@ Returns true if and only if the item is encrypted.
 
 <br/>
 
-#### BitPropVariant getProperty( [BitProperty](./bit7z) property ) const
+#### [BitPropVariant](./BitPropVariant) getProperty( [BitProperty](./bit7z) property ) const
 Gets the specified item property.
 
 Returns the value of the item property, if available, or an empty BitPropVariant. 
 
 <br/>
 
-#### map< [BitProperty](./bit7z), BitPropVariant > itemProperties() const
+#### map< [BitProperty](./bit7z), [BitPropVariant](./BitPropVariant) > itemProperties() const
 Returns a map of all the available (i.e. non empty) item properties and their respective values. 
 
 <br/>
