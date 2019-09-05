@@ -28,74 +28,75 @@ Each format supports only a limited number of compression methods ([BitCompressi
 <tr><th>SevenZip</th><th>Zip</th><th>Tar</th><th>Wim</th><th>Xz</th><th>BZip2</th><th>GZip</th></tr>
 </thead>
 <tbody>
-<td>Copy</td>
-<td><strong>&#10003;</strong></td>
-<td><strong>&#10003;</strong></td>
-<td><strong>&#10003;</strong></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
-<td></td>
+<tr>
+<td align=right>Copy</td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
 </tr>
 <tr>
-<td>Ppmd</td>
-<td><strong>&#10003;</strong></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td align=right>Ppmd</td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
 </tr>
 <tr>
-<td>Lzma</td>
-<td><strong>&#10003;</strong></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td align=right>Lzma</td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
 </tr>
 <tr>
-<td>Lzma2</td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
+<td align=right>Lzma2</td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
 </tr>
 <tr>
-<td>BZip2</td>
-<td><strong>&#10003;</strong></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
+<td align=right>BZip2</td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
 </tr>
 <tr>
-<td>Deflate</td>
-<td></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td><strong>&#10003;</strong></td>
+<td align=right>Deflate</td>
+<td align=center></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center><strong>&#10003;</strong></td>
 </tr>
 <tr>
-<td>Deflate64</td>
-<td></td>
-<td><strong>&#10003;</strong></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td align=right>Deflate64</td>
+<td align=center></td>
+<td align=center><strong>&#10003;</strong></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
+<td align=center></td>
 </tr>
 </tbody>
 </table>
