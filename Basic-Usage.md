@@ -1,9 +1,11 @@
 **bit7z** has six main classes:
-+ [**BitExtractor**](https://github.com/rikyoz/bit7z/wiki/BitExtractor), which can be used to extract the content of file archives to the filesystem or memory.
-+ [**BitMemExtractor**](https://github.com/rikyoz/bit7z/wiki/BitMemExtractor), usable to extract the content of in-memory archives to the filesystem or memory.
-+ [**BitCompressor**](https://github.com/rikyoz/bit7z/wiki/BitCompressor), suitable to compress files into file/in-memory archives.
-+ [**BitMemCompressor**](https://github.com/rikyoz/bit7z/wiki/BitMemCompressor), appropriate for compressing the content of memory buffers into file/in-memory archives.
-+ [**BitArchiveInfo**](https://github.com/rikyoz/bit7z/wiki/BitArchiveInfo) and [**BitArchiveItem**](https://github.com/rikyoz/bit7z/wiki/BitArchiveItem), which can be used to read metadata of archives and of their content.
++ **[[BitExtractor]]**, which can be used to extract file archives.
++ **[[BitMemExtractor]]**, usable to extract in-memory archives.
++ **[[BitStreamExtractor]]**, suited to extract archives from standard C++ streams.
++ **[[BitCompressor]]**, appropriate for compress files into file/in-memory/stream archives.
++ **[[BitMemCompressor]]**, available for compressing memory buffers into file/in-memory/stream archives.
++ **[[BitStreamCompressor]]**, suitable to compress standard C++ streams into file/in-memory/stream archives.
++ **[[BitArchiveInfo]]** and **[[BitArchiveItem]]**, which can be used to read metadata of archives and of their content.
 
 ## Examples
 
