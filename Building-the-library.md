@@ -14,7 +14,7 @@ The `lib` folder should look like this:
 
 ### How to Build
 
-In order to build this library, you can choose one of the following methods:
+In order to build this library, you can choose _one_ of the following methods:
 + opening and building the project file `bit7z.vcxproj` with Visual Studio
 + opening and building the project file `bit7z.pro` with Qt Creator
 + run `msbuild bit7z.vcxproj`
