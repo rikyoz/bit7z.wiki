@@ -15,7 +15,7 @@ The `lib` folder should look like this:
 ### How to Build
 
 In order to build this library, you can:
-+ use the command line, choosing _one_ of the following methods:
++ use the command line, by choosing _one_ of the following methods:
   + run `msbuild bit7z.vcxproj`
   + run `qmake bit7z.pro` and then `nmake`
 + use an IDE, by opening and building:
