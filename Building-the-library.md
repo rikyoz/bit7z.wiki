@@ -6,7 +6,7 @@
 
 *Note:* the 7-zip's source code must be placed in the path `%PROJECT_ROOT%/lib/7zSDK/`. If you use the git repository, the source code can be downloaded as a git submodule.
 
-*Note 2:* you should preferably use the same 7-zip's source code version used to build the DLLs you are going to employ in your software.
+*Note 2:* you should _preferably_ use the same 7-zip's source code version used to build the DLLs you are going to employ in your software.
 
 The `lib` folder should look like this:
 
