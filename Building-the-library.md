@@ -14,11 +14,14 @@ The `lib` folder should look like this:
 
 ### How to Build
 
-In order to build this library, you can choose _one_ of the following methods:
-+ opening and building the project file `bit7z.vcxproj` with Visual Studio
-+ opening and building the project file `bit7z.pro` with Qt Creator
-+ run `msbuild bit7z.vcxproj`
-+ run `qmake bit7z.pro` and then `nmake`
+In order to build this library, you can:
++ use the command line, choosing _one_ of the following methods:
+  + run `msbuild bit7z.vcxproj`
+  + run `qmake bit7z.pro` and then `nmake`
++ use an IDE, by opening and building:
+  + the project file `bit7z.vcxproj` with Visual Studio, or
+  + the project file `bit7z.pro` with Qt Creator
+
 
 **Note:** Automatic format dection of archives can be enabled by using the `-DBIT7Z_AUTO_FORMAT` compilation flag.
 
