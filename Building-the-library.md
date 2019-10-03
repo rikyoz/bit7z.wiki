@@ -15,7 +15,7 @@ The `lib` folder should look like this:
 ### How to Build
 
 In order to build this library, you can:
-+ use the command line and choose _one_ of the following tools:
++ use the command line and choose _one_ of the following tools (from the root directory of bit7z):
   + **CMake**:
     ```batch
     mkdir build
