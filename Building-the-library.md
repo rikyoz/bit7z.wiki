@@ -16,15 +16,16 @@ The `lib` folder should look like this:
 
 In order to build this library, you can:
 + use the command line and choose _one_ of the following tools:
-  + **CMake**: run the following commands
+  + **CMake**:
     ```batch
     mkdir build
     cd build
-    cmake ../ 
+    cmake ../ -DCMAKE_BUILD_TYPE=Release
+    cmake --build . --config Release
     ```
 
-  + **MSBuild**: run `msbuild bit7z.vcxproj`.
-  + **QMake**: run `qmake bit7z.pro` and then `nmake`.
+  + **MSBuild**: run `msbuild bit7z.vcxproj /p:configuration=release`.
+  + **QMake**: run `qmake bit7z.pro` and then `nmake release`.
 + use an IDE, by opening and building:
   + the project file `CMakeLists.txt` in any IDE supporting CMake, or
   + the project file `bit7z.vcxproj` with Visual Studio, or
