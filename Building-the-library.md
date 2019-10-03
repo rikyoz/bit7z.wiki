@@ -14,9 +14,11 @@ The `lib` folder should look like this:
 
 ### How to Build
 
-In order to build this library, you can:
-+ use the command line and choose _one_ of the following tools (from the root directory of bit7z):
-  + **CMake**:
+In order to build this library, you can choose one among several methods:
+
+#### Building from the command line
+From the root directory of bit7z you can use _one_ of the following tools:
++ **CMake**:
     ```batch
     mkdir build
     cd build
@@ -24,9 +26,11 @@ In order to build this library, you can:
     cmake --build . --config Release
     ```
 
-  + **MSBuild**: run `msbuild bit7z.vcxproj /p:configuration=release`.
-  + **QMake**: run `qmake bit7z.pro` and then `nmake release`.
-+ use an IDE, by opening and building:
++ **MSBuild**: run `msbuild bit7z.vcxproj /p:configuration=release`.
++ **QMake**: run `qmake bit7z.pro` and then `nmake release`.
+
+#### Building from an IDE
+You can open and build:
   + the project file `CMakeLists.txt` in any IDE supporting CMake, or
   + the project file `bit7z.vcxproj` with Visual Studio, or
   + the project file `bit7z.pro` with Qt Creator
