@@ -1,4 +1,4 @@
-**bit7z** has six main classes:
+**bit7z** has eight main classes:
 + **[[BitExtractor]]**, which can be used to extract file archives.
 + **[[BitMemExtractor]]**, usable to extract in-memory archives.
 + **[[BitStreamExtractor]]**, suited to extract archives from standard C++ streams.
