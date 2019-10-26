@@ -30,73 +30,73 @@ Each format supports only a limited number of compression methods ([BitCompressi
 <tbody>
 <tr>
 <td align=right>Copy</td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
 </tr>
 <tr>
 <td align=right>Ppmd</td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
 </tr>
 <tr>
 <td align=right>Lzma</td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
 </tr>
 <tr>
 <td align=right>Lzma2</td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
 </tr>
 <tr>
 <td align=right>BZip2</td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
 </tr>
 <tr>
 <td align=right>Deflate</td>
-<td align=center></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center><strong>&#10003;</strong></td>
+<td align=center>:x:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:heavy_check_mark:</td>
 </tr>
 <tr>
 <td align=right>Deflate64</td>
-<td align=center></td>
-<td align=center><strong>&#10003;</strong></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
-<td align=center></td>
+<td align=center>:x:</td>
+<td align=center>:heavy_check_mark:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
+<td align=center>:x:</td>
 </tr>
 </tbody>
 </table>
