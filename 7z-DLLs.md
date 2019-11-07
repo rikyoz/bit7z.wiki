@@ -1,4 +1,4 @@
-The following table shows the features supported by each dll of the 7z SDK
+The following table shows the features supported by each DLL from the 7-zip source code.
 
 |           | Compression        | Extraction         | Archive Encryption  | Header Encryption   | Archive Decryption  |
 |-----------|:------------------:|:------------------:|:-------------------:|:-------------------:|:-------------------:|
