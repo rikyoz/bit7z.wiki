@@ -1,7 +1,7 @@
-The BitPropVariant struct is a light extension to the WinAPI PROPVARIANT struct providing useful getters. 
+The [BitPropVariant](./BitPropVariant) struct is a light extension to the WinAPI PROPVARIANT struct providing useful getters.
 
 ```cpp
-#include "bitpropvariant.hpp"
+#include <bit7z/bitpropvariant.hpp>
 ```
 
 _inherits from **PROPVARIANT**_.
@@ -9,29 +9,30 @@ _inherits from **PROPVARIANT**_.
 ## List of all members
 
 ### Public Members
+
 | Return type | Name     |
 |------------:|----------|
 |  | [BitPropVariant](#bitpropvariant)() |
-|  | [BitPropVariant](#bitpropvariant-const-bitpropvariant-other-)( const BitPropVariant &other ) |
-|  | [BitPropVariant](#bitpropvariant-bitpropvariant-other-)( BitPropVariant &&other ) |
-|  | [BitPropVariant](#bitpropvariant-bool-value-)( bool value ) |
-|  | [BitPropVariant](#bitpropvariant-const-wchar_t-value-)( const wchar_t *value ) |
-|  | [BitPropVariant](#bitpropvariant-const-wstring-value-)( const wstring &value ) |
-|  | [BitPropVariant](#bitpropvariant-uint8_t-value-)( uint8_t value ) |
-|  | [BitPropVariant](#bitpropvariant-uint16_t-value-)( uint16_t value ) |
-|  | [BitPropVariant](#bitpropvariant-uint32_t-value-)( uint32_t value ) |
-|  | [BitPropVariant](#bitpropvariant-uint64_t-value-)( uint64_t value ) |
-|  | [BitPropVariant](#bitpropvariant-int8_t-value-)( int8_t value ) |
-|  | [BitPropVariant](#bitpropvariant-int16_t-value-)( int16_t value ) |
-|  | [BitPropVariant](#bitpropvariant-int32_t-value-)( int32_t value ) |
-|  | [BitPropVariant](#bitpropvariant-int64_t-value-)( int64_t value ) |
-|  | [BitPropVariant](#bitpropvariant-const-filetime-value-)( const FILETIME &value ) |
+|  | [BitPropVariant](#bitpropvariant-const-bitpropvariant-other-)( const BitPropVariant& other ) |
+|  | [BitPropVariant](#bitpropvariant-bitpropvariant-other--noexcept)( BitPropVariant&& other ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-bool-value--noexcept)( bool value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-const-wchar_t-value-)( const wchar_t* value ) |
+|  | [BitPropVariant](#bitpropvariant-const-stdwstring-value-)( const std::wstring& value ) |
+|  | [BitPropVariant](#bitpropvariant-uint8_t-value--noexcept)( uint8_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-uint16_t-value--noexcept)( uint16_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-uint32_t-value--noexcept)( uint32_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-uint64_t-value--noexcept)( uint64_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-int8_t-value--noexcept)( int8_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-int16_t-value--noexcept)( int16_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-int32_t-value--noexcept)( int32_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-int64_t-value--noexcept)( int64_t value ) noexcept |
+|  | [BitPropVariant](#bitpropvariant-const-filetime-value--noexcept)( const FILETIME& value ) noexcept |
 |  | [~BitPropVariant](#bitpropvariant)() |
-| BitPropVariant & | [operator=](#bitpropvariant--operator-const-bitpropvariant-other-)( const BitPropVariant &other ) |
-| BitPropVariant & | [operator=](#bitpropvariant--operator-bitpropvariant-other-)( BitPropVariant &&other ) |
-| BitPropVariant & | [operator=](#bitpropvariant--operator-const-t-value-)( const T &value ) |
+| BitPropVariant & | [operator=](#bitpropvariant--operator-const-bitpropvariant-other-)( const BitPropVariant& other ) |
+| BitPropVariant & | [operator=](#bitpropvariant--operator-bitpropvariant-other--noexcept)( BitPropVariant&& other ) noexcept |
+| BitPropVariant & | [operator=](#bitpropvariant--operator-const-t-value-)( const T& value ) noexcept( std::is_integral< T >::value ) |
 | bool | [getBool](#bool-getbool-const)() const |
-| wstring | [getString](#wstring-getstring-const)() const |
+| tstring | [getString](#tstring-getstring-const)() const |
 | uint8_t | [getUInt8](#uint8_t-getuint8-const)() const |
 | uint16_t | [getUInt16](#uint16_t-getuint16-const)() const |
 | uint32_t | [getUInt32](#uint32_t-getuint32-const)() const |
@@ -40,258 +41,284 @@ _inherits from **PROPVARIANT**_.
 | int16_t | [getInt16](#int16_t-getint16-const)() const |
 | int32_t | [getInt32](#int32_t-getint32-const)() const |
 | int64_t | [getInt64](#int64_t-getint64-const)() const |
-| FILETIME | [getFiletime](#filetime-getfiletime-const)() const |
-| wstring | [toString](#wstring-tostring-const)() const |
-| bool | [isEmpty](#bool-isempty-const)() const |
-| bool | [isBool](#bool-isbool-const)() const |
-| bool | [isString](#bool-isstring-const)() const |
-| bool | [isUInt8](#bool-isuint8-const)() const |
-| bool | [isUInt16](#bool-isuint16-const)() const |
-| bool | [isUInt32](#bool-isuint32-const)() const |
-| bool | [isUInt64](#bool-isuint64-const)() const |
-| bool | [isInt8](#bool-isint8-const)() const |
-| bool | [isInt16](#bool-isint16-const)() const |
-| bool | [isInt32](#bool-isint32-const)() const |
-| bool | [isInt64](#bool-isint64-const)() const |
-| bool | [isFiletime](#bool-isfiletime-const)() const |
+| FILETIME | [getFileTime](#filetime-getfiletime-const)() const |
+| time_type | [getTimePoint](#time_type-gettimepoint-const)() const |
+| tstring | [toString](#tstring-tostring-const)() const |
+| bool | [isEmpty](#bool-isempty-const-noexcept)() const noexcept |
+| bool | [isBool](#bool-isbool-const-noexcept)() const noexcept |
+| bool | [isString](#bool-isstring-const-noexcept)() const noexcept |
+| bool | [isUInt8](#bool-isuint8-const-noexcept)() const noexcept |
+| bool | [isUInt16](#bool-isuint16-const-noexcept)() const noexcept |
+| bool | [isUInt32](#bool-isuint32-const-noexcept)() const noexcept |
+| bool | [isUInt64](#bool-isuint64-const-noexcept)() const noexcept |
+| bool | [isInt8](#bool-isint8-const-noexcept)() const noexcept |
+| bool | [isInt16](#bool-isint16-const-noexcept)() const noexcept |
+| bool | [isInt32](#bool-isint32-const-noexcept)() const noexcept |
+| bool | [isInt64](#bool-isint64-const-noexcept)() const noexcept |
+| bool | [isFileTime](#bool-isfiletime-const-noexcept)() const noexcept |
 | BitPropVariantType | [type](#bitpropvarianttype-type-const)() const |
-| void | [clear](#void-clear)() |
-
+| void | [clear](#void-clear-noexcept)() noexcept |
 
 ## Member Function Documentation
 
-#### BitPropVariant()
-Constructs an empty BitPropVariant object.
+### BitPropVariant()
 
-<br/>
+Constructs an empty BitPropVariant object.<br/>
 
-#### BitPropVariant( const [BitPropVariant](./BitPropVariant) &other )
+### BitPropVariant( const [BitPropVariant](./BitPropVariant)& other )
+
 Copy constructs this BitPropVariant from another one.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( [BitPropVariant](./BitPropVariant) &&other )
+- **other**: the variant to be copied.<br/>
+
+### BitPropVariant( [BitPropVariant](./BitPropVariant)&& other ) noexcept
+
 Move constructs this BitPropVariant from another one.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( bool value )
+- **other**: the variant to be moved.<br/>
+
+### BitPropVariant( bool value ) noexcept
+
 Constructs a boolean BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( const wchar_t *value )
+- **value**: the bool value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( const wchar_t* value )
+
 Constructs a string BitPropVariant from a null-terminated C wide string.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &value )
+- **value**: the null-terminated C wide string value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( const [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string)& value )
+
 Constructs a string BitPropVariant from a wstring.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( uint8_t value )
-Constructs a 8-bit unsigned integer BitPropVariant.
+- **value**: the wstring value of the [BitPropVariant](./BitPropVariant)<br/>
 
-<br/>
+### BitPropVariant( uint8_t value ) noexcept
 
-#### BitPropVariant( uint16_t value )
+Constructs an 8-bit unsigned integer BitPropVariant.
+
+_Parameters_:
+
+- **value**: the uint8_t value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( uint16_t value ) noexcept
+
 Constructs a 16-bit unsigned integer BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( uint32_t value )
+- **value**: the uint16_t value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( uint32_t value ) noexcept
+
 Constructs a 32-bit unsigned integer BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( uint64_t value )
+- **value**: the uint32_t value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( uint64_t value ) noexcept
+
 Constructs a 64-bit unsigned integer BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( int8_t value )
-Constructs a 8-bit integer BitPropVariant.
+- **value**: the uint64_t value of the [BitPropVariant](./BitPropVariant)<br/>
 
-<br/>
+### BitPropVariant( int8_t value ) noexcept
 
-#### BitPropVariant( int16_t value )
+Constructs an 8-bit integer BitPropVariant.
+
+_Parameters_:
+
+- **value**: the int8_t value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( int16_t value ) noexcept
+
 Constructs a 16-bit integer BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( int32_t value )
+- **value**: the int16_t value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( int32_t value ) noexcept
+
 Constructs a 32-bit integer BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( int64_t value )
+- **value**: the int32_t value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( int64_t value ) noexcept
+
 Constructs a 64-bit integer BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### BitPropVariant( const FILETIME &value )
+- **value**: the int64_t value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### BitPropVariant( const FILETIME& value ) noexcept
+
 Constructs a FILETIME BitPropVariant.
 
-<br/>
+_Parameters_:
 
-#### ~BitPropVariant()
+- **value**: the FILETIME value of the [BitPropVariant](./BitPropVariant)<br/>
+
+### ~BitPropVariant()
+
 BitPropVariant destructor.
 
-**Note:** This is not virtual, in order to maintain the same memory layout of the base struct! 
+**Note:** This is not virtual to maintain the same memory layout of the base struct!<br/>
 
-<br/>
+### [BitPropVariant](./BitPropVariant) & operator=( const [BitPropVariant](./BitPropVariant)& other )
 
-#### [BitPropVariant](./BitPropVariant) & operator=( const [BitPropVariant](./BitPropVariant) &other )
 Copy assignment operator.
 
-Returns a reference to *this object (with the copied values from other). 
+_Parameters_:
 
-<br/>
+- **other**: the variant to be copied.
 
-#### [BitPropVariant](./BitPropVariant) & operator=( [BitPropVariant](./BitPropVariant) &&other )
+Returns a reference to *this object (with the copied values from other).<br/>
+
+### [BitPropVariant](./BitPropVariant) & operator=( [BitPropVariant](./BitPropVariant)&& other ) noexcept
+
 Move assignment operator.
 
-Returns a reference to *this object (with the moved values from other). 
+_Parameters_:
 
-<br/>
+- **other**: the variant to be moved.
 
-#### [BitPropVariant](./BitPropVariant) & operator=( const T &value )
+Returns a reference to *this object (with the moved values from other).<br/>
+
+### [BitPropVariant](./BitPropVariant) & operator=( const T& value )
+
 Assignment operator.
 
 **Note:** this will work only for T types for which a BitPropVariant constructor is defined!
 
-Returns a reference to *this object having the value as new variant value 
+_Parameters_:
 
-<br/>
+- **value**: the value to be assigned to the object
 
-#### bool getBool() const
-Returns the boolean value of this variant (it throws an expcetion if the variant is not a boolean). 
+Returns a reference to *this object having the value as new variant value<br/>
 
-<br/>
+### bool getBool() const
 
-#### wstring getString() const
-Returns the string value of this variant (it throws an exception if the variant is not a string). 
+Returns the boolean value of this variant (it throws an exception if the variant is not a boolean value).<br/>
 
-<br/>
+### [tstring](./bit7z) getString() const
 
-#### uint8_t getUInt8() const
-Returns the 8-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8-bit unsigned integer). 
+Returns the string value of this variant (it throws an exception if the variant is not a string).<br/>
 
-<br/>
+### uint8_t getUInt8() const
 
-#### uint16_t getUInt16() const
-Returns the 16-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8 or 16-bit unsigned integer). 
+Returns the 8-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8-bit unsigned integer).<br/>
 
-<br/>
+### uint16_t getUInt16() const
 
-#### uint32_t getUInt32() const
-Returns the 32-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8, 16 or 32-bit unsigned integer). 
+Returns the 16-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8 or 16-bit unsigned integer).<br/>
 
-<br/>
+### uint32_t getUInt32() const
 
-#### uint64_t getUInt64() const
-Returns the 64-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8, 16, 32 or 64-bit unsigned integer). 
+Returns the 32-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8, 16 or 32-bit unsigned integer).<br/>
 
-<br/>
+### uint64_t getUInt64() const
 
-#### int8_t getInt8() const
-Returns the 8-bit integer value of this variant (it throws an exception if the variant is not an 8-bit integer). 
+Returns the 64-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8, 16, 32 or 64-bit unsigned integer).<br/>
 
-<br/>
+### int8_t getInt8() const
 
-#### int16_t getInt16() const
-Returns the 16-bit integer value of this variant (it throws an exception if the variant is not an 8 or 16-bit integer). 
+Returns the 8-bit integer value of this variant (it throws an exception if the variant is not an 8-bit integer).<br/>
 
-<br/>
+### int16_t getInt16() const
 
-#### int32_t getInt32() const
-Returns the 32-bit integer value of this variant (it throws an exception if the variant is not an 8, 16 or 32-bit integer). 
+Returns the 16-bit integer value of this variant (it throws an exception if the variant is not an 8 or 16-bit integer).<br/>
 
-<br/>
+### int32_t getInt32() const
 
-#### int64_t getInt64() const
-Returns the 64-bit integer value of this variant (it throws an exception if the variant is not an 8, 16, 32 or 64-bit integer). 
+Returns the 32-bit integer value of this variant (it throws an exception if the variant is not an 8, 16 or 32-bit integer).<br/>
 
-<br/>
+### int64_t getInt64() const
 
-#### FILETIME getFiletime() const
-Returns the FILETIME value of this variant (it throws an exception if the variant is not a filetime). 
+Returns the 64-bit integer value of this variant (it throws an exception if the variant is not an 8, 16, 32 or 64-bit integer).<br/>
 
-<br/>
+### FILETIME getFileTime() const
 
-#### wstring toString() const
-Returns the the value of this variant converted from any supported type to std::wstring. 
+Returns the FILETIME value of this variant (it throws an exception if the variant is not a filetime).<br/>
 
-<br/>
+### [time_type](./bit7z) getTimePoint() const
 
-#### bool isEmpty() const
-Returns true if this variant is empty, false otherwise. 
+Returns the FILETIME value of this variant converted to std::time_point (it throws an exception if the variant is not a filetime).<br/>
 
-<br/>
+### [tstring](./bit7z) toString() const
 
-#### bool isBool() const
-Returns true if this variant is a boolean, false otherwise. 
+Returns the value of this variant converted from any supported type to [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string).<br/>
 
-<br/>
+### bool isEmpty() const noexcept
 
-#### bool isString() const
-Returns true if this variant is a string, false otherwise. 
+Returns a boolean value indicating whether the variant is empty.<br/>
 
-<br/>
+### bool isBool() const noexcept
 
-#### bool isUInt8() const
-Returns true if this variant is an 8-bit unsigned integer, false otherwise. 
+Returns a boolean value indicating whether the variant is a boolean value.<br/>
 
-<br/>
+### bool isString() const noexcept
 
-#### bool isUInt16() const
-Returns true if this variant is an 8 or 16-bit unsigned integer, false otherwise. 
+Returns a boolean value indicating whether the variant is a string.<br/>
 
-<br/>
+### bool isUInt8() const noexcept
 
-#### bool isUInt32() const
-Returns true if this variant is an 8, 16 or 32-bit unsigned integer, false otherwise. 
+Returns a boolean value indicating whether the variant is an 8-bit unsigned integer.<br/>
 
-<br/>
+### bool isUInt16() const noexcept
 
-#### bool isUInt64() const
-Returns true if this variant is an 8, 16, 32 or 64-bit unsigned integer, false otherwise. 
+Returns a boolean value indicating whether the variant is an 8 or 16-bit unsigned integer.<br/>
 
-<br/>
+### bool isUInt32() const noexcept
 
-#### bool isInt8() const
-Returns true if this variant is an 8-bit integer, false otherwise. 
+Returns a boolean value indicating whether the variant is an 8, 16 or 32-bit unsigned integer.<br/>
 
-<br/>
+### bool isUInt64() const noexcept
 
-#### bool isInt16() const
-Returns true if this variant is an 8 or 16-bit integer, false otherwise. 
+Returns a boolean value indicating whether the variant is an 8, 16, 32 or 64-bit unsigned integer.<br/>
 
-<br/>
+### bool isInt8() const noexcept
 
-#### bool isInt32() const
-Returns true if this variant is an 8, 16 or 32-bit integer, false otherwise. 
+Returns a boolean value indicating whether the variant is an 8-bit integer.<br/>
 
-<br/>
+### bool isInt16() const noexcept
 
-#### bool isInt64() const
-Returns true if this variant is an 8, 16, 32 or 64-bit integer, false otherwise. 
+Returns a boolean value indicating whether the variant is an 8 or 16-bit integer.<br/>
 
-<br/>
+### bool isInt32() const noexcept
 
-#### bool isFiletime() const
-Returns true if this variant is a FILETIME structure, false otherwise. 
+Returns a boolean value indicating whether the variant is an 8, 16 or 32-bit integer.<br/>
 
-<br/>
+### bool isInt64() const noexcept
 
-#### [BitPropVariantType](./bit7z) type() const
-Returns the BitPropVariantType of this variant. 
+Returns a boolean value indicating whether the variant is an 8, 16, 32 or 64-bit integer.<br/>
 
-<br/>
+### bool isFileTime() const noexcept
 
-#### void clear()
-Clears the current value of the variant object.
+Returns a boolean value indicating whether the variant is a FILETIME structure.<br/>
 
-<br/>
+### [BitPropVariantType](./bit7z) type() const
 
+Returns the BitPropVariantType of this variant.<br/>
+
+### void clear() noexcept
+
+Clears the current value of the variant object.<br/>

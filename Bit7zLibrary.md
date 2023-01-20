@@ -1,43 +1,47 @@
-The Bit7zLibrary class allows the access to the basic functionalities provided by the 7z DLLs. 
+The [Bit7zLibrary](./Bit7zLibrary) class allows accessing the basic functionalities provided by the 7z DLLs.
 
 ```cpp
-#include "bit7zlibrary.hpp"
+#include <bit7z/bit7zlibrary.hpp>
 ```
 
 ## List of all members
 
 ### Public Members
+
 | Return type | Name     |
 |------------:|----------|
-|  | [Bit7zLibrary](#bit7zlibrary-const-stdwstring-dll_pathl7zdll-)( const std::wstring &dll_path=L"7z.dll" ) |
-|  | [~Bit7zLibrary](#virtual-bit7zlibrary)() |
-| void | [createArchiveObject](#void-createarchiveobject-const-guid-format_id-const-guid-interface_id-void-out_object--const)( const GUID *format_ID, const GUID *interface_ID, void **out_object ) const |
+|  | [Bit7zLibrary](#bit7zlibrary-const-tstring-library_path--default_library-)( const tstring& library_path = default_library ) |
+|  | [~Bit7zLibrary](#bit7zlibrary)() |
+| void | [createArchiveObject](#void-createarchiveobject-const-guid-format_id-const-guid-interface_id-void-out_object--const)( const GUID* format_ID, const GUID* interface_ID, void** out_object ) const |
 | void | [setLargePageMode](#void-setlargepagemode)() |
-
 
 ## Member Function Documentation
 
-#### Bit7zLibrary( const std::[wstring](http://www.cplusplus.com/reference/string/wstring/) &dll_path=L"7z.dll" )
-Constructs a Bit7zLibrary object using the path of the wanted 7zip DLL.
+### Bit7zLibrary( const [tstring](./bit7z)& library_path = default_library )
 
+Constructs a Bit7zLibrary object by loading the specified 7zip shared library.
 By default, it searches a 7z.dll in the same path of the application.
 
-<br/>
+_Parameters_:
 
-#### [virtual] ~Bit7zLibrary()
-Destructs the Bit7zLibrary object, freeing the loaded dynamic-link library (DLL) module.
+- **library_path**: the path to the shared library file to be loaded.<br/>
 
-<br/>
+### ~Bit7zLibrary()
 
-#### void createArchiveObject( const GUID *format_ID, const GUID *interface_ID, void **out_object ) const
-Initiates the object needed to create a new archive or use an old one.
+Destructs the Bit7zLibrary object, freeing the loaded shared library.<br/>
 
-**Note:** Usually this method should not be called directly by users of the bit7z library.
+### void createArchiveObject( const GUID* format_ID, const GUID* interface_ID, void** out_object ) const
 
-<br/>
+Initiates the 7-zip object needed to create a new archive or use an old one.
 
-#### void setLargePageMode()
-Set the 7-zip dll to use large memory pages.
+**Note:** Usually, this method should not be called directly by users of the bit7z library.
 
-<br/>
+_Parameters_:
 
+- **format_ID**: Pointer to the GUID of the archive format (see [BitInFormat](./BitInFormat)'s guid() method).
+- **interface_ID**: Pointer to the GUID of the archive interface to be requested (IID_IInArchive or IID_IOutArchive).
+- **out_object**: Pointer to a CMyComPtr of an object implementing the requested interface.<br/>
+
+### void setLargePageMode()
+
+Set the 7-zip shared library to use large memory pages.<br/>

@@ -1,12 +1,13 @@
 In order to use the library within your project you need:
-+ **Target OS:** Windows (both x86 and x64).
-+ **Compiler:** MSVC 2012 or greater (MSVC 2010 supported until v2.x).
-+ **DLLs:** 7-zip DLLs (v19.00 if you use the GitHub release packages).
 
-The 7-zip dlls are not shipped with bit7z but they are available at [7-zip.org](http://www.7-zip.org/)
++ **Target Operating System:** Windows, Linux, macOS[^1].
++ **Architecture:** x86, x86_64.
++ **Compiler:** MSVC 2015 or later[^2], MinGW v6.4 or later, GCC v4.9 or later, Clang 3.5 or later.
++ **Shared Library:** a 7-zip `.dll` library on Windows, a 7-zip/p7zip `.so` library on Unix.
 
-**Note**: in order to use this library you should link your program not only with **bit7z** but also with *oleaut32* and *user32* (e.g. `-lbit7z -loleaut32 -luser32`)
+bit7z doesn't ship with the 7-zip shared libraries. You can build them from the source code available at [7-zip.org](http://www.7-zip.org/).
 
-**Note 2**: even if compiled with the latest version of 7-zip, **bit7z** _should_ work also with the dlls of previous versions, such as v16.04. However, it is _strongly suggested_ to use dlls with the same version.
+[^1]: On Windows, you should link your program _also_ with _oleaut32_ (e.g., `-lbit7z -loleaut32`).
+<br/> On Linux and macOS, you should link your program _also_ with _dl_ (e.g., `-lbit7z -ldl`).<br/> If you are using the library via CMake, these dependencies will be linked automatically to your project.
 
-**Note 3**: the code has been tested with MSVC 2012, 2015 and 2017.
+[^2]: MSVC 2010 was supported until v2.x, MSVC 2012/2013 until v3.x.

@@ -1,41 +1,36 @@
-## Requirements
-+ **OS:** Windows
-+ **Compiler:** MSVC 2012 or greater (MSVC 2010 supported until v2.x).
-+ **Build Automation:** ```cmake```, ```msbuild``` _or_ ```qmake``` (note: bit7z does **not** depend on Qt libraries!)
-+ **Third-party libraries:** 7-zip's source code (any version, e.g. v19.00) (`git submodule` or https://7-zip.org/a/7z1900-src.7z or https://github.com/rikyoz/7-Zip)
+## 🧰 Requirements
 
-*Note:* the 7-zip's source code must be placed in the path `%PROJECT_ROOT%/lib/7zSDK/`. If you use the git repository, the source code can be downloaded as a git submodule.
++ **Operating System:** Windows, Linux, macOS[^1].
++ **Compiler:** MSVC 2015 or later[^2], MinGW v6.4 or later, GCC v4.9 or later, Clang 3.5 or later.
++ **Build Automation:** CMake v3.11 or later
++ **Third-party libraries:** 7-zip's source code (any version, e.g. v19.00) [^3]
 
-*Note 2:* you should _preferably_ use the same 7-zip's source code version used to build the DLLs you are going to employ in your software.
+[^1]: On Windows, you should link your program _also_ with _oleaut32_ (e.g., `-lbit7z -loleaut32`).<br/> On Linux and macOS, you should link your program _also_ with _dl_ (e.g., `-lbit7z -ldl`).<br/> If you are using the library via CMake, these dependencies will be linked automatically to your project.
 
-The `lib` folder should look like this:
+[^2]: MSVC 2010 was supported until v2.x, MSVC 2012/2013 until v3.x.
 
-![](http://i.imgur.com/pgS7UHl.png)
+[^3]: The 7-zip source code is configured as a submodule of bit7z's repository, so it can be automatically downloaded via `git submodule`; alternatively, you can download it on the official website (https://7-zip.org/download.html) or on the following mirror repository: https://github.com/rikyoz/7-Zip.
 
-### How to Build
+_Note:_ the 7-zip's source code must be placed in the path `%PROJECT_ROOT%/third_party/7-zip/`.
 
-In order to build this library, you can choose one among several methods:
+_Note 2:_ you should _preferably_ use the same 7-zip's source code version used to build the shared libraries you are going to employ in your software.
 
-#### Building from the command line
-From the root directory of bit7z you can use _one_ of the following tools:
-+ **CMake**:
-    ```batch
-    mkdir build
-    cd build
-    cmake ../ -DCMAKE_BUILD_TYPE=Release
-    cmake --build . --config Release
-    ```
+The `third_party` folder should look like this:
 
-+ **MSBuild**: run `msbuild bit7z.vcxproj /p:configuration=release`.
-+ **QMake**: run `qmake bit7z.pro` and then `nmake release`.
+![Third-party Folder Structure](https://user-images.githubusercontent.com/1334291/212560794-895a7188-5cbe-4f66-9070-091401d0fc6e.png)
 
-#### Building from an IDE
-You can open and build:
-  + the project file `CMakeLists.txt` in any IDE supporting CMake, or
-  + the project file `bit7z.vcxproj` with Visual Studio, or
-  + the project file `bit7z.pro` with Qt Creator
+### ⚙️ How to Build
 
+The library can be built using CMake:
 
-**Note:** Automatic format dection of archives can be enabled by using the `-DBIT7Z_AUTO_FORMAT` compilation flag.
+```bash
+cd <bit7z folder>
+mkdir build && cd build
+cmake ../ -DCMAKE_BUILD_TYPE=Release
+cmake --build . -j --config Release
+```
 
-**Note 2:** Matching extraction using regexes can be enabled by using the `-DBIT7Z_REGEX_MATCHING` compilation flag.
+#### Available build options
+
++ `-DBIT7Z_AUTO_FORMAT`: Enables the automatic format detection of input archives.
++ `-DBIT7Z_REGEX_MATCHING`: Enables the support to extraction of files matching regular expressions.

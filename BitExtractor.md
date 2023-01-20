@@ -1,193 +1,295 @@
-The BitExtractor class allows to extract the content of file archives. 
+The [BitExtractor](./BitExtractor) template class allows extracting the content of archives from supported input types.
+
+_Template Parameters_:
+
+- **Input**: the type of input archives that the generated extractor class supports.
 
 ```cpp
-#include "bitextractor.hpp"
+#include <bit7z/bitextractor.hpp>
 ```
 
-_inherits from **[BitArchiveOpener](./BitArchiveOpener)**_.
+_inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**_.
 
 ## List of all members
 
 ### Public Members
+
 | Return type | Name     |
 |------------:|----------|
-|  | [BitExtractor](#bitextractor-const-bit7zlibrary-lib-const-bitinformat-formatbitformatauto-)( const Bit7zLibrary &lib, const BitInFormat &format=BitFormat::Auto ) |
-| void | [extract](#void-extract-const-wstring-in_file-const-wstring-out_dirl--const)( const wstring &in_file, const wstring &out_dir=L"" ) const |
-| void | [extractMatching](#void-extractmatching-const-wstring-in_file-const-wstring-item_filter-const-wstring-out_dirl--const)( const wstring &in_file, const wstring &item_filter, const wstring &out_dir=L"" ) const |
-| void | [extractMatchingRegex](#void-extractmatchingregex-const-wstring-in_file-const-wstring-regex-const-wstring-out_dir--const)( const wstring &in_file, const wstring &regex, const wstring &out_dir ) const |
-| void | [extractItems](#void-extractitems-const-wstring-in_file-const-vector-uint32_t--indices-const-wstring-out_dirl--const)( const wstring &in_file, const vector< uint32_t > &indices, const wstring &out_dir=L"" ) const |
-| void | [extract](#void-extract-const-wstring-in_file-vector-byte_t--out_buffer-unsigned-int-index0--const)( const wstring &in_file, vector< byte_t > &out_buffer, unsigned int index=0 ) const |
-| void | [extract](#void-extract-const-wstring-in_file-ostream-out_stream-unsigned-int-index0--const)( const wstring &in_file, ostream &out_stream, unsigned int index=0 ) const |
-| void | [extract](#void-extract-const-wstring-in_file-map-wstring-vector-byte_t---out_map--const)( const wstring &in_file, map< wstring, vector< byte_t > > &out_map ) const |
-| void | [test](#void-test-const-wstring-in_file--const)( const wstring &in_file ) const |
-| const BitInFormat & | [format](#virtual-const-bitinformat--format-const-override)() const override |
-| const BitInFormat & | [extractionFormat](#const-bitinformat--extractionformat-const)() const |
-| const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const)() const |
-| const wstring | [password](#const-wstring-password-const)() const |
-| bool | [isPasswordDefined](#bool-ispassworddefined-const)() const |
+|  | [BitExtractor](#bitextractor-const-bit7zlibrary-lib-const-bitinformat-format--bitformatauto-)( const Bit7zLibrary& lib, const BitInFormat& format = BitFormat::Auto ) |
+| void | [extract](#void-extract-input-in_archive-const-tstring-out_dir----const)( Input in_archive, const tstring& out_dir = {} ) const |
+| void | [extract](#void-extract-input-in_archive-vector-byte_t--out_buffer-uint32_t-index--0--const)( Input in_archive, vector< byte_t >& out_buffer, uint32_t index = 0 ) const |
+| void | [extract](#void-extract-input-in_archive-stdostream-out_stream-uint32_t-index--0--const)( Input in_archive, std::ostream& out_stream, uint32_t index = 0 ) const |
+| void | [extract](#void-extract-input-in_archive-stdmap-tstring-vector-byte_t---out_map--const)( Input in_archive, std::map< tstring, vector< byte_t > >& out_map ) const |
+| void | [extractMatching](#void-extractmatching-input-in_archive-const-tstring-item_filter-const-tstring-out_dir---filterpolicy-policy--filterpolicyinclude--const)( Input in_archive, const tstring& item_filter, const tstring& out_dir = {}, FilterPolicy policy = FilterPolicy::Include ) const |
+| void | [extractMatching](#void-extractmatching-input-in_archive-const-tstring-item_filter-vector-byte_t--out_buffer-filterpolicy-policy--filterpolicyinclude--const)( Input in_archive, const tstring& item_filter, vector< byte_t >& out_buffer, FilterPolicy policy = FilterPolicy::Include ) const |
+| void | [extractItems](#void-extractitems-input-in_archive-const-stdvector-uint32_t--indices-const-tstring-out_dir----const)( Input in_archive, const std::vector< uint32_t >& indices, const tstring& out_dir = {} ) const |
+| void | [extractMatchingRegex](#void-extractmatchingregex-input-in_archive-const-tstring-regex-const-tstring-out_dir---filterpolicy-policy--filterpolicyinclude--const)( Input in_archive, const tstring& regex, const tstring& out_dir = {}, FilterPolicy policy = FilterPolicy::Include ) const |
+| void | [extractMatchingRegex](#void-extractmatchingregex-input-in_archive-const-tstring-regex-vector-byte_t--out_buffer-filterpolicy-policy--filterpolicyinclude--const)( Input in_archive, const tstring& regex, vector< byte_t >& out_buffer, FilterPolicy policy = FilterPolicy::Include ) const |
+| void | [test](#void-test-input-in_archive--const)( Input in_archive ) const |
+| const BitInFormat & | [format](#virtual-const-bitinformat--format-const-noexcept-override)() const noexcept override |
+| const BitInFormat & | [extractionFormat](#const-bitinformat--extractionformat-const-noexcept)() const noexcept |
+| const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const-noexcept)() const noexcept |
+| tstring | [password](#tstring-password-const)() const |
+| bool | [retainDirectories](#bool-retaindirectories-const-noexcept)() const noexcept |
+| bool | [isPasswordDefined](#bool-ispassworddefined-const-noexcept)() const noexcept |
 | TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
 | ProgressCallback | [progressCallback](#progresscallback-progresscallback-const)() const |
 | RatioCallback | [ratioCallback](#ratiocallback-ratiocallback-const)() const |
 | FileCallback | [fileCallback](#filecallback-filecallback-const)() const |
 | PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
-| void | [setPassword](#virtual-void-setpassword-const-wstring-password-)( const wstring &password ) |
-| void | [clearPassword](#void-clearpassword)() |
-| void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback &callback ) |
-| void | [setProgressCallback](#void-setprogresscallback-const-progresscallback-callback-)( const ProgressCallback &callback ) |
-| void | [setRatioCallback](#void-setratiocallback-const-ratiocallback-callback-)( const RatioCallback &callback ) |
-| void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback &callback ) |
-| void | [setPasswordCallback](#void-setpasswordcallback-const-passwordcallback-callback-)( const PasswordCallback &callback ) |
-
+| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const)() const |
+| void | [setPassword](#virtual-void-setpassword-const-tstring-password-)( const tstring& password ) |
+| void | [clearPassword](#void-clearpassword-noexcept)() noexcept |
+| void | [setRetainDirectories](#void-setretaindirectories-bool-retain--noexcept)( bool retain ) noexcept |
+| void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback& callback ) |
+| void | [setProgressCallback](#void-setprogresscallback-const-progresscallback-callback-)( const ProgressCallback& callback ) |
+| void | [setRatioCallback](#void-setratiocallback-const-ratiocallback-callback-)( const RatioCallback& callback ) |
+| void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback& callback ) |
+| void | [setPasswordCallback](#void-setpasswordcallback-const-passwordcallback-callback-)( const PasswordCallback& callback ) |
+| void | [setOverwriteMode](#void-setoverwritemode-overwritemode-mode-)( OverwriteMode mode ) |
 
 ## Member Function Documentation
 
-#### BitExtractor( const [Bit7zLibrary](./Bit7zLibrary) &lib, const [BitInFormat](./BitInFormat) &format=BitFormat::Auto )
+### BitExtractor( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto )
+
 Constructs a BitExtractor object.
+The Bit7zLibrary parameter is needed to have access to the functionalities of the 7z DLLs. On the contrary, the BitInFormat is required to know the format of the in_file archives.
 
-The Bit7zLibrary parameter is needed in order to have access to the functionalities of the 7z DLLs. On the other hand, the BitInFormat is required in order to know the format of the input archive.
+**Note:** When bit7z is compiled using the BIT7Z_AUTO_FORMAT macro define, the format argument has default value BitFormat::Auto (automatic format detection of the in_file archive). Otherwise, when BIT7Z_AUTO_FORMAT is not defined (i.e., no auto format detection available), the format argument must be specified.
 
-**Note:** When bit7z is compiled using the BIT7Z_AUTO_FORMAT macro define, the format argument has default value BitFormat::Auto (automatic format detection of the input archive). On the other hand, when BIT7Z_AUTO_FORMAT is not defined (i.e. no auto format detection available) the format argument must be specified.
+_Parameters_:
 
-<br/>
+- **lib**: the 7z library to use.
+- **format**: the in_file archive format.<br/>
 
-#### void extract( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_dir=L"" ) const
-Extracts the given archive into the choosen directory.
+### void extract( Input in_archive, const [tstring](./bit7z)& out_dir = {} ) const
 
-<br/>
+Extracts the given archive to the chosen directory.
 
-#### void extractMatching( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &item_filter, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_dir=L"" ) const
-Extracts the wildcard matching files in the given archive into the choosen directory.
+_Parameters_:
 
-<br/>
+- **in_archive**: the input archive to be extracted.
+- **out_dir**: the output directory where extracted files will be put.<br/>
 
-#### void extractMatchingRegex( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &regex, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_dir ) const
-Extracts the regex matching files in the given archive into the choosen directory.
+### void extract( Input in_archive, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& out_buffer, uint32_t index = 0 ) const
+
+Extracts a file from the given archive to the output buffer.
+
+_Parameters_:
+
+- **in_archive**: the input archive to extract from.
+- **out_buffer**: the output buffer where the content of the extracted file will be put.
+- **index**: the index of the file to be extracted from the archive.<br/>
+
+### void extract( Input in_archive, [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& out_stream, uint32_t index = 0 ) const
+
+Extracts a file from the given archive to the output stream.
+
+_Parameters_:
+
+- **in_archive**: the input archive to extract from.
+- **out_stream**: the (binary) stream where the content of the extracted file will be put.
+- **index**: the index of the file to be extracted from the archive.<br/>
+
+### void extract( Input in_archive, [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z), [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) > >& out_map ) const
+
+Extracts the content of the given archive into a map of memory buffers, where the keys are the paths of the files (inside the archive), and the values are their decompressed contents.
+
+_Parameters_:
+
+- **in_archive**: the input archive to be extracted.
+- **out_map**: the output map.<br/>
+
+### void extractMatching( Input in_archive, const [tstring](./bit7z)& item_filter, const [tstring](./bit7z)& out_dir = {}, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
+
+Extracts the files in the archive that match the given wildcard pattern to the chosen directory.
+
+_Parameters_:
+
+- **in_archive**: the input archive to extract from.
+- **item_filter**: the wildcard pattern used for matching the paths of files inside the archive.
+- **out_dir**: the output directory where extracted files will be put.
+- **policy**: the filtering policy to be applied to the matched items.<br/>
+
+### void extractMatching( Input in_archive, const [tstring](./bit7z)& item_filter, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& out_buffer, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
+
+Extracts to the output buffer the first file in the archive matching the given wildcard pattern.
+
+_Parameters_:
+
+- **in_archive**: the input archive to extract from.
+- **item_filter**: the wildcard pattern used for matching the paths of files inside the archive.
+- **out_buffer**: the output buffer where to extract the file.
+- **policy**: the filtering policy to be applied to the matched items.<br/>
+
+### void extractItems( Input in_archive, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices, const [tstring](./bit7z)& out_dir = {} ) const
+
+Extracts the specified items from the given archive to the chosen directory.
+
+_Parameters_:
+
+- **in_archive**: the input archive to extract from.
+- **indices**: the indices of the files in the archive that should be extracted.
+- **out_dir**: the output directory where the extracted files will be placed.<br/>
+
+### void extractMatchingRegex( Input in_archive, const [tstring](./bit7z)& regex, const [tstring](./bit7z)& out_dir = {}, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
+
+Extracts the files in the archive that match the given regex pattern to the chosen directory.
 
 **Note:** Available only when compiling bit7z using the BIT7Z_REGEX_MATCHING preprocessor define.
 
-<br/>
+_Parameters_:
 
-#### void extractItems( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, const [vector](http://www.cplusplus.com/reference/vector/vector/)< uint32_t > &indices, const [wstring](http://www.cplusplus.com/reference/string/wstring/) &out_dir=L"" ) const
-Extracts the specified items in the given archive into the choosen directory.
+- **in_archive**: the input archive to extract from.
+- **regex**: the regex used for matching the paths of files inside the archive.
+- **out_dir**: the output directory where extracted files will be put.
+- **policy**: the filtering policy to be applied to the matched items.<br/>
 
-<br/>
+### void extractMatchingRegex( Input in_archive, const [tstring](./bit7z)& regex, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& out_buffer, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
 
-#### void extract( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, [vector](http://www.cplusplus.com/reference/vector/vector/)< [byte_t](./bit7z) > &out_buffer, unsigned int index=0 ) const
-Extracts a file from the given archive into the output buffer.
+Extracts the first file in the archive that matches the given regex pattern to the output buffer.
 
-<br/>
+**Note:** Available only when compiling bit7z using the BIT7Z_REGEX_MATCHING preprocessor define.
 
-#### void extract( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, [ostream](http://www.cplusplus.com/reference/ostream/ostream/) &out_stream, unsigned int index=0 ) const
-Extracts a file from the given archive into the output stream.
+_Parameters_:
 
-<br/>
+- **in_archive**: the input archive to extract from.
+- **regex**: the regex used for matching the paths of files inside the archive.
+- **out_buffer**: the output buffer where the extracted file will be put.
+- **policy**: the filtering policy to be applied to the matched items.<br/>
 
-#### void extract( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file, [map](http://www.cplusplus.com/reference/map/map/)< wstring, [vector](http://www.cplusplus.com/reference/vector/vector/)< [byte_t](./bit7z) > > &out_[map](http://www.cplusplus.com/reference/map/map/) ) const
-Extracts the content of the given archive into a map of memory buffers, where keys are the paths of the files (inside the archive) and values are the corresponding decompressed contents.
+### void test( Input in_archive ) const
 
-<br/>
-
-#### void test( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &in_file ) const
 Tests the given archive without extracting its content.
+If the archive is not valid, a BitException is thrown!
 
-If the input archive is not valid, a BitException is thrown!
+_Parameters_:
 
-<br/>
+- **in_archive**: the input archive to be tested.<br/>
 
-#### [virtual] const [BitInFormat](./BitInFormat) & format() const override
-Returns the archive format used by the archive opener. 
+### [virtual] const [BitInFormat](./BitInFormat) & format() const noexcept override
 
-<br/>
+Returns the archive format used by the archive opener.<br/>
 
-#### const [BitInFormat](./BitInFormat) & extractionFormat() const
-Returns the archive format used by the archive opener. 
+### const [BitInFormat](./BitInFormat) & extractionFormat() const noexcept
 
-<br/>
+Returns the archive format used by the archive opener.<br/>
 
-#### const [Bit7zLibrary](./Bit7zLibrary) & library() const
-Returns the Bit7zLibrary object used by the handler. 
+### const [Bit7zLibrary](./Bit7zLibrary) & library() const noexcept
 
-<br/>
+Returns the Bit7zLibrary object used by the handler.<br/>
 
-#### const wstring password() const
-Returns the password used to open, extract or encrypt the archive. 
+### [tstring](./bit7z) password() const
 
-<br/>
+Returns the password used to open, extract, or encrypt the archive.<br/>
 
-#### bool isPasswordDefined() const
-Returns true if a password is defined, false otherwise. 
+### bool retainDirectories() const noexcept
 
-<br/>
+Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.<br/>
 
-#### [TotalCallback](./bit7z) totalCallback() const
-Returns the current total callback. 
+### bool isPasswordDefined() const noexcept
 
-<br/>
+Returns a boolean value indicating whether a password is defined or not.<br/>
 
-#### [ProgressCallback](./bit7z) progressCallback() const
-Returns the current progress callback. 
+### [TotalCallback](./bit7z) totalCallback() const
 
-<br/>
+Returns the current total callback.<br/>
 
-#### [RatioCallback](./bit7z) ratioCallback() const
-Returns the current ratio callback. 
+### [ProgressCallback](./bit7z) progressCallback() const
 
-<br/>
+Returns the current progress callback.<br/>
 
-#### [FileCallback](./bit7z) fileCallback() const
-Returns the current file callback. 
+### [RatioCallback](./bit7z) ratioCallback() const
 
-<br/>
+Returns the current ratio callback.<br/>
 
-#### [PasswordCallback](./bit7z) passwordCallback() const
-Returns the current password callback. 
+### [FileCallback](./bit7z) fileCallback() const
 
-<br/>
+Returns the current file callback.<br/>
 
-#### [virtual] void setPassword( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &password )
+### [PasswordCallback](./bit7z) passwordCallback() const
+
+Returns the current password callback.<br/>
+
+### [OverwriteMode](./bit7z) overwriteMode() const
+
+Returns the current OverwriteMode.<br/>
+
+### [virtual] void setPassword( const [tstring](./bit7z)& password )
+
 Sets up a password to be used by the archive handler.
-
 The password will be used to encrypt/decrypt archives by using the default cryptographic method of the archive format.
 
-**Note:** Calling setPassword when the input archive is not encrypted does not have effect on the extraction process.
+**Note:** Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
 
-<br/>
+_Parameters_:
 
-#### void clearPassword()
+- **password**: the password to be used.<br/>
+
+### void clearPassword() noexcept
+
 Clear the current password used by the handler.
-
 Calling clearPassword() will disable the encryption/decryption of archives.
 
-**Note:** This is equivalent to calling setPassword(L""). 
+**Note:** This is equivalent to calling setPassword(L"").<br/>
 
-<br/>
+### void setRetainDirectories( bool retain ) noexcept
 
-#### void setTotalCallback( const [TotalCallback](./bit7z) &callback )
-Sets the callback to be called when the total size of an operation is available.
+Sets whether the operations' output will preserve the input's directory structure or not.
 
-<br/>
+_Parameters_:
 
-#### void setProgressCallback( const [ProgressCallback](./bit7z) &callback )
-Sets the callback to be called when the processed size of the ongoing operation is updated.
+- **retain**: the setting for preserving or not the input directory structure<br/>
 
-**Note:** The percentage of completition of the current operation can be obtained by calculating static_cast<int>( ( 100.0 * processed_size ) / total_size ).
+### void setTotalCallback( const [TotalCallback](./bit7z)& callback )
 
-<br/>
+Sets the function to be called when the total size of an operation is available.
 
-#### void setRatioCallback( const [RatioCallback](./bit7z) &callback )
-Sets the callback to be called when the input processed size and current output size of the ongoing operation are known.
+_Parameters_:
 
-**Note:** The ratio percentage of a compression operation can be obtained by calculating static_cast<int>( ( 100.0 * output_size ) / input_size ).
+- **callback**: the total callback to be used.<br/>
 
-<br/>
+### void setProgressCallback( const [ProgressCallback](./bit7z)& callback )
 
-#### void setFileCallback( const [FileCallback](./bit7z) &callback )
-Sets the callback to be called when the currently file being processed changes.
+Sets the function to be called when the processed size of the ongoing operation is updated.
 
-<br/>
+**Note:** The completion percentage of the current operation can be obtained by calculating `static_cast<int>( ( 100.0 * processed_size ) / total_size )`.
 
-#### void setPasswordCallback( const [PasswordCallback](./bit7z) &callback )
-Sets the callback to be called when a password is needed to complete the ongoing operation.
+_Parameters_:
 
-<br/>
+- **callback**: the progress callback to be used.<br/>
 
+### void setRatioCallback( const [RatioCallback](./bit7z)& callback )
+
+Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
+
+**Note:** The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>( ( 100.0 * output_size ) / input_size )`.
+
+_Parameters_:
+
+- **callback**: the ratio callback to be used.<br/>
+
+### void setFileCallback( const [FileCallback](./bit7z)& callback )
+
+Sets the function to be called when the current file being processed changes.
+
+_Parameters_:
+
+- **callback**: the file callback to be used.<br/>
+
+### void setPasswordCallback( const [PasswordCallback](./bit7z)& callback )
+
+Sets the function to be called when a password is needed to complete the ongoing operation.
+
+_Parameters_:
+
+- **callback**: the password callback to be used.<br/>
+
+### void setOverwriteMode( [OverwriteMode](./bit7z) mode )
+
+Sets how the handler should behave when it tries to output to an existing file or buffer.
+
+_Parameters_:
+
+- **mode**: the [OverwriteMode](./bit7z) to be used by the handler.<br/>

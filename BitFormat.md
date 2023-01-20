@@ -1,10 +1,9 @@
-The namespace BitFormat contains a set of archive formats usable with bit7z classes. 
-
+The namespace that contains a set of archive formats usable with bit7z classes.
 ## Constants
 
 | Type        | Name     | Description |
 |------------:|----------|-------------|
-| const [BitInFormat](./BitInFormat) | BitFormat::Auto | Automatic Format Detection (available only when compiling bit7z using the BIT7Z_AUTO_FORMAT preprocessor define) |
+| const [BitInFormat](./BitInFormat) | BitFormat::Auto | Automatic Format Detection (available only when compiling bit7z using the `BIT7Z_AUTO_FORMAT` option). |
 | const [BitInFormat](./BitInFormat) | BitFormat::Rar | RAR Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Arj | ARJ Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Z | Z Archive Format. |
@@ -14,6 +13,7 @@ The namespace BitFormat contains a set of archive formats usable with bit7z clas
 | const [BitInFormat](./BitInFormat) | BitFormat::Lzma | LZMA Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Lzma86 | LZMA86 Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Ppmd | PPMD Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::Vhdx | VHDX Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::COFF | COFF Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Ext | EXT Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::VMDK | VMDK Archive Format. |

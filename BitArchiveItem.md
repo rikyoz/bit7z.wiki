@@ -1,83 +1,97 @@
-The BitArchiveItem class represents an item contained in an archive and contains all its properties. 
+The [BitArchiveItem](./BitArchiveItem) class represents a generic item inside an archive.
 
 ```cpp
-#include "bitarchiveitem.hpp"
+#include <bit7z/bitarchiveitem.hpp>
 ```
+
+_inherits from **[BitGenericItem](./BitGenericItem)**_.
 
 ## List of all members
 
 ### Public Members
+
 | Return type | Name     |
 |------------:|----------|
-|  | [~BitArchiveItem](#virtual-bitarchiveitem)() |
-| uint32_t | [index](#uint32_t-index-const)() const |
-| bool | [isDir](#bool-isdir-const)() const |
-| wstring | [name](#wstring-name-const)() const |
-| wstring | [extension](#wstring-extension-const)() const |
-| wstring | [path](#wstring-path-const)() const |
-| uint64_t | [size](#uint64_t-size-const)() const |
+|  | [~BitArchiveItem](#bitarchiveitem-override--default)() override = default |
+| uint32_t | [index](#uint32_t-index-const-noexcept)() const noexcept |
+| bool | [isDir](#virtual-bool-isdir-const-override)() const override |
+| tstring | [name](#virtual-tstring-name-const-override)() const override |
+| tstring | [extension](#tstring-extension-const)() const |
+| tstring | [path](#virtual-tstring-path-const-override)() const override |
+| uint64_t | [size](#virtual-uint64_t-size-const-override)() const override |
+| time_type | [creationTime](#time_type-creationtime-const)() const |
+| time_type | [lastAccessTime](#time_type-lastaccesstime-const)() const |
+| time_type | [lastWriteTime](#time_type-lastwritetime-const)() const |
+| uint32_t | [attributes](#virtual-uint32_t-attributes-const-override)() const override |
 | uint64_t | [packSize](#uint64_t-packsize-const)() const |
+| uint32_t | [crc](#uint32_t-crc-const)() const |
 | bool | [isEncrypted](#bool-isencrypted-const)() const |
-| BitPropVariant | [getProperty](#bitpropvariant-getproperty-bitproperty-property--const)( BitProperty property ) const |
-| map< BitProperty, BitPropVariant > | [itemProperties](#map-bitproperty-bitpropvariant--itemproperties-const)() const |
-
+| BitPropVariant | [itemProperty](#pure-virtual-bitpropvariant-itemproperty-bitproperty-property--const--0)( BitProperty property ) const = 0 |
 
 ## Member Function Documentation
 
-#### [virtual] ~BitArchiveItem()
-BitArchiveItem destructor.
+### ~BitArchiveItem() override = default
 
-<br/>
+BitArchiveItem destructor.<br/>
 
-#### uint32_t index() const
-Returns the index of the item in the archive. 
+### uint32_t index() const noexcept
 
-<br/>
+Returns the index of the item in the archive.<br/>
 
-#### bool isDir() const
-Returns true if and only if the item is a directory (i.e. it has the property BitProperty::IsDir). 
+### [virtual] bool isDir() const override
 
-<br/>
+Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).<br/>
 
-#### wstring name() const
-Returns the name of the item, if available or inferable from the path, or an empty string otherwise. 
+### [virtual] [tstring](./bit7z) name() const override
 
-<br/>
+Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.<br/>
 
-#### wstring extension() const
-Returns the extension of the item, if available or inferable from the name, or an empty string otherwise (e.g. when the item is a folder). 
+### [tstring](./bit7z) extension() const
 
-<br/>
+Returns the extension of the item, if available or if it can be inferred from the name; otherwise it returns an empty string (e.g., when the item is a folder).<br/>
 
-#### wstring path() const
-Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise. 
+### [virtual] [tstring](./bit7z) path() const override
 
-<br/>
+Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
 
-#### uint64_t size() const
-Returns the uncompressed size of the item. 
+### [virtual] uint64_t size() const override
 
-<br/>
+Returns the uncompressed size of the item.<br/>
 
-#### uint64_t packSize() const
-Returns the compressed size of the item. 
+### [time_type](./bit7z) creationTime() const
 
-<br/>
+Returns the item creation time.<br/>
 
-#### bool isEncrypted() const
-Returns true if and only if the item is encrypted. 
+### [time_type](./bit7z) lastAccessTime() const
 
-<br/>
+Returns the item last access time.<br/>
 
-#### [BitPropVariant](./BitPropVariant) getProperty( [BitProperty](./bit7z) property ) const
+### [time_type](./bit7z) lastWriteTime() const
+
+Returns the item last write time.<br/>
+
+### [virtual] uint32_t attributes() const override
+
+Returns the item attributes.<br/>
+
+### uint64_t packSize() const
+
+Returns the compressed size of the item.<br/>
+
+### uint32_t crc() const
+
+Returns the CRC value of the item.<br/>
+
+### bool isEncrypted() const
+
+Returns true if and only if the item is encrypted.<br/>
+
+### [pure virtual] [BitPropVariant](./BitPropVariant) itemProperty( [BitProperty](./bit7z) property ) const = 0
+
 Gets the specified item property.
 
-Returns the value of the item property, if available, or an empty BitPropVariant. 
+_Parameters_:
 
-<br/>
+- **property**: the property to be retrieved.
 
-#### map< [BitProperty](./bit7z), [BitPropVariant](./BitPropVariant) > itemProperties() const
-Returns a map of all the available (i.e. non empty) item properties and their respective values. 
-
-<br/>
-
+Returns the value of the item property, if available, or an empty BitPropVariant.<br/>

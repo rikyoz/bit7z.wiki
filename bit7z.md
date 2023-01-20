@@ -1,42 +1,89 @@
+The main namespace of the bit7z library.
 
 ## Types
 
 |             | Name     |
 |------------:|----------|
-| enum | [BitCompressionLevel](#enum-bitcompressionlevel) { NONE, FASTEST, FAST, NORMAL, MAX, ULTRA } |
-| enum | [BitCompressionMethod](#enum-bitcompressionmethod) { Copy, Deflate, Deflate64, BZip2, Lzma, Lzma2, Ppmd } |
-| enum | [FormatFeatures](#enum-formatfeatures) { MULTIPLE_FILES, SOLID_ARCHIVE, COMPRESSION_LEVEL, ENCRYPTION, HEADER_ENCRYPTION, INMEM_COMPRESSION, MULTIPLE_METHODS } |
-| enum | [BitProperty](#enum-bitproperty) { NoProperty, MainSubfile, HandlerItemIndex, Path, Name, Extension, IsDir, Size, PackSize, Attrib, CTime, ATime, MTime, Solid, Commented, Encrypted, SplitBefore, SplitAfter, DictionarySize, CRC, Type, IsAnti, Method, HostOS, FileSystem, User, Group, Block, Comment, Position, Prefix, NumSubDirs, NumSubFiles, UnpackVer, Volume, IsVolume, Offset, Links, NumBlocks, NumVolumes, TimeType, Bit64, BigEndian, Cpu, PhySize, HeadersSize, Checksum, Characts, Va, Id, ShortName, CreatorApp, SectorSize, PosixAttrib, SymLink, Error, TotalSize, FreeSpace, ClusterSize, VolumeName, LocalName, Provider, NtSecure, IsAltStream, IsAux, IsDeleted, IsTree, Sha1, Sha256, ErrorType, NumErrors, ErrorFlags, WarningFlags, Warning, NumStreams, NumAltStreams, AltStreamsSize, VirtualSize, UnpackSize, TotalPhySize, VolumeIndex, SubType, ShortComment, CodePage, IsNotArcType, PhySizeCantBeDetected, ZerosTailIsAllowed, TailSize, EmbeddedStubSize, NtReparse, HardLink, INode, StreamId, ReadOnly, OutName, CopyLink } |
-| enum | [BitPropVariantType](#enum-bitpropvarianttype) { Empty, Bool, String, UInt8, UInt16, UInt32, UInt64, Int8, Int16, Int32, Int64, Filetime } |
+| enum class | [UpdateMode](#enum-class-updatemode) { None, Append, Update, Overwrite } |
+| enum class | [OverwriteMode](#enum-class-overwritemode) { None, Overwrite, Skip } |
+| enum class | [BitCompressionLevel](#enum-class-bitcompressionlevel) { None, Fastest, Fast, Normal, Max, Ultra } |
+| enum class | [BitCompressionMethod](#enum-class-bitcompressionmethod) { Copy, Deflate, Deflate64, BZip2, Lzma, Lzma2, Ppmd } |
+| enum class | [BitError](#enum-class-biterror) { Fail, FilterNotSpecified, FormatFeatureNotSupported, IndicesNotSpecified, InvalidArchivePath, InvalidOutputBufferSize, InvalidCompressionMethod, InvalidDictionarySize, InvalidIndex, InvalidWordSize, ItemIsAFolder, ItemMarkedAsDeleted, NoMatchingExtension, NoMatchingItems, NoMatchingSignature, NonEmptyOutputBuffer, RequestedWrongVariantType, UnsupportedOperation, WrongUpdateMode } |
+| enum class | [FilterPolicy](#enum-class-filterpolicy) { Include, Exclude } |
+| enum class | [FormatFeatures](#enum-class-formatfeatures) { MultipleFiles, SolidArchive, CompressionLevel, Encryption, HeaderEncryption, MultipleMethods } |
+| enum class | [BitProperty](#enum-class-bitproperty) { NoProperty, MainSubfile, HandlerItemIndex, Path, Name, Extension, IsDir, Size, PackSize, Attrib, CTime, ATime, MTime, Solid, Commented, Encrypted, SplitBefore, SplitAfter, DictionarySize, CRC, Type, IsAnti, Method, HostOS, FileSystem, User, Group, Block, Comment, Position, Prefix, NumSubDirs, NumSubFiles, UnpackVer, Volume, IsVolume, Offset, Links, NumBlocks, NumVolumes, TimeType, Bit64, BigEndian, Cpu, PhySize, HeadersSize, Checksum, Characts, Va, Id, ShortName, CreatorApp, SectorSize, PosixAttrib, SymLink, Error, TotalSize, FreeSpace, ClusterSize, VolumeName, LocalName, Provider, NtSecure, IsAltStream, IsAux, IsDeleted, IsTree, Sha1, Sha256, ErrorType, NumErrors, ErrorFlags, WarningFlags, Warning, NumStreams, NumAltStreams, AltStreamsSize, VirtualSize, UnpackSize, TotalPhySize, VolumeIndex, SubType, ShortComment, CodePage, IsNotArcType, PhySizeCantBeDetected, ZerosTailIsAllowed, TailSize, EmbeddedStubSize, NtReparse, HardLink, INode, StreamId, ReadOnly, OutName, CopyLink } |
+| enum class | [BitPropVariantType](#enum-class-bitpropvarianttype) { Empty, Bool, String, UInt8, UInt16, UInt32, UInt64, Int8, Int16, Int32, Int64, FileTime } |
 | typedef | [TotalCallback](#typedef-totalcallback) |
 | typedef | [ProgressCallback](#typedef-progresscallback) |
 | typedef | [RatioCallback](#typedef-ratiocallback) |
 | typedef | [FileCallback](#typedef-filecallback) |
 | typedef | [PasswordCallback](#typedef-passwordcallback) |
-| typedef | [FeaturesSet](#typedef-featuresset) |
+| typedef | [time_type](#typedef-time_type) |
 | typedef | [byte_t](#typedef-byte_t) |
+| typedef | [tchar](#typedef-tchar) |
+| typedef | [tstring](#typedef-tstring) |
+| typedef | [tregex](#typedef-tregex) |
 
 ## Types Documentation
 
-#### enum BitCompressionLevel
-The BitCompressionLevel enum represents the compression level used by 7z when creating archives.
+### enum class UpdateMode
+
+Enumeration representing how an archive creator should deal when the output archive already exists.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| NONE | 0 | Copy mode (no compression) |
-| FASTEST | 1 | Fastest compressing. |
-| FAST | 3 | Fast compressing. |
-| NORMAL | 5 | Normal compressing. |
-| MAX | 7 | Maximum compressing. |
-| ULTRA | 9 | Ultra compressing. |
-<br/>
+| None | 0 | The creator will throw an exception (unless the OverwriteMode is not None). |
+| Append | 1 | The creator will append the new items to the existing archive. |
+| Update | 2 | New items whose path already exists in the archive will overwrite the old ones, other will be appended. |
+| Overwrite | Update | **Deprecated**: since v4.0; please use the UpdateMode::Update enumerator. |
 
 ```cpp
-#include "bitcompressionlevel.hpp"
+#include <bit7z/bitabstractarchivecreator.hpp>
 ```
+
 <br/>
 
-#### enum BitCompressionMethod
+### enum class OverwriteMode
+
+Enumeration representing how a handler should deal when an output file already exists.
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| None | 0 | The handler will throw an exception if the output file or buffer already exists. |
+| Overwrite | 1 | The handler will overwrite the old file or buffer with the new one. |
+| Skip | 2 | The handler will skip writing to the output file or buffer. |
+
+```cpp
+#include <bit7z/bitabstractarchivehandler.hpp>
+```
+
+<br/>
+
+### enum class BitCompressionLevel
+
+The [BitCompressionLevel](./bit7z) enum represents the compression level used by 7z when creating archives.
+
+**Note:** It uses the same values as used by [7-zip](https://sevenzip.osdn.jp/chm/cmdline/switches/method.htm#ZipX).
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| None | 0 | Copy mode (no compression) |
+| Fastest | 1 | Fastest compressing. |
+| Fast | 3 | Fast compressing. |
+| Normal | 5 | Normal compressing. |
+| Max | 7 | Maximum compressing. |
+| Ultra | 9 | Ultra compressing. |
+
+```cpp
+#include <bit7z/bitcompressionlevel.hpp>
+```
+
+<br/>
+
+### enum class BitCompressionMethod
+
+The [BitCompressionMethod](./bit7z) enum represents the compression methods used by 7z when creating archives.
+
 | Constant | Value | Description |
 |----------|-------|-------------|
 | Copy | 0 |  |
@@ -46,33 +93,83 @@ The BitCompressionLevel enum represents the compression level used by 7z when cr
 | Lzma | 4 |  |
 | Lzma2 | 5 |  |
 | Ppmd | 6 |  |
-<br/>
 
 ```cpp
-#include "bitcompressionmethod.hpp"
+#include <bit7z/bitcompressionmethod.hpp>
 ```
+
 <br/>
 
-#### enum FormatFeatures
-The FormatFeatures enum specifies the features supported by an archive file format.
+### enum class BitError
+
+The [BitError](./bit7z) enum struct values represent bit7z specific errors.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| MULTIPLE_FILES | 1 << 0 | The format can compress/extract multiple files (2^0 = 0000001) |
-| SOLID_ARCHIVE | 1 << 1 | The format supports solid archives (2^1 = 0000010) |
-| COMPRESSION_LEVEL | 1 << 2 | The format is able to use different compression levels (2^2 = 0000100) |
-| ENCRYPTION | 1 << 3 | The format supports archive encryption (2^3 = 0001000) |
-| HEADER_ENCRYPTION | 1 << 4 | The format can encrypt the file names (2^4 = 0010000) |
-| INMEM_COMPRESSION | 1 << 5 | The format is able to create archives in-memory (2^5 = 0100000) |
-| MULTIPLE_METHODS | 1 << 6 | The format can use different compression methods (2^6 = 1000000) |
-<br/>
+| Fail | 1 |  |
+| FilterNotSpecified | 1 |  |
+| FormatFeatureNotSupported | 2 |  |
+| IndicesNotSpecified | 3 |  |
+| InvalidArchivePath | 4 |  |
+| InvalidOutputBufferSize | 5 |  |
+| InvalidCompressionMethod | 6 |  |
+| InvalidDictionarySize | 7 |  |
+| InvalidIndex | 8 |  |
+| InvalidWordSize | 9 |  |
+| ItemIsAFolder | 10 |  |
+| ItemMarkedAsDeleted | 11 |  |
+| NoMatchingExtension | 12 |  |
+| NoMatchingItems | 13 |  |
+| NoMatchingSignature | 14 |  |
+| NonEmptyOutputBuffer | 15 |  |
+| RequestedWrongVariantType | 16 |  |
+| UnsupportedOperation | 17 |  |
+| WrongUpdateMode | 18 |  |
 
 ```cpp
-#include "bitformat.hpp"
+#include <bit7z/biterror.hpp>
 ```
+
 <br/>
 
-#### enum BitProperty
+### enum class FilterPolicy
+
+Enumeration representing the policy according to which the extractor should handle the items that match the pattern given by the user.
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| Include | 0 | Extract the items that match the pattern. |
+| Exclude | 1 | Do not extract the items that match the pattern. |
+
+```cpp
+#include <bit7z/bitextractor.hpp>
+```
+
+<br/>
+
+### enum class FormatFeatures
+
+The [FormatFeatures](./bit7z) enum specifies the features supported by an archive file format.
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| MultipleFiles | 1 << 0 | The format can compress/extract multiple files (2^0 = 0000001) |
+| SolidArchive | 1 << 1 | The format supports solid archives (2^1 = 0000010) |
+| CompressionLevel | 1 << 2 | The format is able to use different compression levels (2^2 = 0000100) |
+| Encryption | 1 << 3 | The format supports archive encryption (2^3 = 0001000) |
+| HeaderEncryption | 1 << 4 | The format can encrypt the file names (2^4 = 0010000) |
+| MultipleMethods | 1 << 5 | The format can use different compression methods (2^6 = 0100000) |
+
+```cpp
+#include <bit7z/bitformat.hpp>
+```
+
+<br/>
+
+### enum class BitProperty
+
+The [BitProperty](./bit7z) enum represents the archive/item properties that 7-zip can read or write.
+
 | Constant | Value | Description |
 |----------|-------|-------------|
 | NoProperty | 0 |  |
@@ -171,14 +268,17 @@ The FormatFeatures enum specifies the features supported by an archive file form
 | ReadOnly | 93 |  |
 | OutName | 94 |  |
 | CopyLink | 95 |  |
-<br/>
 
 ```cpp
-#include "bitpropvariant.hpp"
+#include <bit7z/bitpropvariant.hpp>
 ```
+
 <br/>
 
-#### enum BitPropVariantType
+### enum class BitPropVariantType
+
+The [BitPropVariantType](./bit7z) enum represents the possible types that a [BitPropVariant](./BitPropVariant) can store.
+
 | Constant | Value | Description |
 |----------|-------|-------------|
 | Empty | 0 | Empty BitPropVariant type. |
@@ -192,72 +292,136 @@ The FormatFeatures enum specifies the features supported by an archive file form
 | Int16 | 8 | 16-bit signed int BitPropVariant type |
 | Int32 | 9 | 32-bit signed int BitPropVariant type |
 | Int64 | 10 | 64-bit signed int BitPropVariant type |
-| Filetime | 11 | FILETIME BitPropVariant type. |
-<br/>
+| FileTime | 11 | FILETIME BitPropVariant type. |
 
 ```cpp
-#include "bitpropvariant.hpp"
+#include <bit7z/bitpropvariant.hpp>
 ```
+
 <br/>
 
-#### typedef TotalCallback
-Typedef for ```function< void(uint64_t total_size) >```.<br/>
-A std::function whose argument is the total size of the ongoing operation.
+### typedef TotalCallback
+
+Alias for `function< void(uint64_t) >`.<br/>
+
+A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function) whose argument is the total size of the ongoing operation.
 
 ```cpp
-#include "bitarchivehandler.hpp"
+#include <bit7z/bitabstractarchivehandler.hpp>
 ```
+
 <br/>
 
-#### typedef ProgressCallback
-Typedef for ```function< void(uint64_t progress_size) >```.<br/>
-A std::function whose argument is the current processed size of the ongoing operation.
+### typedef ProgressCallback
+
+Alias for `function< bool(uint64_t) >`.<br/>
+
+A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function) whose argument is the currently processed size of the ongoing operation and returns true or false whether the operation must continue or not.
 
 ```cpp
-#include "bitarchivehandler.hpp"
+#include <bit7z/bitabstractarchivehandler.hpp>
 ```
+
 <br/>
 
-#### typedef RatioCallback
-Typedef for ```function< void(uint64_t input_size, uint64_t output_size) >```.<br/>
-A std::function whose arguments are the current processed input size and the current output size of the ongoing operation.
+### typedef RatioCallback
+
+Alias for `function< void(uint64_t, uint64_t) >`.<br/>
+
+A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function) whose arguments are the current processed input size, and the current output size of the ongoing operation.
 
 ```cpp
-#include "bitarchivehandler.hpp"
+#include <bit7z/bitabstractarchivehandler.hpp>
 ```
+
 <br/>
 
-#### typedef FileCallback
-Typedef for ```function< void(wstring filename) >```.<br/>
-A std::function whose argument is the name of the file currently being processed by the ongoing operation.
+### typedef FileCallback
+
+Alias for `function< void(tstring) >`.<br/>
+
+A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function) whose argument is the path, in the archive, of the file currently being processed by the ongoing operation.
 
 ```cpp
-#include "bitarchivehandler.hpp"
+#include <bit7z/bitabstractarchivehandler.hpp>
 ```
+
 <br/>
 
-#### typedef PasswordCallback
-Typedef for ```function< wstring() >```.<br/>
-A std::function which returns the password to be used in order to handle an archive.
+### typedef PasswordCallback
+
+Alias for `function< tstring() >`.<br/>
+
+A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function) returning the password to be used to handle an archive.
 
 ```cpp
-#include "bitarchivehandler.hpp"
+#include <bit7z/bitabstractarchivehandler.hpp>
 ```
+
 <br/>
 
-#### typedef FeaturesSet
-Typedef for ```std::bitset< 7 >```.<br/>
-```cpp
-#include "bitformat.hpp"
-```
-<br/>
+### typedef time_type
 
-#### typedef byte_t
-Typedef for ```unsigned char```.<br/>
-A type representing a byte (equivalent to an unsigned char).
+Alias for `std::chrono::time_point< std::chrono::system_clock >`.<br/>
+
+A type representing a time point measured using the system clock.
 
 ```cpp
-#include "bittypes.hpp"
+#include <bit7z/bitpropvariant.hpp>
 ```
+
 <br/>
 
+### typedef byte_t
+
+Alias for `unsigned char`.<br/>
+
+A type representing a byte.
+
+```cpp
+#include <bit7z/bittypes.hpp>
+```
+
+<br/>
+
+### typedef tchar
+
+Alias for `char`.<br/>
+
+**Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, `tchar` is an alias of `wchar_t`.
+
+```cpp
+#include <bit7z/bittypes.hpp>
+```
+
+<br/>
+
+### typedef tstring
+
+Alias for `std::basic_string< tchar >`.<br/>
+
+**Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, `tstring` is equivalent to a [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string). Otherwise, it is equivalent to a [std::string](https://en.cppreference.com/w/cpp/string/basic_string) (default alias).
+
+```cpp
+#include <bit7z/bittypes.hpp>
+```
+
+<br/>
+
+### typedef tregex
+
+Alias for `std::basic_regex< tchar >`.<br/>
+
+**Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, `tregex` is equivalent to a [std::wregex](https://en.cppreference.com/w/cpp/regex/basic_regex). Otherwise, it is equivalent to a [std::regex](https://en.cppreference.com/w/cpp/regex/basic_regex) (default alias).
+
+```cpp
+#include <bit7z/bittypes.hpp>
+```
+
+<br/>
+
+## Constants
+
+| Type        | Name     | Description |
+|------------:|----------|-------------|
+| constexpr auto | bit7z::default_library | The default file path for the 7-zip shared library to be used by bit7z in case the user doesn't pass a path to the constructor of the Bit7zLibrary class. |

@@ -1,53 +1,68 @@
-The BitException class represents a generic exception thrown from the bit7z classes. 
+The [BitException](./BitException) class represents a generic exception thrown from the bit7z classes.
 
 ```cpp
-#include "bitexception.hpp"
+#include <bit7z/bitexception.hpp>
 ```
 
-_inherits from **runtime_error**_.
+_inherits from **system_error**_.
 
 ## List of all members
 
 ### Public Members
+
 | Return type | Name     |
 |------------:|----------|
-|  | [BitException](#bitexception-const-char-message-hresult-codee_fail-)( const char *message, HRESULT code=E_FAIL ) |
-|  | [BitException](#bitexception-const-char-message-dword-code-)( const char *message, DWORD code ) |
-|  | [BitException](#bitexception-const-wstring-message-hresult-codee_fail-)( const wstring &message, HRESULT code=E_FAIL ) |
-|  | [BitException](#bitexception-const-wstring-message-dword-code-)( const wstring &message, DWORD code ) |
-| HRESULT | [getErrorCode](#hresult-geterrorcode)() |
-
+|  | [BitException](#bitexception-const-char-message-stderror_code-code-failedfiles-files---)( const char* message, std::error_code code, FailedFiles&& files = {} ) |
+|  | [BitException](#bitexception-const-char-message-stderror_code-code-const-tstring-file-)( const char* message, std::error_code code, const tstring& file ) |
+|  | [BitException](#bitexception-const-stdstring-message-stderror_code-code-)( const std::string& message, std::error_code code ) |
+| native_code_type | [nativeCode](#native_code_type-nativecode-const-noexcept)() const noexcept |
+| HRESULT | [hresultCode](#hresult-hresultcode-const-noexcept)() const noexcept |
+| int | [posixCode](#int-posixcode-const-noexcept)() const noexcept |
+| const FailedFiles & | [failedFiles](#const-failedfiles--failedfiles-const-noexcept)() const noexcept |
 
 ## Member Function Documentation
 
-#### BitException( const char *message, HRESULT code=E_FAIL )
+### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, [FailedFiles](./bit7z)&& files = {} )
+
+Constructs a BitException object with the given message, and the specific files that failed.
+
+_Parameters_:
+
+- **message**: the message associated with the exception object.
+- **files**: the vector of files that failed, with the corresponding error codes.
+- **code**: the HRESULT code associated with the exception object.<br/>
+
+### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, const [tstring](./bit7z)& file )
+
+Constructs a BitException object with the given message, and the specific file that failed.
+
+_Parameters_:
+
+- **message**: the message associated with the exception object.
+- **file**: the file that failed during the operation.
+- **code**: the HRESULT code associated with the exception object.<br/>
+
+### BitException( const [std::string](https://en.cppreference.com/w/cpp/string/basic_string)& message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code )
+
 Constructs a BitException object with the given message.
 
-<br/>
+_Parameters_:
 
-#### BitException( const char *message, DWORD code )
-Constructs a BitException object with the given message.
+- **message**: the message associated with the exception object.
+- **code**: the HRESULT code associated with the exception object.<br/>
 
-**Note:** The Win32 error code is converted to a HRESULT code through HRESULT_FROM_WIN32 macro.
+### native_code_type nativeCode() const noexcept
 
-<br/>
+Returns the native error code (e.g., HRESULT on Windows, int elsewhere) corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).<br/>
 
-#### BitException( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &message, HRESULT code=E_FAIL )
-Constructs a BitException object with the given message.
+### HRESULT hresultCode() const noexcept
 
-**Note:** The wstring argument is converted into a string and then passed to the base class constructor.
+Returns the HRESULT error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).<br/>
 
-<br/>
+### int posixCode() const noexcept
 
-#### BitException( const [wstring](http://www.cplusplus.com/reference/string/wstring/) &message, DWORD code )
-Constructs a BitException object with the given message.
+Returns the POSIX error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).<br/>
 
-**Note:** The wstring argument is converted into a string and then passed to the base class constructor.
+### const [FailedFiles](./bit7z) & failedFiles() const noexcept
 
-<br/>
-
-#### HRESULT getErrorCode()
-Returns the HRESULT code associated with the exception object. 
-
-<br/>
-
+Returns the vector of files that caused the exception to be thrown, along with the corresponding error codes.<br/>

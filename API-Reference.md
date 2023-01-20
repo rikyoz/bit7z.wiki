@@ -1,21 +1,35 @@
-_main classes_
-- [[Bit7zLibrary]]
-- [[BitCompressor]]
-- [[BitMemCompressor]]
-- [[BitExtractor]]
-- [[BitMemExtractor]]
-- [[BitArchiveInfo]]
-- [[BitArchiveItem]]
-- [[BitInFormat]]
-- [[BitInOutFormat]]
-- [[BitException]]
+##### _main classes and type aliases_
 
-_other classes_
-- [[BitArchiveCreator]]
-- [[BitArchiveOpener]]
-- [[BitArchiveHandler]]
+- [[Bit7zLibrary]]
+- [[BitArchiveEditor]]
+- [[BitArchiveReader]]
+- [[BitArchiveWriter]]
+- [[BitException]]
+- [[BitFileCompressor]]
+- [[BitFileExtractor]]
+- [[BitMemCompressor]]
+- [[BitMemExtractor]]
+- [[BitStreamCompressor]]
+- [[BitStreamExtractor]]
+- [[BitInFormat]]
+  - [[BitInOutFormat]]
+
+##### _other classes_
+
+- [[BitAbstractArchiveHandler]]
+  - [[BitAbstractArchiveCreator]]
+  - [[BitAbstractArchiveOpener]]
+- [[BitArchiveItem]]
+  - [[BitArchiveItemInfo]]
+  - [[BitArchiveItemOffset]]
+- [[BitCompressor]]
+- [[BitExtractor]]
+- [[BitInputArchive]]
+- [[BitItemsVector]]
+- [[BitOutputArchive]]
 - [[BitPropVariant]]
 
-_namespaces_
+##### _namespaces_
+
 - [[bit7z]]
-	- [[BitFormat]]
+  - [[BitFormat]]
