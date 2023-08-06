@@ -1,7 +1,8 @@
-In order to use the library within your project you need:
+To use the library within your project, you need:
 
-+ **Target Operating System:** Windows, Linux, macOS[^1].
-+ **Architecture:** x86, x86_64.
++ **Target Operating System:** Windows, Linux, macOS, Android[^1].
++ **Architecture:** x86, x86_64, arm, arm64.
++ **Language Standard:** C++11 (for using the library), C++14 (for building the library).
 + **Compiler:** MSVC 2015 or later[^2], MinGW v6.4 or later, GCC v4.9 or later, Clang 3.5 or later.
 + **Shared Library:** a 7-zip `.dll` library on Windows, a 7-zip/p7zip `.so` library on Unix.
 
