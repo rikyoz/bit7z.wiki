@@ -43,7 +43,7 @@
 - [[BitCompressor]]
 - [[BitExtractor]]
 - [[BitInputArchive]]
-  - [[BitInputArchive::const_iterator|BitInputArchive_const_iterator]]
+  - [[BitInputArchive::ConstIterator|BitInputArchive_ConstIterator]]
 - [[BitItemsVector]]
 - [[BitOutputArchive]]
 - [[BitPropVariant]]
