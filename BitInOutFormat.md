@@ -1,5 +1,5 @@
 The [BitInOutFormat](./BitInOutFormat) class specifies a format available for creating new archives and extract old ones.
-Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
+> 🛈 **Note:** Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
 
 ```cpp
 #include <bit7z/bitformat.hpp>
@@ -14,13 +14,13 @@ _inherits from **[BitInFormat](./BitInFormat)**_.
 | Return type | Name     |
 |------------:|----------|
 | constexpr | [BitInOutFormat](#constexpr-bitinoutformat-unsigned-char-value-const-tchar-ext-bitcompressionmethod-defaultmethod-formatfeatures-features--noexcept)( unsigned char value, const tchar* ext, BitCompressionMethod defaultMethod, FormatFeatures features ) noexcept |
-| const tchar * | [extension](#const-tchar--extension-const-noexcept)() const noexcept |
-| FormatFeatures | [features](#formatfeatures-features-const-noexcept)() const noexcept |
-| bool | [hasFeature](#bool-hasfeature-formatfeatures-feature--const-noexcept)( FormatFeatures feature ) const noexcept |
-| BitCompressionMethod | [defaultMethod](#bitcompressionmethod-defaultmethod-const-noexcept)() const noexcept |
-| unsigned char | [value](#unsigned-char-value-const-noexcept)() const noexcept |
-| bool | [operator==](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
-| bool | [operator!=](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
+| BitCompressionMethod | [defaultMethod](#auto-defaultmethod-const-noexcept---bitcompressionmethod)() const noexcept |
+| const tchar * | [extension](#auto-extension-const-noexcept---const-tchar)() const noexcept |
+| FormatFeatures | [features](#auto-features-const-noexcept---formatfeatures)() const noexcept |
+| bool | [hasFeature](#auto-hasfeature-formatfeatures-feature--const-noexcept---bool)( FormatFeatures feature ) const noexcept |
+| bool | [operator!=](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
+| bool | [operator==](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
+| unsigned char | [value](#auto-value-const-noexcept---unsigned-char)() const noexcept |
 
 ## Member Function Documentation
 
@@ -35,15 +35,19 @@ _Parameters_:
 - **defaultMethod**: the default method used for compressing the archive format.
 - **features**: the set of features supported by the archive format<br/>
 
-### const [tchar](./bit7z) * extension() const noexcept
+### auto defaultMethod() const noexcept -> [BitCompressionMethod](./bit7z)
+
+Returns the default method used for compressing the archive format.<br/>
+
+### auto extension() const noexcept -> const [tchar](./bit7z)*
 
 Returns the default file extension of the archive format.<br/>
 
-### [FormatFeatures](./bit7z) features() const noexcept
+### auto features() const noexcept -> [FormatFeatures](./bit7z)
 
 Returns the bitset of the features supported by the format.<br/>
 
-### bool hasFeature( [FormatFeatures](./bit7z) feature ) const noexcept
+### auto hasFeature( [FormatFeatures](./bit7z) feature ) const noexcept -> bool
 
 Checks if the format has a specific feature (see FormatFeatures enum).
 
@@ -53,15 +57,15 @@ _Parameters_:
 
 Returns a boolean value indicating whether the format has the given feature.<br/>
 
-### [BitCompressionMethod](./bit7z) defaultMethod() const noexcept
+### auto operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
-Returns the default method used for compressing the archive format.<br/>
+_Parameters_:
 
-### unsigned char value() const noexcept
+- **other**: the target object to compare to.
 
-Returns the value of the format in the 7z SDK.<br/>
+Returns a boolean value indicating whether this format is different from the "other" or not.<br/>
 
-### bool operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept
+### auto operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
 _Parameters_:
 
@@ -69,10 +73,6 @@ _Parameters_:
 
 Returns a boolean value indicating whether this format is equal to the "other" or not.<br/>
 
-### bool operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept
+### auto value() const noexcept -> unsigned char
 
-_Parameters_:
-
-- **other**: the target object to compare to.
-
-Returns a boolean value indicating whether this format is different from the "other" or not.<br/>
+Returns the value of the format in the 7z SDK.<br/>

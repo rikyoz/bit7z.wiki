@@ -1,5 +1,5 @@
 The [BitInFormat](./BitInFormat) class specifies an extractable archive format.
-Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
+> 🛈 **Note:** Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
 
 ```cpp
 #include <bit7z/bitformat.hpp>
@@ -12,9 +12,9 @@ Usually, the user of the library should not create new formats and, instead, use
 | Return type | Name     |
 |------------:|----------|
 | constexpr | [BitInFormat](#constexpr-bitinformat-unsigned-char-value--noexcept)( unsigned char value ) noexcept |
-| unsigned char | [value](#unsigned-char-value-const-noexcept)() const noexcept |
-| bool | [operator==](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
-| bool | [operator!=](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
+| bool | [operator!=](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
+| bool | [operator==](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
+| unsigned char | [value](#auto-value-const-noexcept---unsigned-char)() const noexcept |
 
 ## Member Function Documentation
 
@@ -26,11 +26,15 @@ _Parameters_:
 
 - **value**: the value of the format in the 7z SDK.<br/>
 
-### unsigned char value() const noexcept
+### auto operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
-Returns the value of the format in the 7z SDK.<br/>
+_Parameters_:
 
-### bool operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept
+- **other**: the target object to compare to.
+
+Returns a boolean value indicating whether this format is different from the "other" or not.<br/>
+
+### auto operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
 _Parameters_:
 
@@ -38,10 +42,6 @@ _Parameters_:
 
 Returns a boolean value indicating whether this format is equal to the "other" or not.<br/>
 
-### bool operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept
+### auto value() const noexcept -> unsigned char
 
-_Parameters_:
-
-- **other**: the target object to compare to.
-
-Returns a boolean value indicating whether this format is different from the "other" or not.<br/>
+Returns the value of the format in the 7z SDK.<br/>

@@ -10,85 +10,99 @@ The [BitItemsVector](./BitItemsVector) class represents a vector of generic inpu
 
 | Return type | Name     |
 |------------:|----------|
-| void | [indexDirectory](#void-indexdirectory-const-fspath-in_dir-const-tstring-filter---indexingoptions-options---)( const fs::path& in_dir, const tstring& filter = {}, IndexingOptions options = {} ) |
-| void | [indexPaths](#void-indexpaths-const-stdvector-tstring--in_paths-indexingoptions-options---)( const std::vector< tstring >& in_paths, IndexingOptions options = {} ) |
-| void | [indexPathsMap](#void-indexpathsmap-const-stdmap-tstring-tstring--in_paths-indexingoptions-options---)( const std::map< tstring, tstring >& in_paths, IndexingOptions options = {} ) |
-| void | [indexFile](#void-indexfile-const-tstring-in_file-const-tstring-name---)( const tstring& in_file, const tstring& name = {} ) |
-| void | [indexBuffer](#void-indexbuffer-const-stdvector-byte_t--in_buffer-const-tstring-name-)( const std::vector< byte_t >& in_buffer, const tstring& name ) |
-| void | [indexStream](#void-indexstream-stdistream-in_stream-const-tstring-name-)( std::istream& in_stream, const tstring& name ) |
-| [std::size_t](https://en.cppreference.com/w/cpp/types/size_t) | [size](#stdsize_t-size-const)() const |
-| const GenericInputItem & | [operator[]](#const-genericinputitem--operator-genericinputitemvectorsize_type-index--const)( GenericInputItemVector::size_type index ) const |
-| GenericInputItemVector::const_iterator | [begin](#genericinputitemvectorconst_iterator-begin-const-noexcept)() const noexcept |
-| GenericInputItemVector::const_iterator | [end](#genericinputitemvectorconst_iterator-end-const-noexcept)() const noexcept |
-| GenericInputItemVector::const_iterator | [cbegin](#genericinputitemvectorconst_iterator-cbegin-const-noexcept)() const noexcept |
-| GenericInputItemVector::const_iterator | [cend](#genericinputitemvectorconst_iterator-cend-const-noexcept)() const noexcept |
+| GenericInputItemVector::const_iterator | [begin](#auto-begin-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
+| GenericInputItemVector::const_iterator | [cbegin](#auto-cbegin-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
+| GenericInputItemVector::const_iterator | [cend](#auto-cend-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
+| GenericInputItemVector::const_iterator | [end](#auto-end-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
+| void | [indexBuffer](#void-indexbuffer-const-stdvector-byte_t--inbuffer-const-tstring-name-)( const std::vector< byte_t >& inBuffer, const tstring& name ) |
+| void | [indexDirectory](#void-indexdirectory-const-fspath-indir-const-tstring-filter---filterpolicy-policy--filterpolicyinclude-indexingoptions-options---)( const fs::path& inDir, const tstring& filter = {}, FilterPolicy policy = FilterPolicy::Include, IndexingOptions options = {} ) |
+| void | [indexFile](#void-indexfile-const-tstring-infile-const-tstring-name---bool-followsymlinks--true-)( const tstring& inFile, const tstring& name = {}, bool followSymlinks = true ) |
+| void | [indexPaths](#void-indexpaths-const-stdvector-tstring--inpaths-indexingoptions-options---)( const std::vector< tstring >& inPaths, IndexingOptions options = {} ) |
+| void | [indexPathsMap](#void-indexpathsmap-const-stdmap-tstring-tstring--inpaths-indexingoptions-options---)( const std::map< tstring, tstring >& inPaths, IndexingOptions options = {} ) |
+| void | [indexStream](#void-indexstream-stdistream-instream-const-tstring-name-)( std::istream& inStream, const tstring& name ) |
+| const GenericInputItem & | [operator[]](#auto-operator-genericinputitemvectorsize_type-index--const---const-genericinputitem)( GenericInputItemVector::size_type index ) const |
+| std::size_t | [size](#auto-size-const---stdsize_t)() const |
 
 ## Member Function Documentation
 
-### void indexDirectory( const fs::path& in_dir, const [tstring](./bit7z)& filter = {}, IndexingOptions options = {} )
+### auto begin() const noexcept -> [GenericInputItemVector](./bit7z)::const_iterator
 
-Indexes the given directory, adding to the vector all the files that match the wildcard filter.
+Returns an iterator to the first element of the vector; if the vector is empty, the returned iterator will be equal to the end() iterator.<br/>
 
-_Parameters_:
+### auto cbegin() const noexcept -> [GenericInputItemVector](./bit7z)::const_iterator
 
-- **in_dir**: the directory to be indexed.
-- **filter**: (optional) the wildcard filter to be used for indexing; empty string means "index all files".
-- **options**: (optional) the settings to be used while indexing the given directory and all of its subdirectories.<br/>
+Returns an iterator to the first element of the vector; if the vector is empty, the returned iterator will be equal to the end() iterator.<br/>
 
-### void indexPaths( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z) >& in_paths, IndexingOptions options = {} )
+### auto cend() const noexcept -> [GenericInputItemVector](./bit7z)::const_iterator
 
-Indexes the given vector of filesystem paths, adding to the item vector all the files.
+Returns an iterator to the element following the last element of the vector; this element acts as a placeholder: attempting to access it results in undefined behavior.<br/>
 
-_Parameters_:
+### auto end() const noexcept -> [GenericInputItemVector](./bit7z)::const_iterator
 
-- **in_paths**: the vector of filesystem paths.
-- **options**: (optional) the settings to be used while indexing the given directory and all of its subdirectories.<br/>
+Returns an iterator to the element following the last element of the vector; this element acts as a placeholder: attempting to access it results in undefined behavior.<br/>
 
-### void indexPathsMap( const [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z), [tstring](./bit7z) >& in_paths, IndexingOptions options = {} )
-
-Indexes the given map of filesystem paths, adding to the vector all the files.
-
-**Note:** Map keys represent the filesystem paths to be indexed; the corresponding mapped values are the user-defined (possibly different) paths wanted inside archives.
-
-_Parameters_:
-
-- **in_paths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.
-- **options**: (optional) the settings to be used while indexing the given directory and all of its subdirectories.<br/>
-
-### void indexFile( const [tstring](./bit7z)& in_file, const [tstring](./bit7z)& name = {} )
-
-Indexes the given file path, with an optional user-defined path to be used in output archives.
-
-**Note:** If a directory path is given, a BitException is thrown.
-
-_Parameters_:
-
-- **in_file**: the path to the filesystem file to be indexed in the vector.
-- **name**: (optional) user-defined path to be used inside archives.<br/>
-
-### void indexBuffer( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& in_buffer, const [tstring](./bit7z)& name )
+### void indexBuffer( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& inBuffer, const [tstring](./bit7z)& name )
 
 Indexes the given buffer, using the given name as a path when compressed in archives.
 
 _Parameters_:
 
-- **in_buffer**: the buffer containing the file to be indexed in the vector.
+- **inBuffer**: the buffer containing the file to be indexed in the vector.
 - **name**: user-defined path to be used inside archives.<br/>
 
-### void indexStream( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& in_stream, const [tstring](./bit7z)& name )
+### void indexDirectory( const fs::path& inDir, const [tstring](./bit7z)& filter = {}, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include, IndexingOptions options = {} )
+
+Indexes the given directory, adding to the vector all the files that match the wildcard filter.
+
+_Parameters_:
+
+- **inDir**: the directory to be indexed.
+- **filter**: (optional) the wildcard filter to be used for indexing; empty string means "index all files".
+- **policy**: (optional) the filtering policy to be applied to the matched items.
+- **options**: (optional) the settings to be used while indexing the given directory and all of its subdirectories.<br/>
+
+### void indexFile( const [tstring](./bit7z)& inFile, const [tstring](./bit7z)& name = {}, bool followSymlinks = true )
+
+Indexes the given file path, with an optional user-defined path to be used in output archives.
+
+> 🛈 **Note:** If a directory path is given, a BitException is thrown.
+
+_Parameters_:
+
+- **inFile**: the path to the filesystem file to be indexed in the vector.
+- **name**: (optional) user-defined path to be used inside archives.
+- **followSymlinks**: (optional) whether to follow symbolic links or not.<br/>
+
+### void indexPaths( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z) >& inPaths, IndexingOptions options = {} )
+
+Indexes the given vector of filesystem paths, adding to the item vector all the files.
+
+_Parameters_:
+
+- **inPaths**: the vector of filesystem paths.
+- **options**: (optional) the settings to be used while indexing the given directory and all of its subdirectories.<br/>
+
+### void indexPathsMap( const [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z), [tstring](./bit7z) >& inPaths, IndexingOptions options = {} )
+
+Indexes the given map of filesystem paths, adding to the vector all the files.
+
+> 🛈 **Note:** Map keys represent the filesystem paths to be indexed; the corresponding mapped values are the user-defined (possibly different) paths wanted inside archives.
+
+_Parameters_:
+
+- **inPaths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.
+- **options**: (optional) the settings to be used while indexing the given directory and all of its subdirectories.<br/>
+
+### void indexStream( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, const [tstring](./bit7z)& name )
 
 Indexes the given standard input stream, using the given name as a path when compressed in archives.
 
 _Parameters_:
 
-- **in_stream**: the standard input stream of the file to be indexed in the vector.
+- **inStream**: the standard input stream of the file to be indexed in the vector.
 - **name**: user-defined path to be used inside archives.<br/>
 
-### [std::size_t](https://en.cppreference.com/w/cpp/types/size_t) size() const
-
-Returns the size of the items vector.<br/>
-
-### const GenericInputItem & operator[]( [GenericInputItemVector](./bit7z)::size_type index ) const
+### auto operator[]( [GenericInputItemVector](./bit7z)::size_type index ) const -> const GenericInputItem&
 
 _Parameters_:
 
@@ -96,18 +110,6 @@ _Parameters_:
 
 Returns a constant reference to the GenericInputItem at the given index.<br/>
 
-### [GenericInputItemVector](./bit7z)::const_iterator begin() const noexcept
+### auto size() const -> std::size_t
 
-Returns an iterator to the first element of the vector. If the vector is empty, the returned iterator will be equal to the end() iterator.<br/>
-
-### [GenericInputItemVector](./bit7z)::const_iterator end() const noexcept
-
-Returns an iterator to the element following the last element of the vector. This element acts as a placeholder; attempting to access it results in undefined behavior.<br/>
-
-### [GenericInputItemVector](./bit7z)::const_iterator cbegin() const noexcept
-
-Returns an iterator to the first element of the vector. If the vector is empty, the returned iterator will be equal to the end() iterator.<br/>
-
-### [GenericInputItemVector](./bit7z)::const_iterator cend() const noexcept
-
-Returns an iterator to the element following the last element of the vector. This element acts as a placeholder; attempting to access it results in undefined behavior.<br/>
+Returns the size of the items vector.<br/>

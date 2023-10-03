@@ -12,81 +12,57 @@ _inherits from **[BitGenericItem](./BitGenericItem)**_.
 
 | Return type | Name     |
 |------------:|----------|
-|  | [~BitArchiveItem](#bitarchiveitem-override--default)() override = default |
-| uint32_t | [index](#uint32_t-index-const-noexcept)() const noexcept |
-| bool | [isDir](#virtual-bool-isdir-const-override)() const override |
-| tstring | [name](#virtual-tstring-name-const-override)() const override |
-| tstring | [extension](#tstring-extension-const)() const |
-| tstring | [path](#virtual-tstring-path-const-override)() const override |
-| uint64_t | [size](#virtual-uint64_t-size-const-override)() const override |
-| time_type | [creationTime](#time_type-creationtime-const)() const |
-| time_type | [lastAccessTime](#time_type-lastaccesstime-const)() const |
-| time_type | [lastWriteTime](#time_type-lastwritetime-const)() const |
-| uint32_t | [attributes](#virtual-uint32_t-attributes-const-override)() const override |
-| uint64_t | [packSize](#uint64_t-packsize-const)() const |
-| uint32_t | [crc](#uint32_t-crc-const)() const |
-| bool | [isEncrypted](#bool-isencrypted-const)() const |
-| BitPropVariant | [itemProperty](#pure-virtual-bitpropvariant-itemproperty-bitproperty-property--const--0)( BitProperty property ) const = 0 |
+| uint32_t override | [attributes](#virtual-auto-attributes-const---uint32_t-override)() const |
+| uint32_t | [crc](#auto-crc-const---uint32_t)() const |
+| time_type | [creationTime](#auto-creationtime-const---time_type)() const |
+| tstring | [extension](#auto-extension-const---tstring)() const |
+| uint32_t | [index](#auto-index-const-noexcept---uint32_t)() const noexcept |
+| bool override | [isDir](#virtual-auto-isdir-const---bool-override)() const |
+| bool | [isEncrypted](#auto-isencrypted-const---bool)() const |
+| bool override | [isSymLink](#virtual-auto-issymlink-const---bool-override)() const |
+| BitPropVariant=0 | [itemProperty](#pure-virtual-auto-itemproperty-bitproperty-property--const---bitpropvariant--0)( BitProperty property ) const |
+| time_type | [lastAccessTime](#auto-lastaccesstime-const---time_type)() const |
+| time_type | [lastWriteTime](#auto-lastwritetime-const---time_type)() const |
+| tstring override | [name](#virtual-auto-name-const---tstring-override)() const |
+| uint64_t | [packSize](#auto-packsize-const---uint64_t)() const |
+| tstring override | [path](#virtual-auto-path-const---tstring-override)() const |
+| uint64_t override | [size](#virtual-auto-size-const---uint64_t-override)() const |
 
 ## Member Function Documentation
 
-### ~BitArchiveItem() override = default
-
-BitArchiveItem destructor.<br/>
-
-### uint32_t index() const noexcept
-
-Returns the index of the item in the archive.<br/>
-
-### [virtual] bool isDir() const override
-
-Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).<br/>
-
-### [virtual] [tstring](./bit7z) name() const override
-
-Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.<br/>
-
-### [tstring](./bit7z) extension() const
-
-Returns the extension of the item, if available or if it can be inferred from the name; otherwise it returns an empty string (e.g., when the item is a folder).<br/>
-
-### [virtual] [tstring](./bit7z) path() const override
-
-Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
-
-### [virtual] uint64_t size() const override
-
-Returns the uncompressed size of the item.<br/>
-
-### [time_type](./bit7z) creationTime() const
-
-Returns the item creation time.<br/>
-
-### [time_type](./bit7z) lastAccessTime() const
-
-Returns the item last access time.<br/>
-
-### [time_type](./bit7z) lastWriteTime() const
-
-Returns the item last write time.<br/>
-
-### [virtual] uint32_t attributes() const override
+### [virtual] auto attributes() const -> uint32_t override
 
 Returns the item attributes.<br/>
 
-### uint64_t packSize() const
-
-Returns the compressed size of the item.<br/>
-
-### uint32_t crc() const
+### auto crc() const -> uint32_t
 
 Returns the CRC value of the item.<br/>
 
-### bool isEncrypted() const
+### auto creationTime() const -> [time_type](./bit7z)
+
+Returns the item creation time.<br/>
+
+### auto extension() const -> [tstring](./bit7z)
+
+Returns the extension of the item, if available or if it can be inferred from the name; otherwise it returns an empty string (e.g., when the item is a folder).<br/>
+
+### auto index() const noexcept -> uint32_t
+
+Returns the index of the item in the archive.<br/>
+
+### [virtual] auto isDir() const -> bool override
+
+Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).<br/>
+
+### auto isEncrypted() const -> bool
 
 Returns true if and only if the item is encrypted.<br/>
 
-### [pure virtual] [BitPropVariant](./BitPropVariant) itemProperty( [BitProperty](./bit7z) property ) const = 0
+### [virtual] auto isSymLink() const -> bool override
+
+Returns true if and only if the item is a symbolic link (either has a non-empty BitProperty::SymLink, or it has POSIX/Win32 symbolic link file attributes).<br/>
+
+### [pure virtual] auto itemProperty( [BitProperty](./bit7z) property ) const -> [BitPropVariant](./BitPropVariant) = 0
 
 Gets the specified item property.
 
@@ -95,3 +71,27 @@ _Parameters_:
 - **property**: the property to be retrieved.
 
 Returns the value of the item property, if available, or an empty BitPropVariant.<br/>
+
+### auto lastAccessTime() const -> [time_type](./bit7z)
+
+Returns the item last access time.<br/>
+
+### auto lastWriteTime() const -> [time_type](./bit7z)
+
+Returns the item last write time.<br/>
+
+### [virtual] auto name() const -> [tstring](./bit7z) override
+
+Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.<br/>
+
+### auto packSize() const -> uint64_t
+
+Returns the compressed size of the item.<br/>
+
+### [virtual] auto path() const -> [tstring](./bit7z) override
+
+Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
+
+### [virtual] auto size() const -> uint64_t override
+
+Returns the uncompressed size of the item.<br/>
