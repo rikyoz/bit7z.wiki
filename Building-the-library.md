@@ -30,26 +30,40 @@ cmake ../ -DCMAKE_BUILD_TYPE=Release
 cmake --build . -j --config Release
 ```
 
-#### Available build options
+### Available build options
 
 + `BIT7Z_7ZIP_VERSION`:
-+ `BIT7Z_ANALYZE_CODE`:
 + `BIT7Z_AUTO_FORMAT`: Enables the automatic format detection of input archives.
-+ `BIT7Z_AUTO_PREFIX_LONG_PATHS`: 
 + `BIT7Z_BUILD_TESTS`:
 + `BIT7Z_BUILD_DOCS`:
 + `BIT7Z_CUSTOM_7ZIP_PATH`:
 + `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK`: 
 + `BIT7Z_GENERATE_PIC`:
-+ `BIT7Z_LINK_LIBCPP`:
-+ `BIT7Z_PATH_SANITIZATION`: 
 + `BIT7Z_REGEX_MATCHING`: Enables the support for the extraction of files matching regular expressions.
-+ `BIT7Z_STATIC_RUNTIME`:
 + `BIT7Z_TESTS_FILESYSTEM`:
 + `BIT7Z_TESTS_NO_SANITIZERS`: 
 + `BIT7Z_TESTS_USE_SYSTEM_7ZIP`:
-+ `BIT7Z_USE_LEGACY_IUNKNOWN`:
 + `BIT7Z_USE_NATIVE_STRING`: 
 + `BIT7Z_USE_STD_BYTE`:
-+ `BIT7Z_USE_SYSTEM_CODEPAGE`:
 + `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`:
+
+#### Windows-only options
+
++ `BIT7Z_AUTO_PREFIX_LONG_PATHS`:
++ `BIT7Z_PATH_SANITIZATION`:  
++ `BIT7Z_USE_SYSTEM_CODEPAGE`:
+
+#### Unix-only options
+
++ `BIT7Z_USE_LEGACY_IUNKNOWN`:
+
+#### MSVC-only options
+
++ `BIT7Z_ANALYZE_CODE`:
++ `BIT7Z_STATIC_RUNTIME`:
+
+#### Clang-only options
+
++ `BIT7Z_LINK_LIBCPP`:
+
+
