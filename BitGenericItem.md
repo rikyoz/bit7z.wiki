@@ -32,7 +32,7 @@ Returns true if and only if the item is a directory (i.e., it has the property B
 
 Returns true if and only if the item is a symbolic link.<br/>
 
-### [pure virtual] auto itemProperty( [BitProperty](./bit7z) property ) const -> [BitPropVariant](./BitPropVariant) = 0
+### [pure virtual] auto itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant) = 0
 
 Gets the specified item property.
 
@@ -42,11 +42,11 @@ _Parameters_:
 
 Returns the value of the item property, if available, or an empty BitPropVariant.<br/>
 
-### [pure virtual] auto name() const -> [tstring](./bit7z) = 0
+### [pure virtual] auto name() const -> [tstring](./bit7z#typedef-tstring) = 0
 
 Returns the name of the item, if available or inferable from the path, or an empty string otherwise.<br/>
 
-### [pure virtual] auto path() const -> [tstring](./bit7z) = 0
+### [pure virtual] auto path() const -> [tstring](./bit7z#typedef-tstring) = 0
 
 Returns the path of the item.<br/>
 

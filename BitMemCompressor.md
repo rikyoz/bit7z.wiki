@@ -1,6 +1,6 @@
 Alias for `BitCompressor< const std::vector< byte_t > & >`.<br/>
 
-The [BitMemCompressor](./bit7z) alias allows compressing memory buffers.
+The [BitMemCompressor](./bit7z#typedef-BitMemCompressor) alias allows compressing memory buffers.
 
 The compressed archives can be saved to the filesystem, standard streams, or memory buffers.
 
@@ -82,7 +82,7 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 > 🛈 **Note:** This is equivalent to calling setPassword(L"").<br/>
 
-### void compressFile( const std::vector< [byte_t](./bit7z)& > inFile, const [tstring](./bit7z)& outFile, const [tstring](./bit7z)& inputName = {} ) const
+### void compressFile( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inFile, const [tstring](./bit7z#typedef-tstring)& outFile, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
 Compresses a single file.
 
@@ -92,7 +92,7 @@ _Parameters_:
 - **outFile**: the path (relative or absolute) to the output archive file.
 - **inputName**: (optional) the name to give to the compressed file inside the output archive.<br/>
 
-### void compressFile( const std::vector< [byte_t](./bit7z)& > inFile, [ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, const [tstring](./bit7z)& inputName = {} ) const
+### void compressFile( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inFile, [ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
 Compresses the input file to the output stream.
 
@@ -102,7 +102,7 @@ _Parameters_:
 - **outStream**: the output stream.
 - **inputName**: (optional) the name to give to the compressed file inside the output archive.<br/>
 
-### void compressFile( const std::vector< [byte_t](./bit7z)& > inFile, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& outBuffer, const [tstring](./bit7z)& inputName = {} ) const
+### void compressFile( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inFile, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
 Compresses the input file to the output buffer.
 
@@ -116,11 +116,11 @@ _Parameters_:
 
 Returns the format used for creating/updating an archive.<br/>
 
-### auto compressionLevel() const noexcept -> [BitCompressionLevel](./bit7z)
+### auto compressionLevel() const noexcept -> [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel)
 
 Returns the compression level used for creating/updating an archive.<br/>
 
-### auto compressionMethod() const noexcept -> [BitCompressionMethod](./bit7z)
+### auto compressionMethod() const noexcept -> [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod)
 
 Returns the compression method used for creating/updating an archive.<br/>
 
@@ -132,7 +132,7 @@ Returns whether the creator crypts also the headers of archives or not.<br/>
 
 Returns the dictionary size used for creating/updating an archive.<br/>
 
-### auto fileCallback() const -> [FileCallback](./bit7z)
+### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
 
 Returns the current file callback.<br/>
 
@@ -148,23 +148,23 @@ Returns a boolean value indicating whether a password is defined or not.<br/>
 
 Returns the Bit7zLibrary object used by the handler.<br/>
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z)
+### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
 
 Returns the current OverwriteMode.<br/>
 
-### auto password() const -> [tstring](./bit7z)
+### auto password() const -> [tstring](./bit7z#typedef-tstring)
 
 Returns the password used to open, extract, or encrypt the archive.<br/>
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z)
+### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
 
 Returns the current password callback.<br/>
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z)
+### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
 
 Returns the current progress callback.<br/>
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z)
+### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
 
 Returns the current ratio callback.<br/>
 
@@ -172,7 +172,7 @@ Returns the current ratio callback.<br/>
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.<br/>
 
-### void setCompressionLevel( [BitCompressionLevel](./bit7z) level ) noexcept
+### void setCompressionLevel( [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel) level ) noexcept
 
 Sets the compression level to be used when creating/updating an archive.
 
@@ -180,7 +180,7 @@ _Parameters_:
 
 - **level**: the compression level desired.<br/>
 
-### void setCompressionMethod( [BitCompressionMethod](./bit7z) method )
+### void setCompressionMethod( [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) method )
 
 Sets the compression method to be used when creating/updating an archive.
 
@@ -196,7 +196,7 @@ _Parameters_:
 
 - **dictionarySize**: the dictionary size desired.<br/>
 
-### void setFileCallback( const [FileCallback](./bit7z)& callback )
+### void setFileCallback( const [FileCallback](./bit7z#typedef-FileCallback)& callback )
 
 Sets the function to be called when the current file being processed changes.
 
@@ -223,15 +223,15 @@ _Parameters_:
 - **name**: The string name of the property to be set.
 - **value**: The value to be used for the property.<br/>
 
-### void setOverwriteMode( [OverwriteMode](./bit7z) mode )
+### void setOverwriteMode( [OverwriteMode](./bit7z#enum-class-OverwriteMode) mode )
 
 Sets how the handler should behave when it tries to output to an existing file or buffer.
 
 _Parameters_:
 
-- **mode**: the [OverwriteMode](./bit7z) to be used by the handler.<br/>
+- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.<br/>
 
-### [virtual] void setPassword( const [tstring](./bit7z)& password ) override
+### [virtual] void setPassword( const [tstring](./bit7z#typedef-tstring)& password ) override
 
 Sets up a password for the output archives.
 When setting a password, the produced archives will be encrypted using the default cryptographic method of the output format. The option "crypt headers" remains unchanged, in contrast with what happens when calling the setPassword(tstring, bool) method.
@@ -242,7 +242,7 @@ _Parameters_:
 
 - **password**: the password to be used when creating/updating archives.<br/>
 
-### void setPassword( const [tstring](./bit7z)& password, bool cryptHeaders )
+### void setPassword( const [tstring](./bit7z#typedef-tstring)& password, bool cryptHeaders )
 
 Sets up a password for the output archive.
 When setting a password, the produced archive will be encrypted using the default cryptographic method of the output format. If the format is 7z, and the option "cryptHeaders" is set to true, the headers of the archive will be encrypted, resulting in a password request every time the output file will be opened.
@@ -254,7 +254,7 @@ _Parameters_:
 - **password**: the password to be used when creating/updating archives.
 - **cryptHeaders**: if true, the headers of the output archives will be encrypted (valid only when using the 7z format).<br/>
 
-### void setPasswordCallback( const [PasswordCallback](./bit7z)& callback )
+### void setPasswordCallback( const [PasswordCallback](./bit7z#typedef-PasswordCallback)& callback )
 
 Sets the function to be called when a password is needed to complete the ongoing operation.
 
@@ -262,7 +262,7 @@ _Parameters_:
 
 - **callback**: the password callback to be used.<br/>
 
-### void setProgressCallback( const [ProgressCallback](./bit7z)& callback )
+### void setProgressCallback( const [ProgressCallback](./bit7z#typedef-ProgressCallback)& callback )
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
@@ -272,7 +272,7 @@ _Parameters_:
 
 - **callback**: the progress callback to be used.<br/>
 
-### void setRatioCallback( const [RatioCallback](./bit7z)& callback )
+### void setRatioCallback( const [RatioCallback](./bit7z#typedef-RatioCallback)& callback )
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
@@ -316,7 +316,7 @@ _Parameters_:
 
 - **threadsCount**: the number of threads desired.<br/>
 
-### void setTotalCallback( const [TotalCallback](./bit7z)& callback )
+### void setTotalCallback( const [TotalCallback](./bit7z#typedef-TotalCallback)& callback )
 
 Sets the function to be called when the total size of an operation is available.
 
@@ -335,7 +335,7 @@ _Parameters_:
 
 - **canUpdate**: if true, compressing operations will update existing archives.<br/>
 
-### [virtual] void setUpdateMode( [UpdateMode](./bit7z) mode )
+### [virtual] void setUpdateMode( [UpdateMode](./bit7z#enum-class-UpdateMode) mode )
 
 Sets whether and how the creator can update existing archives or not.
 
@@ -375,11 +375,11 @@ Returns whether the archive creator stores symbolic links as links in the output
 
 Returns the number of threads used when creating/updating an archive (a 0 value means that it will use the 7-zip default value).<br/>
 
-### auto totalCallback() const -> [TotalCallback](./bit7z)
+### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
 
 Returns the current total callback.<br/>
 
-### auto updateMode() const noexcept -> [UpdateMode](./bit7z)
+### auto updateMode() const noexcept -> [UpdateMode](./bit7z#enum-class-UpdateMode)
 
 Returns the update mode used when updating existing archives.<br/>
 

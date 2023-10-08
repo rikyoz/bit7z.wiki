@@ -47,7 +47,7 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 Returns the archive format used by the archive opener.<br/>
 
-### auto fileCallback() const -> [FileCallback](./bit7z)
+### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
 
 Returns the current file callback.<br/>
 
@@ -63,23 +63,23 @@ Returns a boolean value indicating whether a password is defined or not.<br/>
 
 Returns the Bit7zLibrary object used by the handler.<br/>
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z)
+### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
 
 Returns the current OverwriteMode.<br/>
 
-### auto password() const -> [tstring](./bit7z)
+### auto password() const -> [tstring](./bit7z#typedef-tstring)
 
 Returns the password used to open, extract, or encrypt the archive.<br/>
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z)
+### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
 
 Returns the current password callback.<br/>
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z)
+### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
 
 Returns the current progress callback.<br/>
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z)
+### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
 
 Returns the current ratio callback.<br/>
 
@@ -87,7 +87,7 @@ Returns the current ratio callback.<br/>
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.<br/>
 
-### void setFileCallback( const [FileCallback](./bit7z)& callback )
+### void setFileCallback( const [FileCallback](./bit7z#typedef-FileCallback)& callback )
 
 Sets the function to be called when the current file being processed changes.
 
@@ -95,15 +95,15 @@ _Parameters_:
 
 - **callback**: the file callback to be used.<br/>
 
-### void setOverwriteMode( [OverwriteMode](./bit7z) mode )
+### void setOverwriteMode( [OverwriteMode](./bit7z#enum-class-OverwriteMode) mode )
 
 Sets how the handler should behave when it tries to output to an existing file or buffer.
 
 _Parameters_:
 
-- **mode**: the [OverwriteMode](./bit7z) to be used by the handler.<br/>
+- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.<br/>
 
-### [virtual] void setPassword( const [tstring](./bit7z)& password )
+### [virtual] void setPassword( const [tstring](./bit7z#typedef-tstring)& password )
 
 Sets up a password to be used by the archive handler.
 The password will be used to encrypt/decrypt archives by using the default cryptographic method of the archive format.
@@ -114,7 +114,7 @@ _Parameters_:
 
 - **password**: the password to be used.<br/>
 
-### void setPasswordCallback( const [PasswordCallback](./bit7z)& callback )
+### void setPasswordCallback( const [PasswordCallback](./bit7z#typedef-PasswordCallback)& callback )
 
 Sets the function to be called when a password is needed to complete the ongoing operation.
 
@@ -122,7 +122,7 @@ _Parameters_:
 
 - **callback**: the password callback to be used.<br/>
 
-### void setProgressCallback( const [ProgressCallback](./bit7z)& callback )
+### void setProgressCallback( const [ProgressCallback](./bit7z#typedef-ProgressCallback)& callback )
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
@@ -132,7 +132,7 @@ _Parameters_:
 
 - **callback**: the progress callback to be used.<br/>
 
-### void setRatioCallback( const [RatioCallback](./bit7z)& callback )
+### void setRatioCallback( const [RatioCallback](./bit7z#typedef-RatioCallback)& callback )
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
@@ -150,7 +150,7 @@ _Parameters_:
 
 - **retain**: the setting for preserving or not the input directory structure<br/>
 
-### void setTotalCallback( const [TotalCallback](./bit7z)& callback )
+### void setTotalCallback( const [TotalCallback](./bit7z#typedef-TotalCallback)& callback )
 
 Sets the function to be called when the total size of an operation is available.
 
@@ -158,6 +158,6 @@ _Parameters_:
 
 - **callback**: the total callback to be used.<br/>
 
-### auto totalCallback() const -> [TotalCallback](./bit7z)
+### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
 
 Returns the current total callback.<br/>

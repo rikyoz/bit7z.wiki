@@ -16,7 +16,7 @@ The [Bit7zLibrary](./Bit7zLibrary) class allows accessing the basic functionalit
 
 ## Member Function Documentation
 
-### Bit7zLibrary( const [tstring](./bit7z)& libraryPath = kDefaultLibrary )
+### Bit7zLibrary( const [tstring](./bit7z#typedef-tstring)& libraryPath = kDefaultLibrary )
 
 Constructs a Bit7zLibrary object by loading the specified 7zip shared library.
 By default, it searches a 7z.dll in the same path of the application.

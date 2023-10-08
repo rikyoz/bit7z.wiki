@@ -41,7 +41,7 @@ _Parameters_:
 
 - **creator**: the reference to the [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) object containing all the settings to be used for creating the new archive.<br/>
 
-### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& inBuffer )
+### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer )
 
 Constructs a BitOutputArchive object, opening an input file archive from the given buffer.
 If a non-empty input buffer is passed, the archive file it contains will be opened and used as a base for the creation of the new archive. Otherwise, the class will behave as if it is creating a completely new archive.
@@ -51,7 +51,7 @@ _Parameters_:
 - **creator**: the reference to the [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) object containing all the settings to be used for creating the new archive and reading the (optional) input archive.
 - **inBuffer**: the buffer containing an input archive file.<br/>
 
-### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [tstring](./bit7z)& inFile )
+### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [tstring](./bit7z#typedef-tstring)& inFile )
 
 Constructs a BitOutputArchive object, opening an (optional) input file archive.
 If a non-empty input file path is passed, the corresponding archive will be opened and used as a base for the creation of the new archive. Otherwise, the class will behave as if it is creating a completely new archive.
@@ -74,7 +74,7 @@ _Parameters_:
 
 Default destructor.<br/>
 
-### void addDirectory( const [tstring](./bit7z)& inDir )
+### void addDirectory( const [tstring](./bit7z#typedef-tstring)& inDir )
 
 Adds all the items inside the given directory path.
 
@@ -82,7 +82,7 @@ _Parameters_:
 
 - **inDir**: the directory where to search for items to be added to the output archive.<br/>
 
-### void addFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& inBuffer, const [tstring](./bit7z)& name )
+### void addFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer, const [tstring](./bit7z#typedef-tstring)& name )
 
 Adds the given buffer file, using the given name as a path when compressed in the output archive.
 
@@ -91,7 +91,7 @@ _Parameters_:
 - **inBuffer**: the buffer containing the file to be added to the output archive.
 - **name**: user-defined path to be used inside the output archive.<br/>
 
-### void addFile( const [tstring](./bit7z)& inFile, const [tstring](./bit7z)& name = {} )
+### void addFile( const [tstring](./bit7z#typedef-tstring)& inFile, const [tstring](./bit7z#typedef-tstring)& name = {} )
 
 Adds the given file path, with an optional user-defined path to be used in the output archive.
 
@@ -102,7 +102,7 @@ _Parameters_:
 - **inFile**: the path to the filesystem file to be added to the output archive.
 - **name**: (optional) user-defined path to be used inside the output archive.<br/>
 
-### void addFile( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, const [tstring](./bit7z)& name )
+### void addFile( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, const [tstring](./bit7z#typedef-tstring)& name )
 
 Adds the given standard input stream, using the given name as a path when compressed in the output archive.
 
@@ -111,7 +111,7 @@ _Parameters_:
 - **inStream**: the input stream to be added.
 - **name**: the name of the file inside the output archive.<br/>
 
-### void addFiles( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z) >& inFiles )
+### void addFiles( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z#typedef-tstring) >& inFiles )
 
 Adds all the files in the given vector of filesystem paths.
 
@@ -121,7 +121,7 @@ _Parameters_:
 
 - **inFiles**: the vector of paths to files.<br/>
 
-### void addFiles( const [tstring](./bit7z)& inDir, const [tstring](./bit7z)& filter = "*", bool recursive = true )
+### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter = "*", bool recursive = true )
 
 Adds all the files inside the given directory path that match the given wildcard filter.
 
@@ -131,7 +131,7 @@ _Parameters_:
 - **filter**: (optional) the wildcard filter to be used for searching the files.
 - **recursive**: (optional) recursively search the files in the given directory and all of its subdirectories.<br/>
 
-### void addFiles( const [tstring](./bit7z)& inDir, const [tstring](./bit7z)& filter = "*", [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include, bool recursive = true )
+### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter = "*", [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include, bool recursive = true )
 
 Adds all the files inside the given directory path that match the given wildcard filter.
 
@@ -142,7 +142,7 @@ _Parameters_:
 - **recursive**: (optional) recursively search the files in the given directory and all of its subdirectories.
 - **policy**: (optional) the filtering policy to be applied to the matched items.<br/>
 
-### void addItems( const [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z), [tstring](./bit7z) >& inPaths )
+### void addItems( const [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [tstring](./bit7z#typedef-tstring) >& inPaths )
 
 Adds all the items that can be found by indexing the keys of the given map of filesystem paths; the corresponding mapped values are the user-defined paths wanted inside the output archive.
 
@@ -150,7 +150,7 @@ _Parameters_:
 
 - **inPaths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.<br/>
 
-### void addItems( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z) >& inPaths )
+### void addItems( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z#typedef-tstring) >& inPaths )
 
 Adds all the items that can be found by indexing the given vector of filesystem paths.
 
@@ -158,7 +158,7 @@ _Parameters_:
 
 - **inPaths**: the vector of filesystem paths.<br/>
 
-### void compressTo( const [tstring](./bit7z)& outFile )
+### void compressTo( const [tstring](./bit7z#typedef-tstring)& outFile )
 
 Compresses all the items added to this object to the specified archive file path.
 
@@ -176,7 +176,7 @@ _Parameters_:
 
 - **outStream**: the output standard stream.<br/>
 
-### void compressTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& outBuffer )
+### void compressTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer )
 
 Compresses all the items added to this object to the specified buffer.
 

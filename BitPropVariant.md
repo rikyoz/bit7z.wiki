@@ -212,15 +212,15 @@ Returns the 64-bit integer value of this variant (it throws an exception if the 
 
 Returns the 8-bit integer value of this variant (it throws an exception if the variant is not an 8-bit integer).<br/>
 
-### auto getNativeString() const -> [native_string](./bit7z)
+### auto getNativeString() const -> [native_string](./bit7z#typedef-native_string)
 
 Returns the native string value of this variant (it throws an exception if the variant is not a string).<br/>
 
-### auto getString() const -> [tstring](./bit7z)
+### auto getString() const -> [tstring](./bit7z#typedef-tstring)
 
 Returns the string value of this variant (it throws an exception if the variant is not a string).<br/>
 
-### auto getTimePoint() const -> [time_type](./bit7z)
+### auto getTimePoint() const -> [time_type](./bit7z#typedef-time_type)
 
 Returns the FILETIME value of this variant converted to std::time_point (it throws an exception if the variant is not a filetime).<br/>
 
@@ -320,10 +320,10 @@ _Parameters_:
 
 Returns a reference to *this object having the value as new variant value<br/>
 
-### auto toString() const -> [tstring](./bit7z)
+### auto toString() const -> [tstring](./bit7z#typedef-tstring)
 
 Returns the value of this variant converted from any supported type to [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string).<br/>
 
-### auto type() const -> [BitPropVariantType](./bit7z)
+### auto type() const -> [BitPropVariantType](./bit7z#enum-class-BitPropVariantType)
 
 Returns the BitPropVariantType of this variant.<br/>

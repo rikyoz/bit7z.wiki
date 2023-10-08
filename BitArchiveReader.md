@@ -81,7 +81,7 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 
 ## Member Function Documentation
 
-### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z)& password = {} )
+### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z#typedef-tstring)& password = {} )
 
 Constructs a BitArchiveReader object, opening the archive in the input buffer.
 
@@ -94,7 +94,7 @@ _Parameters_:
 - **format**: the format of the input archive.
 - **password**: the password needed for opening the input archive.<br/>
 
-### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [tstring](./bit7z)& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z)& password = {} )
+### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [tstring](./bit7z#typedef-tstring)& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z#typedef-tstring)& password = {} )
 
 Constructs a BitArchiveReader object, opening the input file archive.
 
@@ -107,7 +107,7 @@ _Parameters_:
 - **format**: the format of the input archive.
 - **password**: the password needed for opening the input archive.<br/>
 
-### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z)& password = {} )
+### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z#typedef-tstring)& password = {} )
 
 Constructs a BitArchiveReader object, opening the archive from the standard input stream.
 
@@ -126,15 +126,15 @@ BitArchiveReader destructor.
 
 > 🛈 **Note:** It releases the input archive file.<br/>
 
-### auto archivePath() const noexcept -> const [tstring](./bit7z)&
+### auto archivePath() const noexcept -> const [tstring](./bit7z#typedef-tstring)&
 
 Returns the path to the archive (the empty string for buffer/stream archives).<br/>
 
-### auto archiveProperties() const -> map< [BitProperty](./bit7z), [BitPropVariant](./BitPropVariant) >
+### auto archiveProperties() const -> map< [BitProperty](./bit7z#enum-class-BitProperty), [BitPropVariant](./BitPropVariant) >
 
 Returns a map of all the available (i.e., non-empty) archive properties and their respective values.<br/>
 
-### auto archiveProperty( [BitProperty](./bit7z) property ) const -> [BitPropVariant](./BitPropVariant)
+### auto archiveProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
 
 Gets the specified archive property.
 
@@ -163,7 +163,7 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 > 🛈 **Note:** This is equivalent to calling setPassword(L"").<br/>
 
-### auto contains( const [tstring](./bit7z)& path ) const noexcept -> bool
+### auto contains( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> bool
 
 Find if there is an item in the archive that has the given path.
 
@@ -185,7 +185,7 @@ Returns an iterator to the element following the last element of the archive; th
 
 Returns the archive format used by the archive opener.<br/>
 
-### void extractTo( [byte_t](./bit7z)* buffer, [std::size_t](https://en.cppreference.com/w/cpp/types/size_t) size, uint32_t index = 0 ) const
+### void extractTo( [byte_t](./bit7z#typedef-byte_t)* buffer, [std::size_t](https://en.cppreference.com/w/cpp/types/size_t) size, uint32_t index = 0 ) const
 
 Extracts a file to the pre-allocated output buffer.
 
@@ -195,7 +195,7 @@ _Parameters_:
 - **size**: the size of the output buffer (it must be equal to the unpacked size of the item to be extracted).
 - **index**: the index of the file to be extracted.<br/>
 
-### void extractTo( [byte_t](./bit7z)(&) buffer, uint32_t index = 0 ) const
+### void extractTo( [byte_t](./bit7z#typedef-byte_t)(&) buffer, uint32_t index = 0 ) const
 
 Extracts a file to the pre-allocated output buffer.
 
@@ -204,7 +204,7 @@ _Parameters_:
 - **buffer**: the pre-allocated output buffer.
 - **index**: the index of the file to be extracted.<br/>
 
-### void extractTo( const [tstring](./bit7z)& outDir, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices = {} ) const
+### void extractTo( const [tstring](./bit7z#typedef-tstring)& outDir, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices = {} ) const
 
 Extracts the specified items to the chosen directory.
 
@@ -213,7 +213,7 @@ _Parameters_:
 - **outDir**: the output directory where the extracted files will be put.
 - **indices**: the array of indices of the files in the archive that must be extracted.<br/>
 
-### void extractTo( [std::array](https://en.cppreference.com/w/cpp/container/array)< [byte_t](./bit7z), N >& buffer, uint32_t index = 0 ) const
+### void extractTo( [std::array](https://en.cppreference.com/w/cpp/container/array)< [byte_t](./bit7z#typedef-byte_t), N >& buffer, uint32_t index = 0 ) const
 
 Extracts a file to the pre-allocated output buffer.
 
@@ -222,7 +222,7 @@ _Parameters_:
 - **buffer**: the pre-allocated output buffer.
 - **index**: the index of the file to be extracted.<br/>
 
-### void extractTo( [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z), [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) > >& outMap ) const
+### void extractTo( [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) > >& outMap ) const
 
 Extracts the content of the archive to a map of memory buffers, where the keys are the paths of the files (inside the archive), and the values are their decompressed contents.
 
@@ -239,7 +239,7 @@ _Parameters_:
 - **outStream**: the (binary) stream where the content of the archive will be put.
 - **index**: the index of the file to be extracted.<br/>
 
-### void extractTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& outBuffer, uint32_t index = 0 ) const
+### void extractTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, uint32_t index = 0 ) const
 
 Extracts a file to the output buffer.
 
@@ -248,7 +248,7 @@ _Parameters_:
 - **outBuffer**: the output buffer where the content of the archive will be put.
 - **index**: the index of the file to be extracted.<br/>
 
-### auto fileCallback() const -> [FileCallback](./bit7z)
+### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
 
 Returns the current file callback.<br/>
 
@@ -256,7 +256,7 @@ Returns the current file callback.<br/>
 
 Returns the number of files contained in the archive.<br/>
 
-### auto find( const [tstring](./bit7z)& path ) const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### auto find( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
 
 Find an item in the archive that has the given path.
 
@@ -324,7 +324,7 @@ _Parameters_:
 
 Returns the item at the given index within the archive.<br/>
 
-### auto itemProperty( uint32_t index, [BitProperty](./bit7z) property ) const -> [BitPropVariant](./BitPropVariant)
+### auto itemProperty( uint32_t index, [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
 
 Gets the specified property of an item in the archive.
 
@@ -347,7 +347,7 @@ Returns the number of items contained in the archive.<br/>
 
 Returns the Bit7zLibrary object used by the handler.<br/>
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z)
+### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
 
 Returns the current OverwriteMode.<br/>
 
@@ -355,19 +355,19 @@ Returns the current OverwriteMode.<br/>
 
 Returns the total compressed size of the archive content.<br/>
 
-### auto password() const -> [tstring](./bit7z)
+### auto password() const -> [tstring](./bit7z#typedef-tstring)
 
 Returns the password used to open, extract, or encrypt the archive.<br/>
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z)
+### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
 
 Returns the current password callback.<br/>
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z)
+### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
 
 Returns the current progress callback.<br/>
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z)
+### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
 
 Returns the current ratio callback.<br/>
 
@@ -375,7 +375,7 @@ Returns the current ratio callback.<br/>
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.<br/>
 
-### void setFileCallback( const [FileCallback](./bit7z)& callback )
+### void setFileCallback( const [FileCallback](./bit7z#typedef-FileCallback)& callback )
 
 Sets the function to be called when the current file being processed changes.
 
@@ -383,15 +383,15 @@ _Parameters_:
 
 - **callback**: the file callback to be used.<br/>
 
-### void setOverwriteMode( [OverwriteMode](./bit7z) mode )
+### void setOverwriteMode( [OverwriteMode](./bit7z#enum-class-OverwriteMode) mode )
 
 Sets how the handler should behave when it tries to output to an existing file or buffer.
 
 _Parameters_:
 
-- **mode**: the [OverwriteMode](./bit7z) to be used by the handler.<br/>
+- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.<br/>
 
-### [virtual] void setPassword( const [tstring](./bit7z)& password )
+### [virtual] void setPassword( const [tstring](./bit7z#typedef-tstring)& password )
 
 Sets up a password to be used by the archive handler.
 The password will be used to encrypt/decrypt archives by using the default cryptographic method of the archive format.
@@ -402,7 +402,7 @@ _Parameters_:
 
 - **password**: the password to be used.<br/>
 
-### void setPasswordCallback( const [PasswordCallback](./bit7z)& callback )
+### void setPasswordCallback( const [PasswordCallback](./bit7z#typedef-PasswordCallback)& callback )
 
 Sets the function to be called when a password is needed to complete the ongoing operation.
 
@@ -410,7 +410,7 @@ _Parameters_:
 
 - **callback**: the password callback to be used.<br/>
 
-### void setProgressCallback( const [ProgressCallback](./bit7z)& callback )
+### void setProgressCallback( const [ProgressCallback](./bit7z#typedef-ProgressCallback)& callback )
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
@@ -420,7 +420,7 @@ _Parameters_:
 
 - **callback**: the progress callback to be used.<br/>
 
-### void setRatioCallback( const [RatioCallback](./bit7z)& callback )
+### void setRatioCallback( const [RatioCallback](./bit7z#typedef-RatioCallback)& callback )
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
@@ -438,7 +438,7 @@ _Parameters_:
 
 - **retain**: the setting for preserving or not the input directory structure<br/>
 
-### void setTotalCallback( const [TotalCallback](./bit7z)& callback )
+### void setTotalCallback( const [TotalCallback](./bit7z#typedef-TotalCallback)& callback )
 
 Sets the function to be called when the total size of an operation is available.
 
@@ -464,7 +464,7 @@ _Parameters_:
 
 - **index**: the index of the file to be tested.<br/>
 
-### auto totalCallback() const -> [TotalCallback](./bit7z)
+### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
 
 Returns the current total callback.<br/>
 

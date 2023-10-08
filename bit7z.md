@@ -30,7 +30,7 @@ The main namespace of the bit7z library.
 
 ### enum class BitCompressionLevel
 
-The [BitCompressionLevel](./bit7z) enum represents the compression level used by 7z when creating archives.
+The [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel) enum represents the compression level used by 7z when creating archives.
 
 > 🛈 **Note:** It uses the same values used by [7-zip](https://sevenzip.osdn.jp/chm/cmdline/switches/method.htm#ZipX).
 
@@ -51,7 +51,7 @@ The [BitCompressionLevel](./bit7z) enum represents the compression level used by
 
 ### enum class BitCompressionMethod
 
-The [BitCompressionMethod](./bit7z) enum represents the compression methods used by 7z when creating archives.
+The [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) enum represents the compression methods used by 7z when creating archives.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -71,7 +71,7 @@ The [BitCompressionMethod](./bit7z) enum represents the compression methods used
 
 ### enum class BitError
 
-The [BitError](./bit7z) enum struct values represent bit7z specific errors.
+The [BitError](./bit7z#enum-class-BitError) enum struct values represent bit7z specific errors.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -104,7 +104,7 @@ The [BitError](./bit7z) enum struct values represent bit7z specific errors.
 
 ### enum class BitFailureSource
 
-The [BitFailureSource](./bit7z) enum struct values represent bit7z error conditions.
+The [BitFailureSource](./bit7z#enum-class-BitFailureSource) enum struct values represent bit7z error conditions.
 
 They can be used for performing queries on bit7z's `error_code`s, for the purpose of grouping, classification, or error translation.
 
@@ -132,7 +132,7 @@ They can be used for performing queries on bit7z's `error_code`s, for the purpos
 
 ### enum class BitProperty
 
-The [BitProperty](./bit7z) enum represents the archive/item properties that 7-zip can read or write.
+The [BitProperty](./bit7z#enum-class-BitProperty) enum represents the archive/item properties that 7-zip can read or write.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -241,7 +241,7 @@ The [BitProperty](./bit7z) enum represents the archive/item properties that 7-zi
 
 ### enum class BitPropVariantType
 
-The [BitPropVariantType](./bit7z) enum represents the possible types that a [BitPropVariant](./BitPropVariant) can store.
+The [BitPropVariantType](./bit7z#enum-class-BitPropVariantType) enum represents the possible types that a [BitPropVariant](./BitPropVariant) can store.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -281,7 +281,7 @@ Enumeration representing the policy according to which the archive handler shoul
 
 ### enum class FormatFeatures
 
-The [FormatFeatures](./bit7z) enum specifies the features supported by an archive file format.
+The [FormatFeatures](./bit7z#enum-class-FormatFeatures) enum specifies the features supported by an archive file format.
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -407,7 +407,7 @@ A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function)
 
 Alias for `char`.<br/>
 
-> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tchar`](./bit7z) is an alias of `wchar_t`.
+> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tchar`](./bit7z#typedef-tchar) is an alias of `wchar_t`.
 
 ```cpp
 #include <bit7z/bittypes.hpp>
@@ -443,7 +443,7 @@ A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function)
 
 Alias for `std::basic_regex< tchar >`.<br/>
 
-> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tregex`](./bit7z) is an alias for [std::wregex](https://en.cppreference.com/w/cpp/regex/basic_regex). Otherwise, it is an alias for [std::regex](https://en.cppreference.com/w/cpp/regex/basic_regex) (default).
+> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tregex`](./bit7z#typedef-tregex) is an alias for [std::wregex](https://en.cppreference.com/w/cpp/regex/basic_regex). Otherwise, it is an alias for [std::regex](https://en.cppreference.com/w/cpp/regex/basic_regex) (default).
 
 ```cpp
 #include <bit7z/bittypes.hpp>
@@ -455,7 +455,7 @@ Alias for `std::basic_regex< tchar >`.<br/>
 
 Alias for `std::basic_string< tchar >`.<br/>
 
-> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tstring`](./bit7z) is an alias for [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string). Otherwise, it is an alias for [std::string](https://en.cppreference.com/w/cpp/string/basic_string) (default).
+> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tstring`](./bit7z#typedef-tstring) is an alias for [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string). Otherwise, it is an alias for [std::string](https://en.cppreference.com/w/cpp/string/basic_string) (default).
 
 ```cpp
 #include <bit7z/bittypes.hpp>

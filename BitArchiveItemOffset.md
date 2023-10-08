@@ -38,11 +38,11 @@ Returns the item attributes.<br/>
 
 Returns the CRC value of the item.<br/>
 
-### auto creationTime() const -> [time_type](./bit7z)
+### auto creationTime() const -> [time_type](./bit7z#typedef-time_type)
 
 Returns the item creation time.<br/>
 
-### auto extension() const -> [tstring](./bit7z)
+### auto extension() const -> [tstring](./bit7z#typedef-tstring)
 
 Returns the extension of the item, if available or if it can be inferred from the name; otherwise it returns an empty string (e.g., when the item is a folder).<br/>
 
@@ -62,7 +62,7 @@ Returns true if and only if the item is encrypted.<br/>
 
 Returns true if and only if the item is a symbolic link (either has a non-empty BitProperty::SymLink, or it has POSIX/Win32 symbolic link file attributes).<br/>
 
-### [virtual] auto itemProperty( [BitProperty](./bit7z) property ) const -> [BitPropVariant](./BitPropVariant) override
+### [virtual] auto itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant) override
 
 Gets the specified item property.
 
@@ -72,15 +72,15 @@ _Parameters_:
 
 Returns the value of the item property, if available, or an empty BitPropVariant.<br/>
 
-### auto lastAccessTime() const -> [time_type](./bit7z)
+### auto lastAccessTime() const -> [time_type](./bit7z#typedef-time_type)
 
 Returns the item last access time.<br/>
 
-### auto lastWriteTime() const -> [time_type](./bit7z)
+### auto lastWriteTime() const -> [time_type](./bit7z#typedef-time_type)
 
 Returns the item last write time.<br/>
 
-### [virtual] auto name() const -> [tstring](./bit7z) override
+### [virtual] auto name() const -> [tstring](./bit7z#typedef-tstring) override
 
 Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.<br/>
 
@@ -88,7 +88,7 @@ Returns the item's name; if not available, it tries to get it from the element's
 
 Returns the compressed size of the item.<br/>
 
-### [virtual] auto path() const -> [tstring](./bit7z) override
+### [virtual] auto path() const -> [tstring](./bit7z#typedef-tstring) override
 
 Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
 

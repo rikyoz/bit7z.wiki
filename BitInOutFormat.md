@@ -24,7 +24,7 @@ _inherits from **[BitInFormat](./BitInFormat)**_.
 
 ## Member Function Documentation
 
-### constexpr BitInOutFormat( unsigned char value, const [tchar](./bit7z)* ext, [BitCompressionMethod](./bit7z) defaultMethod, [FormatFeatures](./bit7z) features ) noexcept
+### constexpr BitInOutFormat( unsigned char value, const [tchar](./bit7z#typedef-tchar)* ext, [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) defaultMethod, [FormatFeatures](./bit7z#enum-class-FormatFeatures) features ) noexcept
 
 Constructs a BitInOutFormat object with an ID value, an extension and a set of supported features.
 
@@ -35,19 +35,19 @@ _Parameters_:
 - **defaultMethod**: the default method used for compressing the archive format.
 - **features**: the set of features supported by the archive format<br/>
 
-### auto defaultMethod() const noexcept -> [BitCompressionMethod](./bit7z)
+### auto defaultMethod() const noexcept -> [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod)
 
 Returns the default method used for compressing the archive format.<br/>
 
-### auto extension() const noexcept -> const [tchar](./bit7z)*
+### auto extension() const noexcept -> const [tchar](./bit7z#typedef-tchar)*
 
 Returns the default file extension of the archive format.<br/>
 
-### auto features() const noexcept -> [FormatFeatures](./bit7z)
+### auto features() const noexcept -> [FormatFeatures](./bit7z#enum-class-FormatFeatures)
 
 Returns the bitset of the features supported by the format.<br/>
 
-### auto hasFeature( [FormatFeatures](./bit7z) feature ) const noexcept -> bool
+### auto hasFeature( [FormatFeatures](./bit7z#enum-class-FormatFeatures) feature ) const noexcept -> bool
 
 Checks if the format has a specific feature (see FormatFeatures enum).
 

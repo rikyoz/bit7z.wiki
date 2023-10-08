@@ -1,6 +1,6 @@
 Alias for `BitExtractor< const std::vector< byte_t > & >`.<br/>
 
-The [BitMemExtractor](./bit7z) alias allows extracting the content of in-memory archives.
+The [BitMemExtractor](./bit7z#typedef-BitMemExtractor) alias allows extracting the content of in-memory archives.
 
 ```cpp
 #include <bit7z/bitmemextractor.hpp>
@@ -66,7 +66,7 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 > 🛈 **Note:** This is equivalent to calling setPassword(L"").<br/>
 
-### void extract( const std::vector< [byte_t](./bit7z)& > inArchive, const [tstring](./bit7z)& outDir = {} ) const
+### void extract( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, const [tstring](./bit7z#typedef-tstring)& outDir = {} ) const
 
 Extracts the given archive to the chosen directory.
 
@@ -75,7 +75,7 @@ _Parameters_:
 - **inArchive**: the input archive to be extracted.
 - **outDir**: the output directory where extracted files will be put.<br/>
 
-### void extract( const std::vector< [byte_t](./bit7z)& > inArchive, [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z), [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) > >& outMap ) const
+### void extract( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) > >& outMap ) const
 
 Extracts the content of the given archive into a map of memory buffers, where the keys are the paths of the files (inside the archive), and the values are their decompressed contents.
 
@@ -84,7 +84,7 @@ _Parameters_:
 - **inArchive**: the input archive to be extracted.
 - **outMap**: the output map.<br/>
 
-### void extract( const std::vector< [byte_t](./bit7z)& > inArchive, [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, uint32_t index = 0 ) const
+### void extract( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, uint32_t index = 0 ) const
 
 Extracts a file from the given archive to the output stream.
 
@@ -94,7 +94,7 @@ _Parameters_:
 - **outStream**: the (binary) stream where the content of the extracted file will be put.
 - **index**: the index of the file to be extracted from the archive.<br/>
 
-### void extract( const std::vector< [byte_t](./bit7z)& > inArchive, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& outBuffer, uint32_t index = 0 ) const
+### void extract( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, uint32_t index = 0 ) const
 
 Extracts a file from the given archive to the output buffer.
 
@@ -108,7 +108,7 @@ _Parameters_:
 
 Returns the archive format used by the archive opener.<br/>
 
-### void extractItems( const std::vector< [byte_t](./bit7z)& > inArchive, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices, const [tstring](./bit7z)& outDir = {} ) const
+### void extractItems( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices, const [tstring](./bit7z#typedef-tstring)& outDir = {} ) const
 
 Extracts the specified items from the given archive to the chosen directory.
 
@@ -118,7 +118,7 @@ _Parameters_:
 - **indices**: the indices of the files in the archive that should be extracted.
 - **outDir**: the output directory where the extracted files will be placed.<br/>
 
-### void extractMatching( const std::vector< [byte_t](./bit7z)& > inArchive, const [tstring](./bit7z)& itemFilter, const [tstring](./bit7z)& outDir = {}, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
+### void extractMatching( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, const [tstring](./bit7z#typedef-tstring)& itemFilter, const [tstring](./bit7z#typedef-tstring)& outDir = {}, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts the files in the archive that match the given wildcard pattern to the chosen directory.
 
@@ -129,7 +129,7 @@ _Parameters_:
 - **outDir**: the output directory where extracted files will be put.
 - **policy**: the filtering policy to be applied to the matched items.<br/>
 
-### void extractMatching( const std::vector< [byte_t](./bit7z)& > inArchive, const [tstring](./bit7z)& itemFilter, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& outBuffer, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
+### void extractMatching( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, const [tstring](./bit7z#typedef-tstring)& itemFilter, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts to the output buffer the first file in the archive matching the given wildcard pattern.
 
@@ -140,7 +140,7 @@ _Parameters_:
 - **outBuffer**: the output buffer where to extract the file.
 - **policy**: the filtering policy to be applied to the matched items.<br/>
 
-### void extractMatchingRegex( const std::vector< [byte_t](./bit7z)& > inArchive, const [tstring](./bit7z)& regex, const [tstring](./bit7z)& outDir = {}, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
+### void extractMatchingRegex( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, const [tstring](./bit7z#typedef-tstring)& regex, const [tstring](./bit7z#typedef-tstring)& outDir = {}, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts the files in the archive that match the given regex pattern to the chosen directory.
 
@@ -153,7 +153,7 @@ _Parameters_:
 - **outDir**: the output directory where extracted files will be put.
 - **policy**: the filtering policy to be applied to the matched items.<br/>
 
-### void extractMatchingRegex( const std::vector< [byte_t](./bit7z)& > inArchive, const [tstring](./bit7z)& regex, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z) >& outBuffer, [FilterPolicy](./bit7z) policy = [FilterPolicy](./bit7z)::Include ) const
+### void extractMatchingRegex( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive, const [tstring](./bit7z#typedef-tstring)& regex, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts the first file in the archive that matches the given regex pattern to the output buffer.
 
@@ -166,7 +166,7 @@ _Parameters_:
 - **outBuffer**: the output buffer where the extracted file will be put.
 - **policy**: the filtering policy to be applied to the matched items.<br/>
 
-### auto fileCallback() const -> [FileCallback](./bit7z)
+### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
 
 Returns the current file callback.<br/>
 
@@ -182,23 +182,23 @@ Returns a boolean value indicating whether a password is defined or not.<br/>
 
 Returns the Bit7zLibrary object used by the handler.<br/>
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z)
+### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
 
 Returns the current OverwriteMode.<br/>
 
-### auto password() const -> [tstring](./bit7z)
+### auto password() const -> [tstring](./bit7z#typedef-tstring)
 
 Returns the password used to open, extract, or encrypt the archive.<br/>
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z)
+### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
 
 Returns the current password callback.<br/>
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z)
+### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
 
 Returns the current progress callback.<br/>
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z)
+### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
 
 Returns the current ratio callback.<br/>
 
@@ -206,7 +206,7 @@ Returns the current ratio callback.<br/>
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.<br/>
 
-### void setFileCallback( const [FileCallback](./bit7z)& callback )
+### void setFileCallback( const [FileCallback](./bit7z#typedef-FileCallback)& callback )
 
 Sets the function to be called when the current file being processed changes.
 
@@ -214,15 +214,15 @@ _Parameters_:
 
 - **callback**: the file callback to be used.<br/>
 
-### void setOverwriteMode( [OverwriteMode](./bit7z) mode )
+### void setOverwriteMode( [OverwriteMode](./bit7z#enum-class-OverwriteMode) mode )
 
 Sets how the handler should behave when it tries to output to an existing file or buffer.
 
 _Parameters_:
 
-- **mode**: the [OverwriteMode](./bit7z) to be used by the handler.<br/>
+- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.<br/>
 
-### [virtual] void setPassword( const [tstring](./bit7z)& password )
+### [virtual] void setPassword( const [tstring](./bit7z#typedef-tstring)& password )
 
 Sets up a password to be used by the archive handler.
 The password will be used to encrypt/decrypt archives by using the default cryptographic method of the archive format.
@@ -233,7 +233,7 @@ _Parameters_:
 
 - **password**: the password to be used.<br/>
 
-### void setPasswordCallback( const [PasswordCallback](./bit7z)& callback )
+### void setPasswordCallback( const [PasswordCallback](./bit7z#typedef-PasswordCallback)& callback )
 
 Sets the function to be called when a password is needed to complete the ongoing operation.
 
@@ -241,7 +241,7 @@ _Parameters_:
 
 - **callback**: the password callback to be used.<br/>
 
-### void setProgressCallback( const [ProgressCallback](./bit7z)& callback )
+### void setProgressCallback( const [ProgressCallback](./bit7z#typedef-ProgressCallback)& callback )
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
@@ -251,7 +251,7 @@ _Parameters_:
 
 - **callback**: the progress callback to be used.<br/>
 
-### void setRatioCallback( const [RatioCallback](./bit7z)& callback )
+### void setRatioCallback( const [RatioCallback](./bit7z#typedef-RatioCallback)& callback )
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
@@ -269,7 +269,7 @@ _Parameters_:
 
 - **retain**: the setting for preserving or not the input directory structure<br/>
 
-### void setTotalCallback( const [TotalCallback](./bit7z)& callback )
+### void setTotalCallback( const [TotalCallback](./bit7z#typedef-TotalCallback)& callback )
 
 Sets the function to be called when the total size of an operation is available.
 
@@ -277,7 +277,7 @@ _Parameters_:
 
 - **callback**: the total callback to be used.<br/>
 
-### void test( const std::vector< [byte_t](./bit7z)& > inArchive ) const
+### void test( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inArchive ) const
 
 Tests the given archive without extracting its content.
 If the archive is not valid, a BitException is thrown!
@@ -286,6 +286,6 @@ _Parameters_:
 
 - **inArchive**: the input archive to be tested.<br/>
 
-### auto totalCallback() const -> [TotalCallback](./bit7z)
+### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
 
 Returns the current total callback.<br/>

@@ -23,7 +23,7 @@ _inherits from **system_error**_.
 
 ## Member Function Documentation
 
-### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, const [tstring](./bit7z)& file )
+### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, const [tstring](./bit7z#typedef-tstring)& file )
 
 Constructs a BitException object with the given message, and the specific file that failed.
 
@@ -33,7 +33,7 @@ _Parameters_:
 - **code**: the HRESULT code associated with the exception object.
 - **file**: the file that failed during the operation.<br/>
 
-### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, [FailedFiles](./bit7z)&& files = {} )
+### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, [FailedFiles](./bit7z#typedef-FailedFiles)&& files = {} )
 
 Constructs a BitException object with the given message, and the specific files that failed.
 
@@ -43,7 +43,7 @@ _Parameters_:
 - **files**: the vector of files that failed, with the corresponding error codes.
 - **code**: the HRESULT code associated with the exception object.<br/>
 
-### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, [tstring](./bit7z)&& file )
+### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, [tstring](./bit7z#typedef-tstring)&& file )
 
 Constructs a BitException object with the given message, and the specific file that failed.
 
@@ -62,7 +62,7 @@ _Parameters_:
 - **message**: the message associated with the exception object.
 - **code**: the HRESULT code associated with the exception object.<br/>
 
-### auto failedFiles() const noexcept -> const [FailedFiles](./bit7z)&
+### auto failedFiles() const noexcept -> const [FailedFiles](./bit7z#typedef-FailedFiles)&
 
 Returns the vector of files that caused the exception to be thrown, along with the corresponding error codes.<br/>
 
