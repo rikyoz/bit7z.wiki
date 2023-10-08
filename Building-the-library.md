@@ -30,7 +30,7 @@ cmake ../ -DCMAKE_BUILD_TYPE=Release
 cmake --build . -j --config Release
 ```
 
-### Available build options
+#### Available build options
 
 + `BIT7Z_7ZIP_VERSION`:
 + `BIT7Z_AUTO_FORMAT`: Enables the automatic format detection of input archives.
@@ -47,22 +47,22 @@ cmake --build . -j --config Release
 + `BIT7Z_USE_STD_BYTE`:
 + `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`:
 
-#### Windows-only options
+##### Windows-only options
 
 + `BIT7Z_AUTO_PREFIX_LONG_PATHS`:
 + `BIT7Z_PATH_SANITIZATION`:  
 + `BIT7Z_USE_SYSTEM_CODEPAGE`:
 
-#### Unix-only options
+##### Unix-only options
 
 + `BIT7Z_USE_LEGACY_IUNKNOWN`:
 
-#### MSVC-only options
+##### MSVC-only options
 
 + `BIT7Z_ANALYZE_CODE`:
 + `BIT7Z_STATIC_RUNTIME`:
 
-#### Clang-only options
+##### Clang-only options
 
 + `BIT7Z_LINK_LIBCPP`:
 
