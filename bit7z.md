@@ -361,6 +361,8 @@ Alias for `std::string`.<br/>
 
 Native string type of the system.
 
+> 🛈 **Note:** On Windows, it is an alias of [`std::wstring`](https://en.cppreference.com/w/cpp/string/basic_string).
+
 ```cpp
 #include <bit7z/bittypes.hpp>
 ```
