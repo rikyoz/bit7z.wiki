@@ -3,17 +3,17 @@
 + **Operating System:** Windows, Linux, macOS[^1].
 + **Compiler:** MSVC 2015 or later[^2], MinGW v6.4 or later, GCC v4.9 or later, Clang 3.5 or later.
 + **Build Automation:** CMake v3.11 or later
-+ **Third-party libraries:** 7-zip's source code (any version, e.g. v19.00) [^3]
++ **Third-party libraries:** 7-zip's source code (any version, e.g. v23.01) [^3]
 
 [^1]: On Windows, you should link your program _also_ with _oleaut32_ (e.g., `-lbit7z -loleaut32`).<br/> On Linux and macOS, you should link your program _also_ with _dl_ (e.g., `-lbit7z -ldl`).<br/> If you are using the library via CMake, these dependencies will be linked automatically to your project.
 
 [^2]: MSVC 2010 was supported until v2.x, MSVC 2012/2013 until v3.x.
 
-[^3]: The 7-zip source code is configured as a submodule of bit7z's repository, so it can be automatically downloaded via `git submodule`; alternatively, you can download it on the official website (https://7-zip.org/download.html) or on the following mirror repository: https://github.com/rikyoz/7-Zip.
+[^3]: The source code of 7-zip is automatically downloaded when configuring/using the bit7z project via CMake; you can specify the version of 7-zip to be used for compiling bit7z by passing the option `BIT7Z_7ZIP_VERSION` to CMake (e.g., `-DBIT7Z_7ZIP_VERSION="22.01"`). Note also that before the stable v4.0.0, the 7-zip source code was configured as a submodule of bit7z's repository, so it could be automatically downloaded via `git submodule` or `git clone --recursive`.
 
 _Note:_ the 7-zip's source code must be placed in the path `%PROJECT_ROOT%/third_party/7-zip/`.
 
-_Note 2:_ you should _preferably_ use the same 7-zip's source code version used to build the shared libraries you are going to employ in your software.
+_Note 2:_ you should _preferably_ use the same 7-zip source code version used to build the shared libraries you are going to employ in your software.
 
 The `third_party` folder should look like this:
 
