@@ -50,8 +50,6 @@ The library is highly customizable:
 | `BIT7Z_ENABLE_SANITIZERS`           | Enables compiler's sanitizers (default: `OFF`).              |
 | `BIT7Z_GENERATE_PIC`                | Enables generating Position Independent Code (default: `OFF`). |
 | `BIT7Z_REGEX_MATCHING`              | Enables the support for the extraction of files matching regular expressions (default: `OFF`). |
-| `BIT7Z_TESTS_FILESYSTEM`            | Enables testing any class that needs to read/write to the filesystem (default: `ON`). |
-| `BIT7Z_TESTS_USE_SYSTEM_7ZIP`       | Enables using system's 7-zip shared library when executing tests (default: `ON`). |
 | `BIT7Z_USE_NATIVE_STRING`           | Enables using the OS native string type (i.e., `std::wstring` on Windows, `std::string` elsewhere; default: `OFF`). |
 | `BIT7Z_USE_STD_BYTE`                | Enables using a type safe byte type (like C++17's `std::byte`) for buffers (default: `OFF`). |
 | `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     | Force using Visual Studio output library name and directory structure convention when using other CMake generators than Visual Studio ones (default: `OFF`). |
@@ -82,6 +80,15 @@ The library is highly customizable:
 | Build Option        | Description                                                  |
 | ------------------- | ------------------------------------------------------------ |
 | `BIT7Z_LINK_LIBCPP` | Enable or disable linking to `libc++` instead of `libstdc++` (default: `OFF`). |
+
+##### Test-only options
+
+| Build Option                  | Description                                                  |
+| ----------------------------- | ------------------------------------------------------------ |
+| `BIT7Z_TESTS_FILESYSTEM`      | Enables testing any class that needs to read/write to the filesystem (default: `ON`). |
+| `BIT7Z_TESTS_USE_SYSTEM_7ZIP` | Enables using system's 7-zip shared library when executing tests (default: `ON`). |
+
+
 
 ### 📑 7-zip Version
 
