@@ -41,43 +41,47 @@ The library is highly customizable:
 
 | Build Option                        | Description                                                  |
 | ----------------------------------- | ------------------------------------------------------------ |
-| `BIT7Z_7ZIP_VERSION`                |                                                              |
-| `BIT7Z_AUTO_FORMAT`                 | Enables the automatic format detection of input archives (default: OFF). |
-| `BIT7Z_BUILD_TESTS`                 |                                                              |
-| `BIT7Z_BUILD_DOCS`                  |                                                              |
-| `BIT7Z_CUSTOM_7ZIP_PATH`            |                                                              |
-| `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK` |                                                              |
-| `BIT7Z_ENABLE_SANITIZERS`           |                                                              |
-| `BIT7Z_GENERATE_PIC`                |                                                              |
-| `BIT7Z_REGEX_MATCHING`              | Enables the support for the extraction of files matching regular expressions. |
-| `BIT7Z_TESTS_FILESYSTEM`            |                                                              |
-| `BIT7Z_TESTS_USE_SYSTEM_7ZIP`       |                                                              |
-| `BIT7Z_USE_NATIVE_STRING`           |                                                              |
-| `BIT7Z_USE_STD_BYTE`                |                                                              |
-| `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     |                                                              |
+| `BIT7Z_7ZIP_VERSION`                | The version of 7-zip to be used by bit7z (default: `23.01`). <br />*Note:* if `BIT7Z_CUSTOM_7ZIP_PATH` is specified, this option is not available. |
+| `BIT7Z_AUTO_FORMAT`                 | Enables the automatic format detection of input archives (default: `OFF`). |
+| `BIT7Z_BUILD_TESTS`                 | Enables building the testing executables (default: `OFF`).   |
+| `BIT7Z_BUILD_DOCS`                  | Enables building the Doxygen documentation (default: `OFF`). |
+| `BIT7Z_CUSTOM_7ZIP_PATH`            | A custom path to the 7-zip source code (default: `""`).      |
+| `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK` | Disables checking if passwords are ASCII when compressing using the Zip format (default: `OFF`). |
+| `BIT7Z_ENABLE_SANITIZERS`           | Enables compiler's sanitizers (default: `OFF`).              |
+| `BIT7Z_GENERATE_PIC`                | Enables generating Position Independent Code (default: `OFF`). |
+| `BIT7Z_REGEX_MATCHING`              | Enables the support for the extraction of files matching regular expressions (default: `OFF`). |
+| `BIT7Z_TESTS_FILESYSTEM`            | Enables testing any class that needs to read/write to the filesystem (default: `ON`). |
+| `BIT7Z_TESTS_USE_SYSTEM_7ZIP`       | Enables using system's 7-zip shared library when executing tests (default: `ON`). |
+| `BIT7Z_USE_NATIVE_STRING`           | Enables using the OS native string type (i.e., `std::wstring` on Windows, `std::string` elsewhere; default: `OFF`). |
+| `BIT7Z_USE_STD_BYTE`                | Enables using a type safe byte type (like C++17's `std::byte`) for buffers (default: `OFF`). |
+| `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     | Force using Visual Studio output library name and directory structure convention when using other CMake generators than Visual Studio ones (default: `OFF`). |
 
 ##### Windows-only options
 
 | Build Option                   | Description                                                  |
 | ------------------------------ | ------------------------------------------------------------ |
-| `BIT7Z_AUTO_PREFIX_LONG_PATHS` | Enables or disables automatically prepending paths with the Windows long path prefix, allowing to handle archives and files with long paths (default: OFF). |
-| `BIT7Z_PATH_SANITIZATION`      | Enables or disables path sanitization when extracting archives containing files with invalid Windows filenames (default: OFF). |
-| `BIT7Z_USE_SYSTEM_CODEPAGE`    | Enables or disables using the default Windows codepage for string conversions (default: OFF). |
+| `BIT7Z_AUTO_PREFIX_LONG_PATHS` | Enables or disables automatically prepending paths with the Windows long path prefix, allowing to handle archives and files with long paths (default: `OFF`). |
+| `BIT7Z_PATH_SANITIZATION`      | Enables or disables path sanitization when extracting archives containing files with invalid Windows filenames (default: `OFF`). |
+| `BIT7Z_USE_SYSTEM_CODEPAGE`    | Enables or disables using the default Windows codepage for string conversions (default: `OFF`). |
 
 ##### MSVC-only options
 
-| Build Option           | Description |
-| ---------------------- | ----------- |
-| `BIT7Z_ANALYZE_CODE`   |             |
-| `BIT7Z_STATIC_RUNTIME` |             |
+| Build Option           | Description                                                 |
+| ---------------------- | ----------------------------------------------------------- |
+| `BIT7Z_ANALYZE_CODE`   | Enable or disable MSVC's code analysis (default: `OFF`).    |
+| `BIT7Z_STATIC_RUNTIME` | Enable or disable using MSVC's `/MT` flag (default: `OFF`). |
 
 ##### Unix-only options
 
-`BIT7Z_USE_LEGACY_IUNKNOWN`:
+| Build Option                | Description                                                  |
+| --------------------------- | ------------------------------------------------------------ |
+| `BIT7Z_USE_LEGACY_IUNKNOWN` | Enable or disable building bit7z using the legacy version of IUnknown (default: `OFF`).<br />This option is available only when compiling for 7-zip 23.01+, and must be used if you compile the 7-zip's DLL with the flag `Z7_USE_VIRTUAL_DESTRUCTOR_IN_IUNKNOWN`. |
 
 ##### Clang-only options
 
-`BIT7Z_LINK_LIBCPP`:
+| Build Option        | Description                                                  |
+| ------------------- | ------------------------------------------------------------ |
+| `BIT7Z_LINK_LIBCPP` | Enable or disable linking to `libc++` instead of `libstdc++` (default: `OFF`). |
 
 ### 📑 7-zip Version
 
