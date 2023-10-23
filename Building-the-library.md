@@ -9,15 +9,9 @@
 
 [^2]: MSVC 2010 was supported until v2.x, MSVC 2012/2013 until v3.x.
 
-[^3]: The source code of 7-zip is automatically downloaded when configuring/using the bit7z project via CMake; you can specify the version of 7-zip to be used for compiling bit7z by passing the option `BIT7Z_7ZIP_VERSION` to CMake (e.g., `-DBIT7Z_7ZIP_VERSION="22.01"`). Note also that before the stable v4.0.0, the 7-zip source code was configured as a submodule of bit7z's repository, so it could be automatically downloaded via `git submodule` or `git clone --recursive`.
+[^3]: Since the stable v4, the source code of 7-zip is automatically downloaded when configuring/using the bit7z project via CMake; you can specify the version of 7-zip to be used for compiling bit7z by passing the option `BIT7Z_7ZIP_VERSION` to CMake (e.g., `-DBIT7Z_7ZIP_VERSION="22.01"`). Alternatively, you can manually specify the path to the 7-zip source code using the `BIT7Z_CUSTOM_7ZIP_PATH`  CMake option.
 
-_Note:_ the 7-zip's source code must be placed in the path `%PROJECT_ROOT%/third_party/7-zip/`.
-
-_Note 2:_ you should _preferably_ use the same 7-zip source code version used to build the shared libraries you are going to employ in your software.
-
-The `third_party` folder should look like this:
-
-![Third-party Folder Structure](https://user-images.githubusercontent.com/1334291/212560794-895a7188-5cbe-4f66-9070-091401d0fc6e.png)
+_Note:_ you should _preferably_ use the same 7-zip version used to build the shared libraries you are going to employ in your software.
 
 ### ⚙️ How to Build
 
@@ -45,41 +39,45 @@ target_link_libraries( ${YOUR_TARGET} PRIVATE bit7z )
 
 The library is highly customizable:
 
-#### Available build options
-
-+ `BIT7Z_7ZIP_VERSION`:
-+ `BIT7Z_AUTO_FORMAT`: Enables the automatic format detection of input archives.
-+ `BIT7Z_BUILD_TESTS`:
-+ `BIT7Z_BUILD_DOCS`:
-+ `BIT7Z_CUSTOM_7ZIP_PATH`:
-+ `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK`: 
-+ `BIT7Z_GENERATE_PIC`:
-+ `BIT7Z_REGEX_MATCHING`: Enables the support for the extraction of files matching regular expressions.
-+ `BIT7Z_TESTS_FILESYSTEM`:
-+ `BIT7Z_TESTS_NO_SANITIZERS`: 
-+ `BIT7Z_TESTS_USE_SYSTEM_7ZIP`:
-+ `BIT7Z_USE_NATIVE_STRING`: 
-+ `BIT7Z_USE_STD_BYTE`:
-+ `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`:
+| Build Option                        | Description                                                  |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `BIT7Z_7ZIP_VERSION`                |                                                              |
+| `BIT7Z_AUTO_FORMAT`                 | Enables the automatic format detection of input archives (default: OFF). |
+| `BIT7Z_BUILD_TESTS`                 |                                                              |
+| `BIT7Z_BUILD_DOCS`                  |                                                              |
+| `BIT7Z_CUSTOM_7ZIP_PATH`            |                                                              |
+| `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK` |                                                              |
+| `BIT7Z_ENABLE_SANITIZERS`           |                                                              |
+| `BIT7Z_GENERATE_PIC`                |                                                              |
+| `BIT7Z_REGEX_MATCHING`              | Enables the support for the extraction of files matching regular expressions. |
+| `BIT7Z_TESTS_FILESYSTEM`            |                                                              |
+| `BIT7Z_TESTS_USE_SYSTEM_7ZIP`       |                                                              |
+| `BIT7Z_USE_NATIVE_STRING`           |                                                              |
+| `BIT7Z_USE_STD_BYTE`                |                                                              |
+| `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     |                                                              |
 
 ##### Windows-only options
 
-+ `BIT7Z_AUTO_PREFIX_LONG_PATHS`:
-+ `BIT7Z_PATH_SANITIZATION`:  
-+ `BIT7Z_USE_SYSTEM_CODEPAGE`:
-
-##### Unix-only options
-
-+ `BIT7Z_USE_LEGACY_IUNKNOWN`:
+| Build Option                   | Description                                                  |
+| ------------------------------ | ------------------------------------------------------------ |
+| `BIT7Z_AUTO_PREFIX_LONG_PATHS` | Enables or disables automatically prepending paths with the Windows long path prefix, allowing to handle archives and files with long paths (default: OFF). |
+| `BIT7Z_PATH_SANITIZATION`      | Enables or disables path sanitization when extracting archives containing files with invalid Windows filenames (default: OFF). |
+| `BIT7Z_USE_SYSTEM_CODEPAGE`    | Enables or disables using the default Windows codepage for string conversions (default: OFF). |
 
 ##### MSVC-only options
 
-+ `BIT7Z_ANALYZE_CODE`:
-+ `BIT7Z_STATIC_RUNTIME`:
+| Build Option           | Description |
+| ---------------------- | ----------- |
+| `BIT7Z_ANALYZE_CODE`   |             |
+| `BIT7Z_STATIC_RUNTIME` |             |
+
+##### Unix-only options
+
+`BIT7Z_USE_LEGACY_IUNKNOWN`:
 
 ##### Clang-only options
 
-+ `BIT7Z_LINK_LIBCPP`:
+`BIT7Z_LINK_LIBCPP`:
 
 ### 📑 7-zip Version
 
@@ -136,7 +134,7 @@ However, if you need to handle non-ASCII/Unicode characters, as it is likely, yo
     ```cpp
     #include <fcntl.h> //for _O_U16TEXT
     #include <io.h>  //for _setmode
-
+    
     _setmode(_fileno(stdout), _O_U16TEXT); // setting the stdout encoding to UTF16
     _setmode(_fileno(stdin), _O_U16TEXT); // setting the stdin encoding to UTF16
     ```
