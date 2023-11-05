@@ -14,7 +14,7 @@
 - [[Basic Usage]]
 - [[Advanced Usage]]
 
-#### API Reference (v4.0.2)
+#### API Reference (v4.0.4)
 
 ##### _main classes and type aliases_
 
