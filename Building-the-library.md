@@ -37,6 +37,8 @@ add_subdirectory( ${CMAKE_SOURCE_DIR}/third_party/bit7z )
 target_link_libraries( ${YOUR_TARGET} PRIVATE bit7z )
 ```
 
+### 🛠️ Build options
+
 The library is highly customizable:
 
 | Build Option                        | Description                                                  |
@@ -91,7 +93,7 @@ The library is highly customizable:
 
 
 
-### 📑 7-zip Version
+### 📌 7-zip Version
 
 While configuring bit7z via CMake, it automatically downloads the latest version of 7-zip currently supported by the library.
 
@@ -107,7 +109,7 @@ _On Linux and macOS_, 7-zip v23.01 introduced breaking changes to the IUnknown i
 
 You can build the shared libraries of 7-zip v23.01 in a backward-compatible mode by defining the macro `Z7_USE_VIRTUAL_DESTRUCTOR_IN_IUNKNOWN`. If this is your case, you can build bit7z for v23.01 using the option `BIT7Z_USE_LEGACY_IUNKNOWN` (in this case, bit7z will be compatible also with previous versions of 7-zip/p7zip).
 
-### 🌐 String Encoding
+### 🗺️ String Encoding
 
 By default, bit7z follows the [UTF-8 Everywhere Manifesto](http://utf8everywhere.org/) to simplify the use of the library within cross-platform projects.
 In short, this means that:
