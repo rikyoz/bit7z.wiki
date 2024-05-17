@@ -6,7 +6,7 @@ The main namespace of the bit7z library.
 |------------:|----------|
 | enum class | [BitCompressionLevel](#enum-class-bitcompressionlevel) { None, Fastest, Fast, Normal, Max, Ultra } |
 | enum class | [BitCompressionMethod](#enum-class-bitcompressionmethod) { Copy, Deflate, Deflate64, BZip2, Lzma, Lzma2, Ppmd } |
-| enum class | [BitError](#enum-class-biterror) { Fail, FilterNotSpecified, FormatFeatureNotSupported, IndicesNotSpecified, InvalidArchivePath, InvalidOutputBufferSize, InvalidCompressionMethod, InvalidDictionarySize, InvalidIndex, InvalidWordSize, ItemIsAFolder, ItemMarkedAsDeleted, NoMatchingItems, NoMatchingSignature, NonEmptyOutputBuffer, RequestedWrongVariantType, UnsupportedOperation, UnsupportedVariantType, WrongUpdateMode, InvalidZipPassword } |
+| enum class | [BitError](#enum-class-biterror) { Fail, FilterNotSpecified, FormatFeatureNotSupported, IndicesNotSpecified, InvalidArchivePath, InvalidOutputBufferSize, InvalidCompressionMethod, InvalidDictionarySize, InvalidIndex, InvalidWordSize, ItemIsAFolder, ItemMarkedAsDeleted, NoMatchingItems, NoMatchingSignature, NonEmptyOutputBuffer, NullOutputBuffer, RequestedWrongVariantType, UnsupportedOperation, UnsupportedVariantType, WrongUpdateMode, InvalidZipPassword } |
 | enum class | [BitFailureSource](#enum-class-bitfailuresource) { CRCError, DataAfterEnd, DataError, InvalidArchive, InvalidArgument, FormatDetectionError, HeadersError, NoSuchItem, OperationNotSupported, OperationNotPermitted, UnavailableData, UnexpectedEnd, WrongPassword } |
 | enum class | [BitProperty](#enum-class-bitproperty) { NoProperty, MainSubfile, HandlerItemIndex, Path, Name, Extension, IsDir, Size, PackSize, Attrib, CTime, ATime, MTime, Solid, Commented, Encrypted, SplitBefore, SplitAfter, DictionarySize, CRC, Type, IsAnti, Method, HostOS, FileSystem, User, Group, Block, Comment, Position, Prefix, NumSubDirs, NumSubFiles, UnpackVer, Volume, IsVolume, Offset, Links, NumBlocks, NumVolumes, TimeType, Bit64, BigEndian, Cpu, PhySize, HeadersSize, Checksum, Characts, Va, Id, ShortName, CreatorApp, SectorSize, PosixAttrib, SymLink, Error, TotalSize, FreeSpace, ClusterSize, VolumeName, LocalName, Provider, NtSecure, IsAltStream, IsAux, IsDeleted, IsTree, Sha1, Sha256, ErrorType, NumErrors, ErrorFlags, WarningFlags, Warning, NumStreams, NumAltStreams, AltStreamsSize, VirtualSize, UnpackSize, TotalPhySize, VolumeIndex, SubType, ShortComment, CodePage, IsNotArcType, PhySizeCantBeDetected, ZerosTailIsAllowed, TailSize, EmbeddedStubSize, NtReparse, HardLink, INode, StreamId, ReadOnly, OutName, CopyLink } |
 | enum class | [BitPropVariantType](#enum-class-bitpropvarianttype) { Empty, Bool, String, UInt8, UInt16, UInt32, UInt64, Int8, Int16, Int32, Int64, FileTime } |
@@ -90,11 +90,12 @@ The [BitError](./bit7z#enum-class-BitError) enum struct values represent bit7z s
 | NoMatchingItems | 12 |  |
 | NoMatchingSignature | 13 |  |
 | NonEmptyOutputBuffer | 14 |  |
-| RequestedWrongVariantType | 15 |  |
-| UnsupportedOperation | 16 |  |
-| UnsupportedVariantType | 17 |  |
-| WrongUpdateMode | 18 |  |
-| InvalidZipPassword | 19 |  |
+| NullOutputBuffer | 15 |  |
+| RequestedWrongVariantType | 16 |  |
+| UnsupportedOperation | 17 |  |
+| UnsupportedVariantType | 18 |  |
+| WrongUpdateMode | 19 |  |
+| InvalidZipPassword | 20 |  |
 
 ```cpp
 #include <bit7z/biterror.hpp>

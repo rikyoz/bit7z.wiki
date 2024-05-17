@@ -24,7 +24,8 @@ The [BitInputArchive](./BitInputArchive) class, given a handler object, allows r
 | BitInputArchive::ConstIterator | [end](#auto-end-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
 | void | [extractTo](#void-extractto-byte_t-buffer-stdsize_t-size-uint32_t-index--0--const)( byte_t* buffer, std::size_t size, uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-byte_t-buffer-uint32_t-index--0--const)( byte_t( &buffer )[N], uint32_t index = 0 ) const |
-| void | [extractTo](#void-extractto-const-tstring-outdir-const-stdvector-uint32_t--indices----const)( const tstring& outDir, const std::vector< uint32_t >& indices = {} ) const |
+| void | [extractTo](#void-extractto-const-tstring-outdir--const)( const tstring& outDir ) const |
+| void | [extractTo](#void-extractto-const-tstring-outdir-const-stdvector-uint32_t--indices--const)( const tstring& outDir, const std::vector< uint32_t >& indices ) const |
 | void | [extractTo](#void-extractto-stdarray-byte_t-n--buffer-uint32_t-index--0--const)( std::array< byte_t, N >& buffer, uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-stdmap-tstring-stdvector-byte_t---outmap--const)( std::map< tstring, std::vector< byte_t > >& outMap ) const |
 | void | [extractTo](#void-extractto-stdostream-outstream-uint32_t-index--0--const)( std::ostream& outStream, uint32_t index = 0 ) const |
@@ -140,7 +141,15 @@ _Parameters_:
 - **buffer**: the pre-allocated output buffer.
 - **index**: the index of the file to be extracted.<br/>
 
-### void extractTo( const [tstring](./bit7z#typedef-tstring)& outDir, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices = {} ) const
+### void extractTo( const [tstring](./bit7z#typedef-tstring)& outDir ) const
+
+Extracts the archive to the chosen directory.
+
+_Parameters_:
+
+- **outDir**: the output directory where the extracted files will be put.<br/>
+
+### void extractTo( const [tstring](./bit7z#typedef-tstring)& outDir, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices ) const
 
 Extracts the specified items to the chosen directory.
 
