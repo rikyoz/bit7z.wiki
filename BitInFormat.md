@@ -1,5 +1,6 @@
 The [BitInFormat](./BitInFormat) class specifies an extractable archive format.
-> 🛈 **Note:** Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
+> [!NOTE]
+> Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
 
 ```cpp
 #include <bit7z/bitformat.hpp>

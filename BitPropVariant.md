@@ -182,7 +182,8 @@ _Parameters_:
 
 BitPropVariant destructor.
 
-> 🛈 **Note:** This is not virtual to maintain the same memory layout of the base struct!<br/>
+> [!NOTE]
+> This is not virtual to maintain the same memory layout of the base struct!<br/>
 
 ### void clear() noexcept
 
@@ -312,7 +313,8 @@ Returns a reference to *this object (with the copied values from other).<br/>
 
 Assignment operator.
 
-> 🛈 **Note:** this will work only for T types for which a BitPropVariant constructor is defined!
+> [!NOTE]
+> this will work only for T types for which a BitPropVariant constructor is defined!
 
 _Parameters_:
 

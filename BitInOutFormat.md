@@ -1,5 +1,6 @@
 The [BitInOutFormat](./BitInOutFormat) class specifies a format available for creating new archives and extract old ones.
-> 🛈 **Note:** Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
+> [!NOTE]
+> Usually, the user of the library should not create new formats and, instead, use the ones provided by the BitFormat namespace.
 
 ```cpp
 #include <bit7z/bitformat.hpp>

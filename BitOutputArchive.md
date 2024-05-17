@@ -95,7 +95,8 @@ _Parameters_:
 
 Adds the given file path, with an optional user-defined path to be used in the output archive.
 
-> 🛈 **Note:** If a directory path is given, a BitException is thrown.
+> [!NOTE]
+> If a directory path is given, a BitException is thrown.
 
 _Parameters_:
 
@@ -115,7 +116,8 @@ _Parameters_:
 
 Adds all the files in the given vector of filesystem paths.
 
-> 🛈 **Note:** Paths to directories are ignored.
+> [!NOTE]
+> Paths to directories are ignored.
 
 _Parameters_:
 
@@ -162,7 +164,8 @@ _Parameters_:
 
 Compresses all the items added to this object to the specified archive file path.
 
-> 🛈 **Note:** If this object was created by passing an input archive file path, and this latter is the same as the outFile path parameter, the file will be updated.
+> [!NOTE]
+> If this object was created by passing an input archive file path, and this latter is the same as the outFile path parameter, the file will be updated.
 
 _Parameters_:
 

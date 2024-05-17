@@ -56,7 +56,8 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**_.
 Constructs a BitExtractor object.
 The Bit7zLibrary parameter is needed to have access to the functionalities of the 7z DLLs. On the contrary, the BitInFormat is required to know the format of the in_file archives.
 
-> 🛈 **Note:** When bit7z is compiled using the BIT7Z_AUTO_FORMAT macro define, the format argument has the default value BitFormat::Auto (automatic format detection of the in_file archive). Otherwise, when BIT7Z_AUTO_FORMAT is not defined (i.e., no auto format detection available), the format argument must be specified.
+> [!NOTE]
+> When bit7z is compiled using the BIT7Z_AUTO_FORMAT macro define, the format argument has the default value BitFormat::Auto (automatic format detection of the in_file archive). Otherwise, when BIT7Z_AUTO_FORMAT is not defined (i.e., no auto format detection available), the format argument must be specified.
 
 _Parameters_:
 
@@ -68,7 +69,8 @@ _Parameters_:
 Clear the current password used by the handler.
 Calling clearPassword() will disable the encryption/decryption of archives.
 
-> 🛈 **Note:** This is equivalent to calling setPassword(L"").<br/>
+> [!NOTE]
+> This is equivalent to calling setPassword(L"").<br/>
 
 ### void extract( Input inArchive, const [tstring](./bit7z#typedef-tstring)& outDir = {} ) const
 
@@ -148,7 +150,8 @@ _Parameters_:
 
 Extracts the files in the archive that match the given regex pattern to the chosen directory.
 
-> 🛈 **Note:** Available only when compiling bit7z using the BIT7Z_REGEX_MATCHING preprocessor define.
+> [!NOTE]
+> Available only when compiling bit7z using the BIT7Z_REGEX_MATCHING preprocessor define.
 
 _Parameters_:
 
@@ -161,7 +164,8 @@ _Parameters_:
 
 Extracts the first file in the archive that matches the given regex pattern to the output buffer.
 
-> 🛈 **Note:** Available only when compiling bit7z using the BIT7Z_REGEX_MATCHING preprocessor define.
+> [!NOTE]
+> Available only when compiling bit7z using the BIT7Z_REGEX_MATCHING preprocessor define.
 
 _Parameters_:
 
@@ -231,7 +235,8 @@ _Parameters_:
 Sets up a password to be used by the archive handler.
 The password will be used to encrypt/decrypt archives by using the default cryptographic method of the archive format.
 
-> 🛈 **Note:** Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
+> [!NOTE]
+> Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
 
 _Parameters_:
 
@@ -249,7 +254,8 @@ _Parameters_:
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
-> 🛈 **Note:** The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
+> [!NOTE]
+> The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
 
 _Parameters_:
 
@@ -259,7 +265,8 @@ _Parameters_:
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
-> 🛈 **Note:** The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
+> [!NOTE]
+> The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
 
 _Parameters_:
 

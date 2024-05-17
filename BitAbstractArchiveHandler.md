@@ -38,7 +38,8 @@ Abstract class representing a generic archive handler.
 Clear the current password used by the handler.
 Calling clearPassword() will disable the encryption/decryption of archives.
 
-> 🛈 **Note:** This is equivalent to calling setPassword(L"").<br/>
+> [!NOTE]
+> This is equivalent to calling setPassword(L"").<br/>
 
 ### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
 
@@ -101,7 +102,8 @@ _Parameters_:
 Sets up a password to be used by the archive handler.
 The password will be used to encrypt/decrypt archives by using the default cryptographic method of the archive format.
 
-> 🛈 **Note:** Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
+> [!NOTE]
+> Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
 
 _Parameters_:
 
@@ -119,7 +121,8 @@ _Parameters_:
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
-> 🛈 **Note:** The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
+> [!NOTE]
+> The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
 
 _Parameters_:
 
@@ -129,7 +132,8 @@ _Parameters_:
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
-> 🛈 **Note:** The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
+> [!NOTE]
+> The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
 
 _Parameters_:
 

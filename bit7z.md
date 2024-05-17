@@ -32,7 +32,8 @@ The main namespace of the bit7z library.
 
 The [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel) enum represents the compression level used by 7z when creating archives.
 
-> 🛈 **Note:** It uses the same values used by [7-zip](https://sevenzip.osdn.jp/chm/cmdline/switches/method.htm#ZipX).
+> [!NOTE]
+> It uses the same values used by [7-zip](https://sevenzip.osdn.jp/chm/cmdline/switches/method.htm#ZipX).
 
 | Constant | Value | Description |
 |----------|-------|-------------|
@@ -362,7 +363,8 @@ Alias for `std::string`.<br/>
 
 Native string type of the system.
 
-> 🛈 **Note:** On Windows, it is an alias of [`std::wstring`](https://en.cppreference.com/w/cpp/string/basic_string).
+> [!NOTE]
+> On Windows, it is an alias of [`std::wstring`](https://en.cppreference.com/w/cpp/string/basic_string).
 
 ```cpp
 #include <bit7z/bittypes.hpp>
@@ -410,7 +412,8 @@ A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function)
 
 Alias for `char`.<br/>
 
-> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tchar`](./bit7z#typedef-tchar) is an alias of `wchar_t`.
+> [!NOTE]
+> On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tchar`](./bit7z#typedef-tchar) is an alias of `wchar_t`.
 
 ```cpp
 #include <bit7z/bittypes.hpp>
@@ -446,7 +449,8 @@ A [std::function](https://en.cppreference.com/w/cpp/utility/functional/function)
 
 Alias for `std::basic_regex< tchar >`.<br/>
 
-> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tregex`](./bit7z#typedef-tregex) is an alias for [std::wregex](https://en.cppreference.com/w/cpp/regex/basic_regex). Otherwise, it is an alias for [std::regex](https://en.cppreference.com/w/cpp/regex/basic_regex) (default).
+> [!NOTE]
+> On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tregex`](./bit7z#typedef-tregex) is an alias for [std::wregex](https://en.cppreference.com/w/cpp/regex/basic_regex). Otherwise, it is an alias for [std::regex](https://en.cppreference.com/w/cpp/regex/basic_regex) (default).
 
 ```cpp
 #include <bit7z/bittypes.hpp>
@@ -458,7 +462,8 @@ Alias for `std::basic_regex< tchar >`.<br/>
 
 Alias for `std::basic_string< tchar >`.<br/>
 
-> 🛈 **Note:** On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tstring`](./bit7z#typedef-tstring) is an alias for [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string). Otherwise, it is an alias for [std::string](https://en.cppreference.com/w/cpp/string/basic_string) (default).
+> [!NOTE]
+> On Windows, if the `BIT7Z_USE_NATIVE_STRING` option is enabled, [`tstring`](./bit7z#typedef-tstring) is an alias for [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string). Otherwise, it is an alias for [std::string](https://en.cppreference.com/w/cpp/string/basic_string) (default).
 
 ```cpp
 #include <bit7z/bittypes.hpp>

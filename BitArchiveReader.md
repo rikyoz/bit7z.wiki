@@ -86,7 +86,8 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 
 Constructs a BitArchiveReader object, opening the archive in the input buffer.
 
-> 🛈 **Note:** When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
+> [!NOTE]
+> When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
 
 _Parameters_:
 
@@ -99,7 +100,8 @@ _Parameters_:
 
 Constructs a BitArchiveReader object, opening the input file archive.
 
-> 🛈 **Note:** When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
+> [!NOTE]
+> When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
 
 _Parameters_:
 
@@ -112,7 +114,8 @@ _Parameters_:
 
 Constructs a BitArchiveReader object, opening the archive from the standard input stream.
 
-> 🛈 **Note:** When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
+> [!NOTE]
+> When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
 
 _Parameters_:
 
@@ -125,7 +128,8 @@ _Parameters_:
 
 BitArchiveReader destructor.
 
-> 🛈 **Note:** It releases the input archive file.<br/>
+> [!NOTE]
+> It releases the input archive file.<br/>
 
 ### auto archivePath() const noexcept -> const [tstring](./bit7z#typedef-tstring)&
 
@@ -162,7 +166,8 @@ Returns an iterator to the element following the last element of the archive; th
 Clear the current password used by the handler.
 Calling clearPassword() will disable the encryption/decryption of archives.
 
-> 🛈 **Note:** This is equivalent to calling setPassword(L"").<br/>
+> [!NOTE]
+> This is equivalent to calling setPassword(L"").<br/>
 
 ### auto contains( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> bool
 
@@ -405,7 +410,8 @@ _Parameters_:
 Sets up a password to be used by the archive handler.
 The password will be used to encrypt/decrypt archives by using the default cryptographic method of the archive format.
 
-> 🛈 **Note:** Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
+> [!NOTE]
+> Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
 
 _Parameters_:
 
@@ -423,7 +429,8 @@ _Parameters_:
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
-> 🛈 **Note:** The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
+> [!NOTE]
+> The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
 
 _Parameters_:
 
@@ -433,7 +440,8 @@ _Parameters_:
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
-> 🛈 **Note:** The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
+> [!NOTE]
+> The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
 
 _Parameters_:
 
@@ -485,7 +493,8 @@ Returns the number of volumes composing the archive.<br/>
 
 Checks if the given archive contains only encrypted items.
 
-> 🛈 **Note:** A header-encrypted archive is also encrypted, but the contrary is not generally true.
+> [!NOTE]
+> A header-encrypted archive is also encrypted, but the contrary is not generally true.
 
 _Parameters_:
 

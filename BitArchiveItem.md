@@ -87,7 +87,8 @@ Returns the item's name; if not available, it tries to get it from the element's
 
 ### auto nativePath() const -> [native_string](./bit7z#typedef-native_string)
 
-> 🛈 **Note:** Same as path(), but returning a native string (i.e., [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string) on Windows, [std::string](https://en.cppreference.com/w/cpp/string/basic_string) elsewhere).
+> [!NOTE]
+> Same as path(), but returning a native string (i.e., [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string) on Windows, [std::string](https://en.cppreference.com/w/cpp/string/basic_string) elsewhere).
 
 Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
 

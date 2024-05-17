@@ -64,7 +64,8 @@ _inherits from **[BitAbstractArchiveHandler](./BitAbstractArchiveHandler)**_.
 Clear the current password used by the handler.
 Calling clearPassword() will disable the encryption/decryption of archives.
 
-> 🛈 **Note:** This is equivalent to calling setPassword(L"").<br/>
+> [!NOTE]
+> This is equivalent to calling setPassword(L"").<br/>
 
 ### auto compressionFormat() const noexcept -> const [BitInOutFormat](./BitInOutFormat)&
 
@@ -190,7 +191,8 @@ _Parameters_:
 Sets up a password for the output archives.
 When setting a password, the produced archives will be encrypted using the default cryptographic method of the output format. The option "crypt headers" remains unchanged, in contrast with what happens when calling the setPassword(tstring, bool) method.
 
-> 🛈 **Note:** Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
+> [!NOTE]
+> Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
 
 _Parameters_:
 
@@ -201,7 +203,8 @@ _Parameters_:
 Sets up a password for the output archive.
 When setting a password, the produced archive will be encrypted using the default cryptographic method of the output format. If the format is 7z, and the option "cryptHeaders" is set to true, the headers of the archive will be encrypted, resulting in a password request every time the output file will be opened.
 
-> 🛈 **Note:** Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
+> [!NOTE]
+> Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
 
 _Parameters_:
 
@@ -220,7 +223,8 @@ _Parameters_:
 
 Sets the function to be called when the processed size of the ongoing operation is updated.
 
-> 🛈 **Note:** The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
+> [!NOTE]
+> The completion percentage of the current operation can be obtained by calculating `static_cast<int>((100.0 * processed_size) / total_size)`.
 
 _Parameters_:
 
@@ -230,7 +234,8 @@ _Parameters_:
 
 Sets the function to be called when the input processed size and current output size of the ongoing operation are known.
 
-> 🛈 **Note:** The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
+> [!NOTE]
+> The ratio percentage of a compression operation can be obtained by calculating `static_cast<int>((100.0 * output_size) / input_size)`.
 
 _Parameters_:
 
@@ -248,7 +253,8 @@ _Parameters_:
 
 Sets whether to use solid compression or not.
 
-> 🛈 **Note:** Setting the solid compression mode to true has effect only when using the 7z format with multiple input files.
+> [!NOTE]
+> Setting the solid compression mode to true has effect only when using the 7z format with multiple input files.
 
 _Parameters_:
 
@@ -283,7 +289,8 @@ _Parameters_:
 Sets whether the creator can update existing archives or not.
 **Deprecated**: since v4.0; it is provided just for an easier transition from the old v3 API.
 
-> 🛈 **Note:** If set to false, a subsequent compression operation may throw an exception if it targets an existing archive.
+> [!NOTE]
+> If set to false, a subsequent compression operation may throw an exception if it targets an existing archive.
 
 _Parameters_:
 
@@ -293,7 +300,8 @@ _Parameters_:
 
 Sets whether and how the creator can update existing archives or not.
 
-> 🛈 **Note:** If set to UpdateMode::None, a subsequent compression operation may throw an exception if it targets an existing archive.
+> [!NOTE]
+> If set to UpdateMode::None, a subsequent compression operation may throw an exception if it targets an existing archive.
 
 _Parameters_:
 
@@ -303,7 +311,8 @@ _Parameters_:
 
 Sets the volumeSize (in bytes) of the output archive volumes.
 
-> 🛈 **Note:** This setting has effects only when the destination archive is on the filesystem.
+> [!NOTE]
+> This setting has effects only when the destination archive is on the filesystem.
 
 _Parameters_:
 

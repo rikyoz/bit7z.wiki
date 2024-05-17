@@ -65,7 +65,8 @@ _Parameters_:
 
 Indexes the given file path, with an optional user-defined path to be used in output archives.
 
-> 🛈 **Note:** If a directory path is given, a BitException is thrown.
+> [!NOTE]
+> If a directory path is given, a BitException is thrown.
 
 _Parameters_:
 
@@ -86,7 +87,8 @@ _Parameters_:
 
 Indexes the given map of filesystem paths, adding to the vector all the files.
 
-> 🛈 **Note:** Map keys represent the filesystem paths to be indexed; the corresponding mapped values are the user-defined (possibly different) paths wanted inside archives.
+> [!NOTE]
+> Map keys represent the filesystem paths to be indexed; the corresponding mapped values are the user-defined (possibly different) paths wanted inside archives.
 
 _Parameters_:
 
