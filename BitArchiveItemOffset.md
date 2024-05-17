@@ -24,6 +24,7 @@ _inherits from **[BitArchiveItem](./BitArchiveItem)**_.
 | time_type | [lastAccessTime](#auto-lastaccesstime-const---time_type)() const |
 | time_type | [lastWriteTime](#auto-lastwritetime-const---time_type)() const |
 | tstring override | [name](#virtual-auto-name-const---tstring-override)() const |
+| native_string | [nativePath](#auto-nativepath-const---native_string)() const |
 | uint64_t | [packSize](#auto-packsize-const---uint64_t)() const |
 | tstring override | [path](#virtual-auto-path-const---tstring-override)() const |
 | uint64_t override | [size](#virtual-auto-size-const---uint64_t-override)() const |
@@ -83,6 +84,12 @@ Returns the item last write time.<br/>
 ### [virtual] auto name() const -> [tstring](./bit7z#typedef-tstring) override
 
 Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.<br/>
+
+### auto nativePath() const -> [native_string](./bit7z#typedef-native_string)
+
+> 🛈 **Note:** Same as path(), but returning a native string (i.e., [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string) on Windows, [std::string](https://en.cppreference.com/w/cpp/string/basic_string) elsewhere).
+
+Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
 
 ### auto packSize() const -> uint64_t
 

@@ -19,7 +19,7 @@ _inherits from **[BitArchiveWriter](./BitArchiveWriter)**_.
 | void | [addFile](#void-addfile-const-tstring-infile-const-tstring-name---)( const tstring& inFile, const tstring& name = {} ) |
 | void | [addFile](#void-addfile-stdistream-instream-const-tstring-name-)( std::istream& inStream, const tstring& name ) |
 | void | [addFiles](#void-addfiles-const-stdvector-tstring--infiles-)( const std::vector< tstring >& inFiles ) |
-| void | [addFiles](#void-addfiles-const-tstring-indir-const-tstring-filter---bool-recursive--true-)( const tstring& inDir, const tstring& filter = "*", bool recursive = true ) |
+| void | [addFiles](#void-addfiles-const-tstring-indir-const-tstring-filter-bool-recursive-)( const tstring& inDir, const tstring& filter, bool recursive ) |
 | void | [addFiles](#void-addfiles-const-tstring-indir-const-tstring-filter---filterpolicy-policy--filterpolicyinclude-bool-recursive--true-)( const tstring& inDir, const tstring& filter = "*", FilterPolicy policy = FilterPolicy::Include, bool recursive = true ) |
 | void | [addItems](#void-additems-const-stdmap-tstring-tstring--inpaths-)( const std::map< tstring, tstring >& inPaths ) |
 | void | [addItems](#void-additems-const-stdvector-tstring--inpaths-)( const std::vector< tstring >& inPaths ) |
@@ -33,8 +33,8 @@ _inherits from **[BitArchiveWriter](./BitArchiveWriter)**_.
 | void | [compressTo](#void-compressto-stdvector-byte_t--outbuffer-)( std::vector< byte_t >& outBuffer ) |
 | const BitAbstractArchiveCreator & | [creator](#auto-creator-const-noexcept---const-bitabstractarchivecreator)() const noexcept |
 | bool | [cryptHeaders](#auto-cryptheaders-const-noexcept---bool)() const noexcept |
-| void | [deleteItem](#void-deleteitem-const-tstring-itempath-)( const tstring& itemPath ) |
-| void | [deleteItem](#void-deleteitem-uint32_t-index-)( uint32_t index ) |
+| void | [deleteItem](#void-deleteitem-const-tstring-itempath-deletepolicy-policy--deletepolicyitemonly-)( const tstring& itemPath, DeletePolicy policy = DeletePolicy::ItemOnly ) |
+| void | [deleteItem](#void-deleteitem-uint32_t-index-deletepolicy-policy--deletepolicyitemonly-)( uint32_t index, DeletePolicy policy = DeletePolicy::ItemOnly ) |
 | uint32_t | [dictionarySize](#auto-dictionarysize-const-noexcept---uint32_t)() const noexcept |
 | FileCallback | [fileCallback](#auto-filecallback-const---filecallback)() const |
 | const BitInFormat &override | [format](#virtual-auto-format-const-noexcept---const-bitinformatoverride)() const noexcept |
@@ -145,15 +145,15 @@ _Parameters_:
 
 - **inFiles**: the vector of paths to files.<br/>
 
-### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter = "*", bool recursive = true )
+### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter, bool recursive )
 
 Adds all the files inside the given directory path that match the given wildcard filter.
 
 _Parameters_:
 
 - **inDir**: the directory where to search for files to be added to the output archive.
-- **filter**: (optional) the wildcard filter to be used for searching the files.
-- **recursive**: (optional) recursively search the files in the given directory and all of its subdirectories.<br/>
+- **filter**: the wildcard filter to be used for searching the files.
+- **recursive**: recursively search the files in the given directory and all of its subdirectories.<br/>
 
 ### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter = "*", [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include, bool recursive = true )
 
@@ -239,21 +239,27 @@ Returns a constant reference to the BitAbstractArchiveHandler object containing 
 
 Returns whether the creator crypts also the headers of archives or not.<br/>
 
-### void deleteItem( const [tstring](./bit7z#typedef-tstring)& itemPath )
+### void deleteItem( const [tstring](./bit7z#typedef-tstring)& itemPath, [DeletePolicy](./bit7z#enum-class-DeletePolicy) policy = [DeletePolicy](./bit7z#enum-class-DeletePolicy)::ItemOnly )
 
-Marks the item at the given path (in the archive) as deleted.
+Marks as deleted the archive's item(s) with the specified path.
 
-_Parameters_:
-
-- **itemPath**: the path (in the archive) of the item to be deleted.<br/>
-
-### void deleteItem( uint32_t index )
-
-Marks the item at the given index as deleted.
+> 🛈 **Note:** By default, if the marked item is a folder, only its metadata will be deleted, not the files within it. To delete the folder contents as well, set the `policy` to `DeletePolicy::RecurseDirs`.
 
 _Parameters_:
 
-- **index**: the index of the item to be deleted.<br/>
+- **itemPath**: the path (in the archive) of the item to be deleted.
+- **policy**: the policy to be used when deleting items.<br/>
+
+### void deleteItem( uint32_t index, [DeletePolicy](./bit7z#enum-class-DeletePolicy) policy = [DeletePolicy](./bit7z#enum-class-DeletePolicy)::ItemOnly )
+
+Marks as deleted the item at the given index.
+
+> 🛈 **Note:** By default, if the item is a folder, only its metadata is deleted, not the files within it. If instead the policy is set to DeletePolicy::RecurseDirs, then the items within the folder will also be deleted.
+
+_Parameters_:
+
+- **index**: the index of the item to be deleted.
+- **policy**: the policy to be used when deleting items.<br/>
 
 ### auto dictionarySize() const noexcept -> uint32_t
 
