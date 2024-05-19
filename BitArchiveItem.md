@@ -33,35 +33,51 @@ _inherits from **[BitGenericItem](./BitGenericItem)**_.
 
 ### [virtual] auto attributes() const -> uint32_t override
 
-Returns the item attributes.<br/>
+Returns the item attributes.
+
+---
 
 ### auto crc() const -> uint32_t
 
-Returns the CRC value of the item.<br/>
+Returns the CRC value of the item.
+
+---
 
 ### auto creationTime() const -> [time_type](./bit7z#typedef-time_type)
 
-Returns the item creation time.<br/>
+Returns the item creation time.
+
+---
 
 ### auto extension() const -> [tstring](./bit7z#typedef-tstring)
 
-Returns the extension of the item, if available or if it can be inferred from the name; otherwise it returns an empty string (e.g., when the item is a folder).<br/>
+Returns the extension of the item, if available or if it can be inferred from the name; otherwise it returns an empty string (e.g., when the item is a folder).
+
+---
 
 ### auto index() const noexcept -> uint32_t
 
-Returns the index of the item in the archive.<br/>
+Returns the index of the item in the archive.
+
+---
 
 ### [virtual] auto isDir() const -> bool override
 
-Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).<br/>
+Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).
+
+---
 
 ### auto isEncrypted() const -> bool
 
-Returns true if and only if the item is encrypted.<br/>
+Returns true if and only if the item is encrypted.
+
+---
 
 ### [virtual] auto isSymLink() const -> bool override
 
-Returns true if and only if the item is a symbolic link (either has a non-empty BitProperty::SymLink, or it has POSIX/Win32 symbolic link file attributes).<br/>
+Returns true if and only if the item is a symbolic link (either has a non-empty BitProperty::SymLink, or it has POSIX/Win32 symbolic link file attributes).
+
+---
 
 ### [pure virtual] auto itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant) = 0
 
@@ -71,35 +87,51 @@ _Parameters_:
 
 - **property**: the property to be retrieved.
 
-Returns the value of the item property, if available, or an empty BitPropVariant.<br/>
+Returns the value of the item property, if available, or an empty BitPropVariant.
+
+---
 
 ### auto lastAccessTime() const -> [time_type](./bit7z#typedef-time_type)
 
-Returns the item last access time.<br/>
+Returns the item last access time.
+
+---
 
 ### auto lastWriteTime() const -> [time_type](./bit7z#typedef-time_type)
 
-Returns the item last write time.<br/>
+Returns the item last write time.
+
+---
 
 ### [virtual] auto name() const -> [tstring](./bit7z#typedef-tstring) override
 
-Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.<br/>
+Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.
+
+---
 
 ### auto nativePath() const -> [native_string](./bit7z#typedef-native_string)
 
 > [!NOTE]
 > Same as path(), but returning a native string (i.e., [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string) on Windows, [std::string](https://en.cppreference.com/w/cpp/string/basic_string) elsewhere).
 
-Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
+Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.
+
+---
 
 ### auto packSize() const -> uint64_t
 
-Returns the compressed size of the item.<br/>
+Returns the compressed size of the item.
+
+---
 
 ### [virtual] auto path() const -> [tstring](./bit7z#typedef-tstring) override
 
-Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.<br/>
+Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.
+
+---
 
 ### [virtual] auto size() const -> uint64_t override
 
-Returns the uncompressed size of the item.<br/>
+Returns the uncompressed size of the item.
+
+---

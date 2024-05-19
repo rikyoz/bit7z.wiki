@@ -22,15 +22,21 @@ The [BitGenericItem](./BitGenericItem) interface class represents a generic item
 
 ### [pure virtual] auto attributes() const -> uint32_t = 0
 
-Returns the item attributes.<br/>
+Returns the item attributes.
+
+---
 
 ### [pure virtual] auto isDir() const -> bool = 0
 
-Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).<br/>
+Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).
+
+---
 
 ### [pure virtual] auto isSymLink() const -> bool = 0
 
-Returns true if and only if the item is a symbolic link.<br/>
+Returns true if and only if the item is a symbolic link.
+
+---
 
 ### [pure virtual] auto itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant) = 0
 
@@ -40,16 +46,24 @@ _Parameters_:
 
 - **property**: the property to be retrieved.
 
-Returns the value of the item property, if available, or an empty BitPropVariant.<br/>
+Returns the value of the item property, if available, or an empty BitPropVariant.
+
+---
 
 ### [pure virtual] auto name() const -> [tstring](./bit7z#typedef-tstring) = 0
 
-Returns the name of the item, if available or inferable from the path, or an empty string otherwise.<br/>
+Returns the name of the item, if available or inferable from the path, or an empty string otherwise.
+
+---
 
 ### [pure virtual] auto path() const -> [tstring](./bit7z#typedef-tstring) = 0
 
-Returns the path of the item.<br/>
+Returns the path of the item.
+
+---
 
 ### [pure virtual] auto size() const -> uint64_t = 0
 
-Returns the uncompressed size of the item.<br/>
+Returns the uncompressed size of the item.
+
+---

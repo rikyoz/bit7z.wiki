@@ -96,7 +96,9 @@ _Parameters_:
 - **lib**: the 7z library to use.
 - **inFile**: the path to an input archive file.
 - **format**: the input/output archive format.
-- **password**: (optional) the password needed to read the input archive.<br/>
+- **password**: (optional) the password needed to read the input archive.
+
+---
 
 ### void addDirectory( const [tstring](./bit7z#typedef-tstring)& inDir )
 
@@ -104,7 +106,9 @@ Adds all the items inside the given directory path.
 
 _Parameters_:
 
-- **inDir**: the directory where to search for items to be added to the output archive.<br/>
+- **inDir**: the directory where to search for items to be added to the output archive.
+
+---
 
 ### void addFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer, const [tstring](./bit7z#typedef-tstring)& name )
 
@@ -113,7 +117,9 @@ Adds the given buffer file, using the given name as a path when compressed in th
 _Parameters_:
 
 - **inBuffer**: the buffer containing the file to be added to the output archive.
-- **name**: user-defined path to be used inside the output archive.<br/>
+- **name**: user-defined path to be used inside the output archive.
+
+---
 
 ### void addFile( const [tstring](./bit7z#typedef-tstring)& inFile, const [tstring](./bit7z#typedef-tstring)& name = {} )
 
@@ -125,7 +131,9 @@ Adds the given file path, with an optional user-defined path to be used in the o
 _Parameters_:
 
 - **inFile**: the path to the filesystem file to be added to the output archive.
-- **name**: (optional) user-defined path to be used inside the output archive.<br/>
+- **name**: (optional) user-defined path to be used inside the output archive.
+
+---
 
 ### void addFile( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, const [tstring](./bit7z#typedef-tstring)& name )
 
@@ -134,7 +142,9 @@ Adds the given standard input stream, using the given name as a path when compre
 _Parameters_:
 
 - **inStream**: the input stream to be added.
-- **name**: the name of the file inside the output archive.<br/>
+- **name**: the name of the file inside the output archive.
+
+---
 
 ### void addFiles( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z#typedef-tstring) >& inFiles )
 
@@ -145,7 +155,9 @@ Adds all the files in the given vector of filesystem paths.
 
 _Parameters_:
 
-- **inFiles**: the vector of paths to files.<br/>
+- **inFiles**: the vector of paths to files.
+
+---
 
 ### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter, bool recursive )
 
@@ -155,7 +167,9 @@ _Parameters_:
 
 - **inDir**: the directory where to search for files to be added to the output archive.
 - **filter**: the wildcard filter to be used for searching the files.
-- **recursive**: recursively search the files in the given directory and all of its subdirectories.<br/>
+- **recursive**: recursively search the files in the given directory and all of its subdirectories.
+
+---
 
 ### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter = "*", [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include, bool recursive = true )
 
@@ -166,7 +180,9 @@ _Parameters_:
 - **inDir**: the directory where to search for files to be added to the output archive.
 - **filter**: (optional) the wildcard filter to be used for searching the files.
 - **recursive**: (optional) recursively search the files in the given directory and all of its subdirectories.
-- **policy**: (optional) the filtering policy to be applied to the matched items.<br/>
+- **policy**: (optional) the filtering policy to be applied to the matched items.
+
+---
 
 ### void addItems( const [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [tstring](./bit7z#typedef-tstring) >& inPaths )
 
@@ -174,7 +190,9 @@ Adds all the items that can be found by indexing the keys of the given map of fi
 
 _Parameters_:
 
-- **inPaths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.<br/>
+- **inPaths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.
+
+---
 
 ### void addItems( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z#typedef-tstring) >& inPaths )
 
@@ -182,11 +200,15 @@ Adds all the items that can be found by indexing the given vector of filesystem 
 
 _Parameters_:
 
-- **inPaths**: the vector of filesystem paths.<br/>
+- **inPaths**: the vector of filesystem paths.
+
+---
 
 ### void applyChanges()
 
-Applies the requested changes (i.e., rename/update/delete operations) to the input archive.<br/>
+Applies the requested changes (i.e., rename/update/delete operations) to the input archive.
+
+---
 
 ### void clearPassword() noexcept
 
@@ -194,19 +216,27 @@ Clear the current password used by the handler.
 Calling clearPassword() will disable the encryption/decryption of archives.
 
 > [!NOTE]
-> This is equivalent to calling setPassword(L"").<br/>
+> This is equivalent to calling setPassword(L"").
+
+---
 
 ### auto compressionFormat() const noexcept -> const [BitInOutFormat](./BitInOutFormat)&
 
-Returns the format used for creating/updating an archive.<br/>
+Returns the format used for creating/updating an archive.
+
+---
 
 ### auto compressionLevel() const noexcept -> [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel)
 
-Returns the compression level used for creating/updating an archive.<br/>
+Returns the compression level used for creating/updating an archive.
+
+---
 
 ### auto compressionMethod() const noexcept -> [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod)
 
-Returns the compression method used for creating/updating an archive.<br/>
+Returns the compression method used for creating/updating an archive.
+
+---
 
 ### void compressTo( const [tstring](./bit7z#typedef-tstring)& outFile )
 
@@ -217,7 +247,9 @@ Compresses all the items added to this object to the specified archive file path
 
 _Parameters_:
 
-- **outFile**: the output archive file path.<br/>
+- **outFile**: the output archive file path.
+
+---
 
 ### void compressTo( [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream )
 
@@ -225,7 +257,9 @@ Compresses all the items added to this object to the specified buffer.
 
 _Parameters_:
 
-- **outStream**: the output standard stream.<br/>
+- **outStream**: the output standard stream.
+
+---
 
 ### void compressTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer )
 
@@ -233,15 +267,21 @@ Compresses all the items added to this object to the specified buffer.
 
 _Parameters_:
 
-- **outBuffer**: the output buffer.<br/>
+- **outBuffer**: the output buffer.
+
+---
 
 ### auto creator() const noexcept -> const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)&
 
-Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.<br/>
+Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.
+
+---
 
 ### auto cryptHeaders() const noexcept -> bool
 
-Returns whether the creator crypts also the headers of archives or not.<br/>
+Returns whether the creator crypts also the headers of archives or not.
+
+---
 
 ### void deleteItem( const [tstring](./bit7z#typedef-tstring)& itemPath, [DeletePolicy](./bit7z#enum-class-DeletePolicy) policy = [DeletePolicy](./bit7z#enum-class-DeletePolicy)::ItemOnly )
 
@@ -265,7 +305,9 @@ _Parameters_:
 - **policy**: the policy to be used when deleting items.
 
 > [!IMPORTANT]
-> The function throws a [BitException](./BitException) if the specified path is empty or invalid, or if no matching item could be found.<br/>
+> The function throws a [BitException](./BitException) if the specified path is empty or invalid, or if no matching item could be found.
+
+---
 
 ### void deleteItem( uint32_t index, [DeletePolicy](./bit7z#enum-class-DeletePolicy) policy = [DeletePolicy](./bit7z#enum-class-DeletePolicy)::ItemOnly )
 
@@ -280,55 +322,81 @@ _Parameters_:
 - **policy**: the policy to be used when deleting items.
 
 > [!IMPORTANT]
-> The function throws a [BitException](./BitException) if the index is invalid.<br/>
+> The function throws a [BitException](./BitException) if the index is invalid.
+
+---
 
 ### auto dictionarySize() const noexcept -> uint32_t
 
-Returns the dictionary size used for creating/updating an archive.<br/>
+Returns the dictionary size used for creating/updating an archive.
+
+---
 
 ### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
 
-Returns the current file callback.<br/>
+Returns the current file callback.
+
+---
 
 ### [virtual] auto format() const noexcept -> const [BitInFormat](./BitInFormat)&override
 
-Returns the format used for creating/updating an archive.<br/>
+Returns the format used for creating/updating an archive.
+
+---
 
 ### auto handler() const noexcept -> const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)&
 
-Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.<br/>
+Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.
+
+---
 
 ### auto isPasswordDefined() const noexcept -> bool
 
-Returns a boolean value indicating whether a password is defined or not.<br/>
+Returns a boolean value indicating whether a password is defined or not.
+
+---
 
 ### auto itemsCount() const -> uint32_t
 
-Returns the total number of items added to the output archive object.<br/>
+Returns the total number of items added to the output archive object.
+
+---
 
 ### auto library() const noexcept -> const [Bit7zLibrary](./Bit7zLibrary)&
 
-Returns the Bit7zLibrary object used by the handler.<br/>
+Returns the Bit7zLibrary object used by the handler.
+
+---
 
 ### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
 
-Returns the current OverwriteMode.<br/>
+Returns the current OverwriteMode.
+
+---
 
 ### auto password() const -> [tstring](./bit7z#typedef-tstring)
 
-Returns the password used to open, extract, or encrypt the archive.<br/>
+Returns the password used to open, extract, or encrypt the archive.
+
+---
 
 ### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
 
-Returns the current password callback.<br/>
+Returns the current password callback.
+
+---
 
 ### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
 
-Returns the current progress callback.<br/>
+Returns the current progress callback.
+
+---
 
 ### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
 
-Returns the current ratio callback.<br/>
+Returns the current ratio callback.
+
+---
 
 ### void renameItem( const [tstring](./bit7z#typedef-tstring)& oldPath, const [tstring](./bit7z#typedef-tstring)& newPath )
 
@@ -337,7 +405,9 @@ Requests to change the path of the item from oldPath to the newPath.
 _Parameters_:
 
 - **oldPath**: the old path (in the archive) of the item to be renamed.
-- **newPath**: the new path (in the archive) desired for the item.<br/>
+- **newPath**: the new path (in the archive) desired for the item.
+
+---
 
 ### void renameItem( uint32_t index, const [tstring](./bit7z#typedef-tstring)& newPath )
 
@@ -346,11 +416,15 @@ Requests to change the path of the item at the specified index with the given on
 _Parameters_:
 
 - **index**: the index of the item to be renamed.
-- **newPath**: the new path (in the archive) desired for the item.<br/>
+- **newPath**: the new path (in the archive) desired for the item.
+
+---
 
 ### auto retainDirectories() const noexcept -> bool
 
-Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.<br/>
+Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.
+
+---
 
 ### void setCompressionLevel( [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel) level ) noexcept
 
@@ -358,7 +432,9 @@ Sets the compression level to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **level**: the compression level desired.<br/>
+- **level**: the compression level desired.
+
+---
 
 ### void setCompressionMethod( [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) method )
 
@@ -366,7 +442,9 @@ Sets the compression method to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **method**: the compression method desired.<br/>
+- **method**: the compression method desired.
+
+---
 
 ### void setDictionarySize( uint32_t dictionarySize )
 
@@ -374,7 +452,9 @@ Sets the dictionary size to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **dictionarySize**: the dictionary size desired.<br/>
+- **dictionarySize**: the dictionary size desired.
+
+---
 
 ### void setFileCallback( const [FileCallback](./bit7z#typedef-FileCallback)& callback )
 
@@ -382,7 +462,9 @@ Sets the function to be called when the current file being processed changes.
 
 _Parameters_:
 
-- **callback**: the file callback to be used.<br/>
+- **callback**: the file callback to be used.
+
+---
 
 ### void setFormatProperty( const wchar_t(&) name, const T& value ) noexcept
 
@@ -392,7 +474,9 @@ For example, passing the string L"tm" with a false value while creating a .7z ar
 _Parameters_:
 
 - **name**: The string name of the property to be set.
-- **value**: The value to be used for the property.<br/>
+- **value**: The value to be used for the property.
+
+---
 
 ### void setFormatProperty( const wchar_t(&) name, T value ) noexcept
 
@@ -401,7 +485,9 @@ Sets a property for the output archive format as described by the 7-zip document
 _Parameters_:
 
 - **name**: The string name of the property to be set.
-- **value**: The value to be used for the property.<br/>
+- **value**: The value to be used for the property.
+
+---
 
 ### void setOverwriteMode( [OverwriteMode](./bit7z#enum-class-OverwriteMode) mode )
 
@@ -409,7 +495,9 @@ Sets how the handler should behave when it tries to output to an existing file o
 
 _Parameters_:
 
-- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.<br/>
+- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.
+
+---
 
 ### [virtual] void setPassword( const [tstring](./bit7z#typedef-tstring)& password ) override
 
@@ -424,7 +512,9 @@ When setting a password, the produced archives will be encrypted using the defau
 
 _Parameters_:
 
-- **password**: the password to be used when creating/updating archives.<br/>
+- **password**: the password to be used when creating/updating archives.
+
+---
 
 ### void setPassword( const [tstring](./bit7z#typedef-tstring)& password, bool cryptHeaders )
 
@@ -443,7 +533,9 @@ When setting a password, the produced archive will be encrypted using the defaul
 _Parameters_:
 
 - **password**: the password to be used when creating/updating archives.
-- **cryptHeaders**: if true, the headers of the output archives will be encrypted (valid only when using the 7z format).<br/>
+- **cryptHeaders**: if true, the headers of the output archives will be encrypted (valid only when using the 7z format).
+
+---
 
 ### void setPasswordCallback( const [PasswordCallback](./bit7z#typedef-PasswordCallback)& callback )
 
@@ -451,7 +543,9 @@ Sets the function to be called when a password is needed to complete the ongoing
 
 _Parameters_:
 
-- **callback**: the password callback to be used.<br/>
+- **callback**: the password callback to be used.
+
+---
 
 ### void setProgressCallback( const [ProgressCallback](./bit7z#typedef-ProgressCallback)& callback )
 
@@ -462,7 +556,9 @@ Sets the function to be called when the processed size of the ongoing operation 
 
 _Parameters_:
 
-- **callback**: the progress callback to be used.<br/>
+- **callback**: the progress callback to be used.
+
+---
 
 ### void setRatioCallback( const [RatioCallback](./bit7z#typedef-RatioCallback)& callback )
 
@@ -473,7 +569,9 @@ Sets the function to be called when the input processed size and current output 
 
 _Parameters_:
 
-- **callback**: the ratio callback to be used.<br/>
+- **callback**: the ratio callback to be used.
+
+---
 
 ### void setRetainDirectories( bool retain ) noexcept
 
@@ -481,7 +579,9 @@ Sets whether the operations' output will preserve the input's directory structur
 
 _Parameters_:
 
-- **retain**: the setting for preserving or not the input directory structure<br/>
+- **retain**: the setting for preserving or not the input directory structure
+
+---
 
 ### void setSolidMode( bool solidMode ) noexcept
 
@@ -492,7 +592,9 @@ Sets whether to use solid compression or not.
 
 _Parameters_:
 
-- **solidMode**: if true, it will be used the "solid compression" method.<br/>
+- **solidMode**: if true, it will be used the "solid compression" method.
+
+---
 
 ### void setStoreSymbolicLinks( bool storeSymlinks ) noexcept
 
@@ -500,7 +602,9 @@ Sets whether the creator will store symbolic links as links in the output archiv
 
 _Parameters_:
 
-- **storeSymlinks**: if true, symbolic links will be stored as links.<br/>
+- **storeSymlinks**: if true, symbolic links will be stored as links.
+
+---
 
 ### void setThreadsCount( uint32_t threadsCount ) noexcept
 
@@ -508,7 +612,9 @@ Sets the number of threads to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **threadsCount**: the number of threads desired.<br/>
+- **threadsCount**: the number of threads desired.
+
+---
 
 ### void setTotalCallback( const [TotalCallback](./bit7z#typedef-TotalCallback)& callback )
 
@@ -516,7 +622,9 @@ Sets the function to be called when the total size of an operation is available.
 
 _Parameters_:
 
-- **callback**: the total callback to be used.<br/>
+- **callback**: the total callback to be used.
+
+---
 
 ### void setUpdateMode( bool canUpdate )
 
@@ -528,7 +636,9 @@ Sets whether the creator can update existing archives or not.
 
 _Parameters_:
 
-- **canUpdate**: if true, compressing operations will update existing archives.<br/>
+- **canUpdate**: if true, compressing operations will update existing archives.
+
+---
 
 ### [virtual] void setUpdateMode( [UpdateMode](./bit7z#enum-class-UpdateMode) mode ) override
 
@@ -539,7 +649,9 @@ Sets how the editor performs the update of the items in the archive.
 
 _Parameters_:
 
-- **mode**: the desired update mode (either [UpdateMode](./bit7z#enum-class-UpdateMode)::Append or [UpdateMode](./bit7z#enum-class-UpdateMode)::Overwrite).<br/>
+- **mode**: the desired update mode (either [UpdateMode](./bit7z#enum-class-UpdateMode)::Append or [UpdateMode](./bit7z#enum-class-UpdateMode)::Overwrite).
+
+---
 
 ### void setVolumeSize( uint64_t volumeSize ) noexcept
 
@@ -550,7 +662,9 @@ Sets the volumeSize (in bytes) of the output archive volumes.
 
 _Parameters_:
 
-- **volumeSize**: The dimension of a volume.<br/>
+- **volumeSize**: The dimension of a volume.
+
+---
 
 ### void setWordSize( uint32_t wordSize )
 
@@ -558,23 +672,33 @@ Sets the word size to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **wordSize**: the word size desired.<br/>
+- **wordSize**: the word size desired.
+
+---
 
 ### auto solidMode() const noexcept -> bool
 
-Returns whether the archive creator uses solid compression or not.<br/>
+Returns whether the archive creator uses solid compression or not.
+
+---
 
 ### auto storeSymbolicLinks() const noexcept -> bool
 
-Returns whether the archive creator stores symbolic links as links in the output archive.<br/>
+Returns whether the archive creator stores symbolic links as links in the output archive.
+
+---
 
 ### auto threadsCount() const noexcept -> uint32_t
 
-Returns the number of threads used when creating/updating an archive (a 0 value means that it will use the 7-zip default value).<br/>
+Returns the number of threads used when creating/updating an archive (a 0 value means that it will use the 7-zip default value).
+
+---
 
 ### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
 
-Returns the current total callback.<br/>
+Returns the current total callback.
+
+---
 
 ### void updateItem( const [tstring](./bit7z#typedef-tstring)& itemPath, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer )
 
@@ -583,7 +707,9 @@ Requests to update the content of the item at the specified path with the data f
 _Parameters_:
 
 - **itemPath**: the path (in the archive) of the item to be updated.
-- **inBuffer**: the buffer containing the new data for the item.<br/>
+- **inBuffer**: the buffer containing the new data for the item.
+
+---
 
 ### void updateItem( const [tstring](./bit7z#typedef-tstring)& itemPath, const [tstring](./bit7z#typedef-tstring)& inFile )
 
@@ -592,7 +718,9 @@ Requests to update the content of the item at the specified path with the data f
 _Parameters_:
 
 - **itemPath**: the path (in the archive) of the item to be updated.
-- **inFile**: the path to the file containing the new data for the item.<br/>
+- **inFile**: the path to the file containing the new data for the item.
+
+---
 
 ### void updateItem( const [tstring](./bit7z#typedef-tstring)& itemPath, [istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream )
 
@@ -601,7 +729,9 @@ Requests to update the content of the item at the specified path with the data f
 _Parameters_:
 
 - **itemPath**: the path (in the archive) of the item to be updated.
-- **inStream**: the stream of new data for the item.<br/>
+- **inStream**: the stream of new data for the item.
+
+---
 
 ### void updateItem( uint32_t index, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer )
 
@@ -610,7 +740,9 @@ Requests to update the content of the item at the specified index with the data 
 _Parameters_:
 
 - **index**: the index of the item to be updated.
-- **inBuffer**: the buffer containing the new data for the item.<br/>
+- **inBuffer**: the buffer containing the new data for the item.
+
+---
 
 ### void updateItem( uint32_t index, const [tstring](./bit7z#typedef-tstring)& inFile )
 
@@ -619,7 +751,9 @@ Requests to update the content of the item at the specified index with the data 
 _Parameters_:
 
 - **index**: the index of the item to be updated.
-- **inFile**: the path to the file containing the new data for the item.<br/>
+- **inFile**: the path to the file containing the new data for the item.
+
+---
 
 ### void updateItem( uint32_t index, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream )
 
@@ -628,16 +762,24 @@ Requests to update the content of the item at the specified index with the data 
 _Parameters_:
 
 - **index**: the index of the item to be updated.
-- **inStream**: the stream of new data for the item.<br/>
+- **inStream**: the stream of new data for the item.
+
+---
 
 ### auto updateMode() const noexcept -> [UpdateMode](./bit7z#enum-class-UpdateMode)
 
-Returns the update mode used when updating existing archives.<br/>
+Returns the update mode used when updating existing archives.
+
+---
 
 ### auto volumeSize() const noexcept -> uint64_t
 
-Returns the volume size (in bytes) used when creating multi-volume archives (a 0 value means that all files are going in a single archive).<br/>
+Returns the volume size (in bytes) used when creating multi-volume archives (a 0 value means that all files are going in a single archive).
+
+---
 
 ### auto wordSize() const noexcept -> uint32_t
 
-Returns the word size used for creating/updating an archive.<br/>
+Returns the word size used for creating/updating an archive.
+
+---

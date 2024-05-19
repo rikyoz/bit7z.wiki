@@ -23,12 +23,18 @@ By default, it searches a 7z.dll in the same path of the application.
 
 _Parameters_:
 
-- **libraryPath**: the path to the shared library file to be loaded.<br/>
+- **libraryPath**: the path to the shared library file to be loaded.
+
+---
 
 ### ~Bit7zLibrary()
 
-Destructs the Bit7zLibrary object, freeing the loaded shared library.<br/>
+Destructs the Bit7zLibrary object, freeing the loaded shared library.
+
+---
 
 ### void setLargePageMode()
 
-Set the 7-zip shared library to use large memory pages.<br/>
+Set the 7-zip shared library to use large memory pages.
+
+---

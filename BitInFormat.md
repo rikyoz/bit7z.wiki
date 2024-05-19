@@ -25,7 +25,9 @@ Constructs a BitInFormat object with the ID value used by the 7z SDK.
 
 _Parameters_:
 
-- **value**: the value of the format in the 7z SDK.<br/>
+- **value**: the value of the format in the 7z SDK.
+
+---
 
 ### auto operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
@@ -33,7 +35,9 @@ _Parameters_:
 
 - **other**: the target object to compare to.
 
-Returns a boolean value indicating whether this format is different from the "other" or not.<br/>
+Returns a boolean value indicating whether this format is different from the "other" or not.
+
+---
 
 ### auto operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
@@ -41,8 +45,12 @@ _Parameters_:
 
 - **other**: the target object to compare to.
 
-Returns a boolean value indicating whether this format is equal to the "other" or not.<br/>
+Returns a boolean value indicating whether this format is equal to the "other" or not.
+
+---
 
 ### auto value() const noexcept -> unsigned char
 
-Returns the value of the format in the 7z SDK.<br/>
+Returns the value of the format in the 7z SDK.
+
+---

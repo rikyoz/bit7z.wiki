@@ -27,31 +27,41 @@ _Parameters_:
 
 - **other**: Another iterator.
 
-Returns whether the two iterators point to the different elements in the archive or not.<br/>
+Returns whether the two iterators point to the different elements in the archive or not.
+
+---
 
 ### auto operator*() const noexcept -> reference
 
 Accesses the pointed-to element in the archive.
 
-Returns a reference to the pointed-to element in the archive.<br/>
+Returns a reference to the pointed-to element in the archive.
+
+---
 
 ### auto operator++() noexcept -> ConstIterator&
 
 Advances the iterator to the next element in the archive.
 
-Returns the iterator pointing to the next element in the archive.<br/>
+Returns the iterator pointing to the next element in the archive.
+
+---
 
 ### auto operator++( int ) noexcept -> ConstIterator
 
 Advances the iterator to the next element in the archive.
 
-Returns the iterator before the advancement.<br/>
+Returns the iterator before the advancement.
+
+---
 
 ### auto operator->() const noexcept -> pointer
 
 Accesses the pointed-to element in the archive.
 
-Returns a pointer to the pointed-to element in the archive.<br/>
+Returns a pointer to the pointed-to element in the archive.
+
+---
 
 ### auto operator==( const ConstIterator& other ) const noexcept -> bool
 
@@ -61,4 +71,6 @@ _Parameters_:
 
 - **other**: Another iterator.
 
-Returns whether the two iterators point to the same element in the archive or not.<br/>
+Returns whether the two iterators point to the same element in the archive or not.
+
+---

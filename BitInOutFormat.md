@@ -34,19 +34,27 @@ _Parameters_:
 - **value**: the value of the format in the 7z SDK.
 - **ext**: the default file extension of the archive format.
 - **defaultMethod**: the default method used for compressing the archive format.
-- **features**: the set of features supported by the archive format<br/>
+- **features**: the set of features supported by the archive format
+
+---
 
 ### auto defaultMethod() const noexcept -> [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod)
 
-Returns the default method used for compressing the archive format.<br/>
+Returns the default method used for compressing the archive format.
+
+---
 
 ### auto extension() const noexcept -> const [tchar](./bit7z#typedef-tchar)*
 
-Returns the default file extension of the archive format.<br/>
+Returns the default file extension of the archive format.
+
+---
 
 ### auto features() const noexcept -> [FormatFeatures](./bit7z#enum-class-FormatFeatures)
 
-Returns the bitset of the features supported by the format.<br/>
+Returns the bitset of the features supported by the format.
+
+---
 
 ### auto hasFeature( [FormatFeatures](./bit7z#enum-class-FormatFeatures) feature ) const noexcept -> bool
 
@@ -56,7 +64,9 @@ _Parameters_:
 
 - **feature**: feature to be checked.
 
-Returns a boolean value indicating whether the format has the given feature.<br/>
+Returns a boolean value indicating whether the format has the given feature.
+
+---
 
 ### auto operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
@@ -64,7 +74,9 @@ _Parameters_:
 
 - **other**: the target object to compare to.
 
-Returns a boolean value indicating whether this format is different from the "other" or not.<br/>
+Returns a boolean value indicating whether this format is different from the "other" or not.
+
+---
 
 ### auto operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
 
@@ -72,8 +84,12 @@ _Parameters_:
 
 - **other**: the target object to compare to.
 
-Returns a boolean value indicating whether this format is equal to the "other" or not.<br/>
+Returns a boolean value indicating whether this format is equal to the "other" or not.
+
+---
 
 ### auto value() const noexcept -> unsigned char
 
-Returns the value of the format in the 7z SDK.<br/>
+Returns the value of the format in the 7z SDK.
+
+---

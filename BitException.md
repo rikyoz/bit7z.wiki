@@ -31,7 +31,9 @@ _Parameters_:
 
 - **message**: the message associated with the exception object.
 - **code**: the HRESULT code associated with the exception object.
-- **file**: the file that failed during the operation.<br/>
+- **file**: the file that failed during the operation.
+
+---
 
 ### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, [FailedFiles](./bit7z#typedef-FailedFiles)&& files = {} )
 
@@ -41,7 +43,9 @@ _Parameters_:
 
 - **message**: the message associated with the exception object.
 - **files**: the vector of files that failed, with the corresponding error codes.
-- **code**: the HRESULT code associated with the exception object.<br/>
+- **code**: the HRESULT code associated with the exception object.
+
+---
 
 ### BitException( const char* message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code, [tstring](./bit7z#typedef-tstring)&& file )
 
@@ -51,7 +55,9 @@ _Parameters_:
 
 - **message**: the message associated with the exception object.
 - **code**: the HRESULT code associated with the exception object.
-- **file**: the file that failed during the operation.<br/>
+- **file**: the file that failed during the operation.
+
+---
 
 ### BitException( const [std::string](https://en.cppreference.com/w/cpp/string/basic_string)& message, [std::error_code](https://en.cppreference.com/w/cpp/error/error_code) code )
 
@@ -60,20 +66,30 @@ Constructs a BitException object with the given message.
 _Parameters_:
 
 - **message**: the message associated with the exception object.
-- **code**: the HRESULT code associated with the exception object.<br/>
+- **code**: the HRESULT code associated with the exception object.
+
+---
 
 ### auto failedFiles() const noexcept -> const [FailedFiles](./bit7z#typedef-FailedFiles)&
 
-Returns the vector of files that caused the exception to be thrown, along with the corresponding error codes.<br/>
+Returns the vector of files that caused the exception to be thrown, along with the corresponding error codes.
+
+---
 
 ### auto hresultCode() const noexcept -> HRESULT
 
-Returns the HRESULT error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).<br/>
+Returns the HRESULT error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).
+
+---
 
 ### auto nativeCode() const noexcept -> native_code_type
 
-Returns the native error code (e.g., HRESULT on Windows, int elsewhere) corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).<br/>
+Returns the native error code (e.g., HRESULT on Windows, int elsewhere) corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).
+
+---
 
 ### auto posixCode() const noexcept -> int
 
-Returns the POSIX error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).<br/>
+Returns the POSIX error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).
+
+---

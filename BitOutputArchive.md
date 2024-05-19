@@ -39,7 +39,9 @@ Constructs a BitOutputArchive object for a completely new archive.
 
 _Parameters_:
 
-- **creator**: the reference to the [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) object containing all the settings to be used for creating the new archive.<br/>
+- **creator**: the reference to the [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) object containing all the settings to be used for creating the new archive.
+
+---
 
 ### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer )
 
@@ -49,7 +51,9 @@ If a non-empty input buffer is passed, the archive file it contains will be open
 _Parameters_:
 
 - **creator**: the reference to the [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) object containing all the settings to be used for creating the new archive and reading the (optional) input archive.
-- **inBuffer**: the buffer containing an input archive file.<br/>
+- **inBuffer**: the buffer containing an input archive file.
+
+---
 
 ### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [tstring](./bit7z#typedef-tstring)& inFile )
 
@@ -59,7 +63,9 @@ If a non-empty input file path is passed, the corresponding archive will be open
 _Parameters_:
 
 - **creator**: the reference to the [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) object containing all the settings to be used for creating the new archive and reading the (optional) input archive.
-- **inFile**: (optional) the path to an input archive file.<br/>
+- **inFile**: (optional) the path to an input archive file.
+
+---
 
 ### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream )
 
@@ -68,11 +74,15 @@ Constructs a BitOutputArchive object, reading an input file archive from the giv
 _Parameters_:
 
 - **creator**: the reference to the [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) object containing all the settings to be used for creating the new archive and reading the (optional) input archive.
-- **inStream**: the standard input stream of the input archive file.<br/>
+- **inStream**: the standard input stream of the input archive file.
+
+---
 
 ### [virtual] ~BitOutputArchive() = default
 
-Default destructor.<br/>
+Default destructor.
+
+---
 
 ### void addDirectory( const [tstring](./bit7z#typedef-tstring)& inDir )
 
@@ -80,7 +90,9 @@ Adds all the items inside the given directory path.
 
 _Parameters_:
 
-- **inDir**: the directory where to search for items to be added to the output archive.<br/>
+- **inDir**: the directory where to search for items to be added to the output archive.
+
+---
 
 ### void addFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer, const [tstring](./bit7z#typedef-tstring)& name )
 
@@ -89,7 +101,9 @@ Adds the given buffer file, using the given name as a path when compressed in th
 _Parameters_:
 
 - **inBuffer**: the buffer containing the file to be added to the output archive.
-- **name**: user-defined path to be used inside the output archive.<br/>
+- **name**: user-defined path to be used inside the output archive.
+
+---
 
 ### void addFile( const [tstring](./bit7z#typedef-tstring)& inFile, const [tstring](./bit7z#typedef-tstring)& name = {} )
 
@@ -101,7 +115,9 @@ Adds the given file path, with an optional user-defined path to be used in the o
 _Parameters_:
 
 - **inFile**: the path to the filesystem file to be added to the output archive.
-- **name**: (optional) user-defined path to be used inside the output archive.<br/>
+- **name**: (optional) user-defined path to be used inside the output archive.
+
+---
 
 ### void addFile( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, const [tstring](./bit7z#typedef-tstring)& name )
 
@@ -110,7 +126,9 @@ Adds the given standard input stream, using the given name as a path when compre
 _Parameters_:
 
 - **inStream**: the input stream to be added.
-- **name**: the name of the file inside the output archive.<br/>
+- **name**: the name of the file inside the output archive.
+
+---
 
 ### void addFiles( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z#typedef-tstring) >& inFiles )
 
@@ -121,7 +139,9 @@ Adds all the files in the given vector of filesystem paths.
 
 _Parameters_:
 
-- **inFiles**: the vector of paths to files.<br/>
+- **inFiles**: the vector of paths to files.
+
+---
 
 ### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter, bool recursive )
 
@@ -131,7 +151,9 @@ _Parameters_:
 
 - **inDir**: the directory where to search for files to be added to the output archive.
 - **filter**: the wildcard filter to be used for searching the files.
-- **recursive**: recursively search the files in the given directory and all of its subdirectories.<br/>
+- **recursive**: recursively search the files in the given directory and all of its subdirectories.
+
+---
 
 ### void addFiles( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter = "*", [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include, bool recursive = true )
 
@@ -142,7 +164,9 @@ _Parameters_:
 - **inDir**: the directory where to search for files to be added to the output archive.
 - **filter**: (optional) the wildcard filter to be used for searching the files.
 - **recursive**: (optional) recursively search the files in the given directory and all of its subdirectories.
-- **policy**: (optional) the filtering policy to be applied to the matched items.<br/>
+- **policy**: (optional) the filtering policy to be applied to the matched items.
+
+---
 
 ### void addItems( const [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [tstring](./bit7z#typedef-tstring) >& inPaths )
 
@@ -150,7 +174,9 @@ Adds all the items that can be found by indexing the keys of the given map of fi
 
 _Parameters_:
 
-- **inPaths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.<br/>
+- **inPaths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.
+
+---
 
 ### void addItems( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [tstring](./bit7z#typedef-tstring) >& inPaths )
 
@@ -158,7 +184,9 @@ Adds all the items that can be found by indexing the given vector of filesystem 
 
 _Parameters_:
 
-- **inPaths**: the vector of filesystem paths.<br/>
+- **inPaths**: the vector of filesystem paths.
+
+---
 
 ### void compressTo( const [tstring](./bit7z#typedef-tstring)& outFile )
 
@@ -169,7 +197,9 @@ Compresses all the items added to this object to the specified archive file path
 
 _Parameters_:
 
-- **outFile**: the output archive file path.<br/>
+- **outFile**: the output archive file path.
+
+---
 
 ### void compressTo( [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream )
 
@@ -177,7 +207,9 @@ Compresses all the items added to this object to the specified buffer.
 
 _Parameters_:
 
-- **outStream**: the output standard stream.<br/>
+- **outStream**: the output standard stream.
+
+---
 
 ### void compressTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer )
 
@@ -185,16 +217,24 @@ Compresses all the items added to this object to the specified buffer.
 
 _Parameters_:
 
-- **outBuffer**: the output buffer.<br/>
+- **outBuffer**: the output buffer.
+
+---
 
 ### auto creator() const noexcept -> const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)&
 
-Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.<br/>
+Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.
+
+---
 
 ### auto handler() const noexcept -> const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)&
 
-Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.<br/>
+Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.
+
+---
 
 ### auto itemsCount() const -> uint32_t
 
-Returns the total number of items added to the output archive object.<br/>
+Returns the total number of items added to the output archive object.
+
+---

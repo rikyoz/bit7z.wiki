@@ -49,7 +49,9 @@ Constructs a BitInputArchive object, opening the input file archive.
 _Parameters_:
 
 - **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
-- **arcPath**: the path to the input archive file<br/>
+- **arcPath**: the path to the input archive file
+
+---
 
 ### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer )
 
@@ -58,7 +60,9 @@ Constructs a BitInputArchive object, opening the archive given in the input buff
 _Parameters_:
 
 - **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
-- **inBuffer**: the buffer containing the input archive<br/>
+- **inBuffer**: the buffer containing the input archive
+
+---
 
 ### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const [tstring](./bit7z#typedef-tstring)& inFile )
 
@@ -67,7 +71,9 @@ Constructs a BitInputArchive object, opening the input file archive.
 _Parameters_:
 
 - **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
-- **inFile**: the path to the input archive file<br/>
+- **inFile**: the path to the input archive file
+
+---
 
 ### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream )
 
@@ -76,11 +82,15 @@ Constructs a BitInputArchive object, opening the archive by reading the given in
 _Parameters_:
 
 - **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
-- **inStream**: the standard input stream of the input archive<br/>
+- **inStream**: the standard input stream of the input archive
+
+---
 
 ### auto archivePath() const noexcept -> const [tstring](./bit7z#typedef-tstring)&
 
-Returns the path to the archive (the empty string for buffer/stream archives).<br/>
+Returns the path to the archive (the empty string for buffer/stream archives).
+
+---
 
 ### auto archiveProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
 
@@ -90,19 +100,27 @@ _Parameters_:
 
 - **property**: the property to be retrieved.
 
-Returns the current value of the archive property or an empty BitPropVariant if no value is specified.<br/>
+Returns the current value of the archive property or an empty BitPropVariant if no value is specified.
+
+---
 
 ### auto begin() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
 
-Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.<br/>
+Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.
+
+---
 
 ### auto cbegin() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
 
-Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.<br/>
+Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.
+
+---
 
 ### auto cend() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
 
-Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.<br/>
+Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.
+
+---
 
 ### auto contains( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> bool
 
@@ -112,15 +130,21 @@ _Parameters_:
 
 - **path**: the path to be searched in the archive.
 
-Returns true if and only if an item with the given path exists in the archive.<br/>
+Returns true if and only if an item with the given path exists in the archive.
+
+---
 
 ### auto detectedFormat() const noexcept -> const [BitInFormat](./BitInFormat)&
 
-Returns the detected format of the file.<br/>
+Returns the detected format of the file.
+
+---
 
 ### auto end() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
 
-Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.<br/>
+Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.
+
+---
 
 ### void extractTo( [byte_t](./bit7z#typedef-byte_t)* buffer, [std::size_t](https://en.cppreference.com/w/cpp/types/size_t) size, uint32_t index = 0 ) const
 
@@ -130,7 +154,9 @@ _Parameters_:
 
 - **buffer**: the pre-allocated output buffer.
 - **size**: the size of the output buffer (it must be equal to the unpacked size of the item to be extracted).
-- **index**: the index of the file to be extracted.<br/>
+- **index**: the index of the file to be extracted.
+
+---
 
 ### void extractTo( [byte_t](./bit7z#typedef-byte_t)(&) buffer, uint32_t index = 0 ) const
 
@@ -139,7 +165,9 @@ Extracts a file to the pre-allocated output buffer.
 _Parameters_:
 
 - **buffer**: the pre-allocated output buffer.
-- **index**: the index of the file to be extracted.<br/>
+- **index**: the index of the file to be extracted.
+
+---
 
 ### void extractTo( const [tstring](./bit7z#typedef-tstring)& outDir ) const
 
@@ -147,7 +175,9 @@ Extracts the archive to the chosen directory.
 
 _Parameters_:
 
-- **outDir**: the output directory where the extracted files will be put.<br/>
+- **outDir**: the output directory where the extracted files will be put.
+
+---
 
 ### void extractTo( const [tstring](./bit7z#typedef-tstring)& outDir, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices ) const
 
@@ -156,7 +186,9 @@ Extracts the specified items to the chosen directory.
 _Parameters_:
 
 - **outDir**: the output directory where the extracted files will be put.
-- **indices**: the array of indices of the files in the archive that must be extracted.<br/>
+- **indices**: the array of indices of the files in the archive that must be extracted.
+
+---
 
 ### void extractTo( [std::array](https://en.cppreference.com/w/cpp/container/array)< [byte_t](./bit7z#typedef-byte_t), N >& buffer, uint32_t index = 0 ) const
 
@@ -165,7 +197,9 @@ Extracts a file to the pre-allocated output buffer.
 _Parameters_:
 
 - **buffer**: the pre-allocated output buffer.
-- **index**: the index of the file to be extracted.<br/>
+- **index**: the index of the file to be extracted.
+
+---
 
 ### void extractTo( [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) > >& outMap ) const
 
@@ -173,7 +207,9 @@ Extracts the content of the archive to a map of memory buffers, where the keys a
 
 _Parameters_:
 
-- **outMap**: the output map.<br/>
+- **outMap**: the output map.
+
+---
 
 ### void extractTo( [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, uint32_t index = 0 ) const
 
@@ -182,7 +218,9 @@ Extracts a file to the output stream.
 _Parameters_:
 
 - **outStream**: the (binary) stream where the content of the archive will be put.
-- **index**: the index of the file to be extracted.<br/>
+- **index**: the index of the file to be extracted.
+
+---
 
 ### void extractTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, uint32_t index = 0 ) const
 
@@ -191,7 +229,9 @@ Extracts a file to the output buffer.
 _Parameters_:
 
 - **outBuffer**: the output buffer where the content of the archive will be put.
-- **index**: the index of the file to be extracted.<br/>
+- **index**: the index of the file to be extracted.
+
+---
 
 ### auto find( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
 
@@ -201,11 +241,15 @@ _Parameters_:
 
 - **path**: the path to be searched in the archive.
 
-Returns an iterator to the item with the given path, or an iterator equal to the end() iterator if no item is found.<br/>
+Returns an iterator to the item with the given path, or an iterator equal to the end() iterator if no item is found.
+
+---
 
 ### auto handler() const noexcept -> const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)&
 
-Returns the BitAbstractArchiveHandler object containing the settings for reading the archive.<br/>
+Returns the BitAbstractArchiveHandler object containing the settings for reading the archive.
+
+---
 
 ### auto isItemEncrypted( uint32_t index ) const -> bool
 
@@ -213,7 +257,9 @@ _Parameters_:
 
 - **index**: the index of an item in the archive.
 
-Returns true if and only if the item at the given index is encrypted.<br/>
+Returns true if and only if the item at the given index is encrypted.
+
+---
 
 ### auto isItemFolder( uint32_t index ) const -> bool
 
@@ -221,7 +267,9 @@ _Parameters_:
 
 - **index**: the index of an item in the archive.
 
-Returns true if and only if the item at the given index is a folder.<br/>
+Returns true if and only if the item at the given index is a folder.
+
+---
 
 ### auto itemAt( uint32_t index ) const -> [BitArchiveItemOffset](./BitArchiveItemOffset)
 
@@ -231,7 +279,9 @@ _Parameters_:
 
 - **index**: the index of the item to be retrieved.
 
-Returns the item at the given index within the archive.<br/>
+Returns the item at the given index within the archive.
+
+---
 
 ### auto itemProperty( uint32_t index, [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
 
@@ -242,16 +292,22 @@ _Parameters_:
 - **index**: the index (in the archive) of the item.
 - **property**: the property to be retrieved.
 
-Returns the current value of the item property or an empty BitPropVariant if the item has no value for the property.<br/>
+Returns the current value of the item property or an empty BitPropVariant if the item has no value for the property.
+
+---
 
 ### auto itemsCount() const -> uint32_t
 
-Returns the number of items contained in the archive.<br/>
+Returns the number of items contained in the archive.
+
+---
 
 ### void test() const
 
 Tests the archive without extracting its content.
-If the archive is not valid, a BitException is thrown!<br/>
+If the archive is not valid, a BitException is thrown!
+
+---
 
 ### void testItem( uint32_t index ) const
 
@@ -260,4 +316,6 @@ If the archive is not valid, or there's no item at the given index, a BitExcepti
 
 _Parameters_:
 
-- **index**: the index of the file to be tested.<br/>
+- **index**: the index of the file to be tested.
+
+---

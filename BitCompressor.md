@@ -72,7 +72,9 @@ The Bit7zLibrary parameter is needed to have access to the functionalities of th
 _Parameters_:
 
 - **lib**: the 7z library to use.
-- **format**: the output archive format.<br/>
+- **format**: the output archive format.
+
+---
 
 ### void clearPassword() noexcept
 
@@ -80,7 +82,9 @@ Clear the current password used by the handler.
 Calling clearPassword() will disable the encryption/decryption of archives.
 
 > [!NOTE]
-> This is equivalent to calling setPassword(L"").<br/>
+> This is equivalent to calling setPassword(L"").
+
+---
 
 ### void compressFile( Input inFile, const [tstring](./bit7z#typedef-tstring)& outFile, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
@@ -90,7 +94,9 @@ _Parameters_:
 
 - **inFile**: the file to be compressed.
 - **outFile**: the path (relative or absolute) to the output archive file.
-- **inputName**: (optional) the name to give to the compressed file inside the output archive.<br/>
+- **inputName**: (optional) the name to give to the compressed file inside the output archive.
+
+---
 
 ### void compressFile( Input inFile, [ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
@@ -100,7 +106,9 @@ _Parameters_:
 
 - **inFile**: the file to be compressed.
 - **outStream**: the output stream.
-- **inputName**: (optional) the name to give to the compressed file inside the output archive.<br/>
+- **inputName**: (optional) the name to give to the compressed file inside the output archive.
+
+---
 
 ### void compressFile( Input inFile, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
@@ -110,67 +118,99 @@ _Parameters_:
 
 - **inFile**: the file to be compressed.
 - **outBuffer**: the buffer going to contain the output archive.
-- **inputName**: (optional) the name to give to the compressed file inside the output archive.<br/>
+- **inputName**: (optional) the name to give to the compressed file inside the output archive.
+
+---
 
 ### auto compressionFormat() const noexcept -> const [BitInOutFormat](./BitInOutFormat)&
 
-Returns the format used for creating/updating an archive.<br/>
+Returns the format used for creating/updating an archive.
+
+---
 
 ### auto compressionLevel() const noexcept -> [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel)
 
-Returns the compression level used for creating/updating an archive.<br/>
+Returns the compression level used for creating/updating an archive.
+
+---
 
 ### auto compressionMethod() const noexcept -> [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod)
 
-Returns the compression method used for creating/updating an archive.<br/>
+Returns the compression method used for creating/updating an archive.
+
+---
 
 ### auto cryptHeaders() const noexcept -> bool
 
-Returns whether the creator crypts also the headers of archives or not.<br/>
+Returns whether the creator crypts also the headers of archives or not.
+
+---
 
 ### auto dictionarySize() const noexcept -> uint32_t
 
-Returns the dictionary size used for creating/updating an archive.<br/>
+Returns the dictionary size used for creating/updating an archive.
+
+---
 
 ### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
 
-Returns the current file callback.<br/>
+Returns the current file callback.
+
+---
 
 ### [virtual] auto format() const noexcept -> const [BitInFormat](./BitInFormat)&override
 
-Returns the format used for creating/updating an archive.<br/>
+Returns the format used for creating/updating an archive.
+
+---
 
 ### auto isPasswordDefined() const noexcept -> bool
 
-Returns a boolean value indicating whether a password is defined or not.<br/>
+Returns a boolean value indicating whether a password is defined or not.
+
+---
 
 ### auto library() const noexcept -> const [Bit7zLibrary](./Bit7zLibrary)&
 
-Returns the Bit7zLibrary object used by the handler.<br/>
+Returns the Bit7zLibrary object used by the handler.
+
+---
 
 ### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
 
-Returns the current OverwriteMode.<br/>
+Returns the current OverwriteMode.
+
+---
 
 ### auto password() const -> [tstring](./bit7z#typedef-tstring)
 
-Returns the password used to open, extract, or encrypt the archive.<br/>
+Returns the password used to open, extract, or encrypt the archive.
+
+---
 
 ### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
 
-Returns the current password callback.<br/>
+Returns the current password callback.
+
+---
 
 ### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
 
-Returns the current progress callback.<br/>
+Returns the current progress callback.
+
+---
 
 ### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
 
-Returns the current ratio callback.<br/>
+Returns the current ratio callback.
+
+---
 
 ### auto retainDirectories() const noexcept -> bool
 
-Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.<br/>
+Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.
+
+---
 
 ### void setCompressionLevel( [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel) level ) noexcept
 
@@ -178,7 +218,9 @@ Sets the compression level to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **level**: the compression level desired.<br/>
+- **level**: the compression level desired.
+
+---
 
 ### void setCompressionMethod( [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) method )
 
@@ -186,7 +228,9 @@ Sets the compression method to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **method**: the compression method desired.<br/>
+- **method**: the compression method desired.
+
+---
 
 ### void setDictionarySize( uint32_t dictionarySize )
 
@@ -194,7 +238,9 @@ Sets the dictionary size to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **dictionarySize**: the dictionary size desired.<br/>
+- **dictionarySize**: the dictionary size desired.
+
+---
 
 ### void setFileCallback( const [FileCallback](./bit7z#typedef-FileCallback)& callback )
 
@@ -202,7 +248,9 @@ Sets the function to be called when the current file being processed changes.
 
 _Parameters_:
 
-- **callback**: the file callback to be used.<br/>
+- **callback**: the file callback to be used.
+
+---
 
 ### void setFormatProperty( const wchar_t(&) name, const T& value ) noexcept
 
@@ -212,7 +260,9 @@ For example, passing the string L"tm" with a false value while creating a .7z ar
 _Parameters_:
 
 - **name**: The string name of the property to be set.
-- **value**: The value to be used for the property.<br/>
+- **value**: The value to be used for the property.
+
+---
 
 ### void setFormatProperty( const wchar_t(&) name, T value ) noexcept
 
@@ -221,7 +271,9 @@ Sets a property for the output archive format as described by the 7-zip document
 _Parameters_:
 
 - **name**: The string name of the property to be set.
-- **value**: The value to be used for the property.<br/>
+- **value**: The value to be used for the property.
+
+---
 
 ### void setOverwriteMode( [OverwriteMode](./bit7z#enum-class-OverwriteMode) mode )
 
@@ -229,7 +281,9 @@ Sets how the handler should behave when it tries to output to an existing file o
 
 _Parameters_:
 
-- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.<br/>
+- **mode**: the [OverwriteMode](./bit7z#enum-class-OverwriteMode) to be used by the handler.
+
+---
 
 ### [virtual] void setPassword( const [tstring](./bit7z#typedef-tstring)& password ) override
 
@@ -244,7 +298,9 @@ When setting a password, the produced archives will be encrypted using the defau
 
 _Parameters_:
 
-- **password**: the password to be used when creating/updating archives.<br/>
+- **password**: the password to be used when creating/updating archives.
+
+---
 
 ### void setPassword( const [tstring](./bit7z#typedef-tstring)& password, bool cryptHeaders )
 
@@ -263,7 +319,9 @@ When setting a password, the produced archive will be encrypted using the defaul
 _Parameters_:
 
 - **password**: the password to be used when creating/updating archives.
-- **cryptHeaders**: if true, the headers of the output archives will be encrypted (valid only when using the 7z format).<br/>
+- **cryptHeaders**: if true, the headers of the output archives will be encrypted (valid only when using the 7z format).
+
+---
 
 ### void setPasswordCallback( const [PasswordCallback](./bit7z#typedef-PasswordCallback)& callback )
 
@@ -271,7 +329,9 @@ Sets the function to be called when a password is needed to complete the ongoing
 
 _Parameters_:
 
-- **callback**: the password callback to be used.<br/>
+- **callback**: the password callback to be used.
+
+---
 
 ### void setProgressCallback( const [ProgressCallback](./bit7z#typedef-ProgressCallback)& callback )
 
@@ -282,7 +342,9 @@ Sets the function to be called when the processed size of the ongoing operation 
 
 _Parameters_:
 
-- **callback**: the progress callback to be used.<br/>
+- **callback**: the progress callback to be used.
+
+---
 
 ### void setRatioCallback( const [RatioCallback](./bit7z#typedef-RatioCallback)& callback )
 
@@ -293,7 +355,9 @@ Sets the function to be called when the input processed size and current output 
 
 _Parameters_:
 
-- **callback**: the ratio callback to be used.<br/>
+- **callback**: the ratio callback to be used.
+
+---
 
 ### void setRetainDirectories( bool retain ) noexcept
 
@@ -301,7 +365,9 @@ Sets whether the operations' output will preserve the input's directory structur
 
 _Parameters_:
 
-- **retain**: the setting for preserving or not the input directory structure<br/>
+- **retain**: the setting for preserving or not the input directory structure
+
+---
 
 ### void setSolidMode( bool solidMode ) noexcept
 
@@ -312,7 +378,9 @@ Sets whether to use solid compression or not.
 
 _Parameters_:
 
-- **solidMode**: if true, it will be used the "solid compression" method.<br/>
+- **solidMode**: if true, it will be used the "solid compression" method.
+
+---
 
 ### void setStoreSymbolicLinks( bool storeSymlinks ) noexcept
 
@@ -320,7 +388,9 @@ Sets whether the creator will store symbolic links as links in the output archiv
 
 _Parameters_:
 
-- **storeSymlinks**: if true, symbolic links will be stored as links.<br/>
+- **storeSymlinks**: if true, symbolic links will be stored as links.
+
+---
 
 ### void setThreadsCount( uint32_t threadsCount ) noexcept
 
@@ -328,7 +398,9 @@ Sets the number of threads to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **threadsCount**: the number of threads desired.<br/>
+- **threadsCount**: the number of threads desired.
+
+---
 
 ### void setTotalCallback( const [TotalCallback](./bit7z#typedef-TotalCallback)& callback )
 
@@ -336,7 +408,9 @@ Sets the function to be called when the total size of an operation is available.
 
 _Parameters_:
 
-- **callback**: the total callback to be used.<br/>
+- **callback**: the total callback to be used.
+
+---
 
 ### void setUpdateMode( bool canUpdate )
 
@@ -348,7 +422,9 @@ Sets whether the creator can update existing archives or not.
 
 _Parameters_:
 
-- **canUpdate**: if true, compressing operations will update existing archives.<br/>
+- **canUpdate**: if true, compressing operations will update existing archives.
+
+---
 
 ### [virtual] void setUpdateMode( [UpdateMode](./bit7z#enum-class-UpdateMode) mode )
 
@@ -359,7 +435,9 @@ Sets whether and how the creator can update existing archives or not.
 
 _Parameters_:
 
-- **mode**: the desired update mode.<br/>
+- **mode**: the desired update mode.
+
+---
 
 ### void setVolumeSize( uint64_t volumeSize ) noexcept
 
@@ -370,7 +448,9 @@ Sets the volumeSize (in bytes) of the output archive volumes.
 
 _Parameters_:
 
-- **volumeSize**: The dimension of a volume.<br/>
+- **volumeSize**: The dimension of a volume.
+
+---
 
 ### void setWordSize( uint32_t wordSize )
 
@@ -378,32 +458,48 @@ Sets the word size to be used when creating/updating an archive.
 
 _Parameters_:
 
-- **wordSize**: the word size desired.<br/>
+- **wordSize**: the word size desired.
+
+---
 
 ### auto solidMode() const noexcept -> bool
 
-Returns whether the archive creator uses solid compression or not.<br/>
+Returns whether the archive creator uses solid compression or not.
+
+---
 
 ### auto storeSymbolicLinks() const noexcept -> bool
 
-Returns whether the archive creator stores symbolic links as links in the output archive.<br/>
+Returns whether the archive creator stores symbolic links as links in the output archive.
+
+---
 
 ### auto threadsCount() const noexcept -> uint32_t
 
-Returns the number of threads used when creating/updating an archive (a 0 value means that it will use the 7-zip default value).<br/>
+Returns the number of threads used when creating/updating an archive (a 0 value means that it will use the 7-zip default value).
+
+---
 
 ### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
 
-Returns the current total callback.<br/>
+Returns the current total callback.
+
+---
 
 ### auto updateMode() const noexcept -> [UpdateMode](./bit7z#enum-class-UpdateMode)
 
-Returns the update mode used when updating existing archives.<br/>
+Returns the update mode used when updating existing archives.
+
+---
 
 ### auto volumeSize() const noexcept -> uint64_t
 
-Returns the volume size (in bytes) used when creating multi-volume archives (a 0 value means that all files are going in a single archive).<br/>
+Returns the volume size (in bytes) used when creating multi-volume archives (a 0 value means that all files are going in a single archive).
+
+---
 
 ### auto wordSize() const noexcept -> uint32_t
 
-Returns the word size used for creating/updating an archive.<br/>
+Returns the word size used for creating/updating an archive.
+
+---
