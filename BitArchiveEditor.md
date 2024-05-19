@@ -250,6 +250,15 @@ Marks as deleted the archive's item(s) with the specified path.
 > [!NOTE]
 > By default, if the marked item is a folder, only its metadata will be deleted, not the files within it. To delete the folder contents as well, set the `policy` to `DeletePolicy::RecurseDirs`.
 
+> [!NOTE]
+> The specified path must not begin with a path separator.
+
+> [!NOTE]
+> A path with a trailing separator will _only_ be considered if the policy is DeletePolicy::RecurseDirs, and will only match folders; with DeletePolicy::ItemOnly, no item will match a path with a trailing separator.
+
+> [!NOTE]
+> Generally, archives may contain multiple items with the same paths. If this is the case, all matching items will be marked as deleted according to the specified policy.
+
 _Parameters_:
 
 - **itemPath**: the path (in the archive) of the item to be deleted.
@@ -404,6 +413,9 @@ When setting a password, the produced archives will be encrypted using the defau
 > [!NOTE]
 > Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
 
+> [!NOTE]
+> After a password has been set, it will be used for every subsequent operation. To disable the use of the password, you need to call the clearPassword method (inherited from BitAbstractArchiveHandler), which is equivalent to setPassword(L"").
+
 _Parameters_:
 
 - **password**: the password to be used when creating/updating archives.<br/>
@@ -415,6 +427,12 @@ When setting a password, the produced archive will be encrypted using the defaul
 
 > [!NOTE]
 > Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
+
+> [!NOTE]
+> Calling setPassword with "cryptHeaders" set to true does not have effects on formats different from 7z.
+
+> [!NOTE]
+> After a password has been set, it will be used for every subsequent operation. To disable the use of the password, you need to call the clearPassword method (inherited from BitAbstractArchiveHandler), which is equivalent to setPassword(L"").
 
 _Parameters_:
 

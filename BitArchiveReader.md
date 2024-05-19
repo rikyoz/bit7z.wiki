@@ -413,6 +413,12 @@ The password will be used to encrypt/decrypt archives by using the default crypt
 > [!NOTE]
 > Calling setPassword when the input archive is not encrypted does not have any effect on the extraction process.
 
+> [!NOTE]
+> Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
+
+> [!NOTE]
+> After a password has been set, it will be used for every subsequent operation. To disable the use of the password, you need to call the clearPassword method, which is equivalent to calling setPassword(L"").
+
 _Parameters_:
 
 - **password**: the password to be used.<br/>
@@ -495,6 +501,9 @@ Checks if the given archive contains only encrypted items.
 
 > [!NOTE]
 > A header-encrypted archive is also encrypted, but the contrary is not generally true.
+
+> [!NOTE]
+> An archive might contain both plain and encrypted files; in this case, this function will return false.
 
 _Parameters_:
 

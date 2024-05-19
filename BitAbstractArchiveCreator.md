@@ -194,6 +194,9 @@ When setting a password, the produced archives will be encrypted using the defau
 > [!NOTE]
 > Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
 
+> [!NOTE]
+> After a password has been set, it will be used for every subsequent operation. To disable the use of the password, you need to call the clearPassword method (inherited from BitAbstractArchiveHandler), which is equivalent to setPassword(L"").
+
 _Parameters_:
 
 - **password**: the password to be used when creating/updating archives.<br/>
@@ -205,6 +208,12 @@ When setting a password, the produced archive will be encrypted using the defaul
 
 > [!NOTE]
 > Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
+
+> [!NOTE]
+> Calling setPassword with "cryptHeaders" set to true does not have effects on formats different from 7z.
+
+> [!NOTE]
+> After a password has been set, it will be used for every subsequent operation. To disable the use of the password, you need to call the clearPassword method (inherited from BitAbstractArchiveHandler), which is equivalent to setPassword(L"").
 
 _Parameters_:
 
