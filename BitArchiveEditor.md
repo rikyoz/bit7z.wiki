@@ -262,7 +262,10 @@ Marks as deleted the archive's item(s) with the specified path.
 _Parameters_:
 
 - **itemPath**: the path (in the archive) of the item to be deleted.
-- **policy**: the policy to be used when deleting items.<br/>
+- **policy**: the policy to be used when deleting items.
+
+> [!IMPORTANT]
+> The function throws a [BitException](./BitException) if the specified path is empty or invalid, or if no matching item could be found.<br/>
 
 ### void deleteItem( uint32_t index, [DeletePolicy](./bit7z#enum-class-DeletePolicy) policy = [DeletePolicy](./bit7z#enum-class-DeletePolicy)::ItemOnly )
 
@@ -274,7 +277,10 @@ Marks as deleted the item at the given index.
 _Parameters_:
 
 - **index**: the index of the item to be deleted.
-- **policy**: the policy to be used when deleting items.<br/>
+- **policy**: the policy to be used when deleting items.
+
+> [!IMPORTANT]
+> The function throws a [BitException](./BitException) if the index is invalid.<br/>
 
 ### auto dictionarySize() const noexcept -> uint32_t
 
