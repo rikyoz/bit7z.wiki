@@ -87,7 +87,7 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 ---
 
-### void compressFile( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inFile, const [tstring](./bit7z#typedef-tstring)& outFile, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
+### void compressFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t)& > inFile, const [tstring](./bit7z#typedef-tstring)& outFile, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
 Compresses a single file.
 
@@ -99,7 +99,7 @@ _Parameters_:
 
 ---
 
-### void compressFile( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inFile, [ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
+### void compressFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t)& > inFile, [ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
 Compresses the input file to the output stream.
 
@@ -111,7 +111,7 @@ _Parameters_:
 
 ---
 
-### void compressFile( const std::vector< [byte_t](./bit7z#typedef-byte_t)& > inFile, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
+### void compressFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t)& > inFile, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
 Compresses the input file to the output buffer.
 

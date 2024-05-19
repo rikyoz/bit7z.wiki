@@ -134,7 +134,7 @@ Returns a constant reference to the GenericInputItem at the given index.
 
 ---
 
-### auto size() const -> std::size_t
+### auto size() const -> [std::size_t](https://en.cppreference.com/w/cpp/types/size_t)
 
 Returns the size of the items vector.
 

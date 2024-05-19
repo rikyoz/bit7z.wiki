@@ -72,7 +72,7 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 ---
 
-### void extract( std::istream& inArchive, const [tstring](./bit7z#typedef-tstring)& outDir = {} ) const
+### void extract( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [tstring](./bit7z#typedef-tstring)& outDir = {} ) const
 
 Extracts the given archive to the chosen directory.
 
@@ -83,7 +83,7 @@ _Parameters_:
 
 ---
 
-### void extract( std::istream& inArchive, [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) > >& outMap ) const
+### void extract( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) > >& outMap ) const
 
 Extracts the content of the given archive into a map of memory buffers, where the keys are the paths of the files (inside the archive), and the values are their decompressed contents.
 
@@ -94,7 +94,7 @@ _Parameters_:
 
 ---
 
-### void extract( std::istream& inArchive, [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, uint32_t index = 0 ) const
+### void extract( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, [std::ostream](https://en.cppreference.com/w/cpp/io/basic_ostream)& outStream, uint32_t index = 0 ) const
 
 Extracts a file from the given archive to the output stream.
 
@@ -106,7 +106,7 @@ _Parameters_:
 
 ---
 
-### void extract( std::istream& inArchive, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, uint32_t index = 0 ) const
+### void extract( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, uint32_t index = 0 ) const
 
 Extracts a file from the given archive to the output buffer.
 
@@ -124,7 +124,7 @@ Returns the archive format used by the archive opener.
 
 ---
 
-### void extractItems( std::istream& inArchive, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices, const [tstring](./bit7z#typedef-tstring)& outDir = {} ) const
+### void extractItems( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< uint32_t >& indices, const [tstring](./bit7z#typedef-tstring)& outDir = {} ) const
 
 Extracts the specified items from the given archive to the chosen directory.
 
@@ -136,7 +136,7 @@ _Parameters_:
 
 ---
 
-### void extractMatching( std::istream& inArchive, const [tstring](./bit7z#typedef-tstring)& itemFilter, const [tstring](./bit7z#typedef-tstring)& outDir = {}, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
+### void extractMatching( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [tstring](./bit7z#typedef-tstring)& itemFilter, const [tstring](./bit7z#typedef-tstring)& outDir = {}, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts the files in the archive that match the given wildcard pattern to the chosen directory.
 
@@ -149,7 +149,7 @@ _Parameters_:
 
 ---
 
-### void extractMatching( std::istream& inArchive, const [tstring](./bit7z#typedef-tstring)& itemFilter, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
+### void extractMatching( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [tstring](./bit7z#typedef-tstring)& itemFilter, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts to the output buffer the first file in the archive matching the given wildcard pattern.
 
@@ -162,7 +162,7 @@ _Parameters_:
 
 ---
 
-### void extractMatchingRegex( std::istream& inArchive, const [tstring](./bit7z#typedef-tstring)& regex, const [tstring](./bit7z#typedef-tstring)& outDir = {}, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
+### void extractMatchingRegex( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [tstring](./bit7z#typedef-tstring)& regex, const [tstring](./bit7z#typedef-tstring)& outDir = {}, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts the files in the archive that match the given regex pattern to the chosen directory.
 
@@ -178,7 +178,7 @@ _Parameters_:
 
 ---
 
-### void extractMatchingRegex( std::istream& inArchive, const [tstring](./bit7z#typedef-tstring)& regex, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
+### void extractMatchingRegex( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, const [tstring](./bit7z#typedef-tstring)& regex, [vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer, [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include ) const
 
 Extracts the first file in the archive that matches the given regex pattern to the output buffer.
 
@@ -350,7 +350,7 @@ _Parameters_:
 
 ---
 
-### void test( std::istream& inArchive ) const
+### void test( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive ) const
 
 Tests the given archive without extracting its content.
 If the archive is not valid, a BitException is thrown!
