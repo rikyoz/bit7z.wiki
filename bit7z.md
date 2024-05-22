@@ -325,7 +325,7 @@ Enumeration representing how an archive creator should deal when the output arch
 | None | 0 | The creator will throw an exception (unless the OverwriteMode is not None). |
 | Append | 1 | The creator will append the new items to the existing archive. |
 | Update | 2 | New items whose path already exists in the archive will overwrite the old ones, other will be appended. |
-| Overwrite | Update | **Deprecated**: since v4.0; please use the UpdateMode::Update enumerator. |
+| Overwrite | Update | **[Deprecated]** Deprecated since v4.0; please use the UpdateMode::Update enumerator. |
 
 ```cpp
 #include <bit7z/bitabstractarchivecreator.hpp>

@@ -415,7 +415,8 @@ _Parameters_:
 ### void setUpdateMode( bool canUpdate )
 
 Sets whether the creator can update existing archives or not.
-**Deprecated**: since v4.0; it is provided just for an easier transition from the old v3 API.
+> [!WARNING]
+> Deprecated since v4.0; it is provided just for an easier transition from the old v3 API.
 
 > [!NOTE]
 > If set to false, a subsequent compression operation may throw an exception if it targets an existing archive.
