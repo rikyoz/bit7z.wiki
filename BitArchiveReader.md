@@ -16,17 +16,17 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 |  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-const-tstring-inarchive-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, const tstring& inArchive, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
 |  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-stdistream-inarchive-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, std::istream& inArchive, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
 |  | [~BitArchiveReader](#bitarchivereader-override--default)() override = default |
-| const tstring & | [archivePath](#auto-archivepath-const-noexcept---const-tstring)() const noexcept |
-| map< BitProperty, BitPropVariant > | [archiveProperties](#auto-archiveproperties-const---map-bitproperty-bitpropvariant-)() const |
-| BitPropVariant | [archiveProperty](#auto-archiveproperty-bitproperty-property--const---bitpropvariant)( BitProperty property ) const |
-| BitInputArchive::ConstIterator | [begin](#auto-begin-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
-| BitInputArchive::ConstIterator | [cbegin](#auto-cbegin-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
-| BitInputArchive::ConstIterator | [cend](#auto-cend-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
+| const tstring & | [archivePath](#const-tstring--archivepath-const-noexcept)() const noexcept |
+| [map](https://en.cppreference.com/w/cpp/container/map)< BitProperty, BitPropVariant > | [archiveProperties](#map-bitproperty-bitpropvariant--archiveproperties-const)() const |
+| BitPropVariant | [archiveProperty](#bitpropvariant-archiveproperty-bitproperty-property--const)( BitProperty property ) const |
+| BitInputArchive::ConstIterator | [begin](#bitinputarchiveconstiterator-begin-const-noexcept)() const noexcept |
+| BitInputArchive::ConstIterator | [cbegin](#bitinputarchiveconstiterator-cbegin-const-noexcept)() const noexcept |
+| BitInputArchive::ConstIterator | [cend](#bitinputarchiveconstiterator-cend-const-noexcept)() const noexcept |
 | void | [clearPassword](#void-clearpassword-noexcept)() noexcept |
-| bool | [contains](#auto-contains-const-tstring-path--const-noexcept---bool)( const tstring& path ) const noexcept |
-| const BitInFormat & | [detectedFormat](#auto-detectedformat-const-noexcept---const-bitinformat)() const noexcept |
-| BitInputArchive::ConstIterator | [end](#auto-end-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
-| const BitInFormat & | [extractionFormat](#auto-extractionformat-const-noexcept---const-bitinformat)() const noexcept |
+| bool | [contains](#bool-contains-const-tstring-path--const-noexcept)( const tstring& path ) const noexcept |
+| const BitInFormat & | [detectedFormat](#const-bitinformat--detectedformat-const-noexcept)() const noexcept |
+| BitInputArchive::ConstIterator | [end](#bitinputarchiveconstiterator-end-const-noexcept)() const noexcept |
+| const BitInFormat & | [extractionFormat](#const-bitinformat--extractionformat-const-noexcept)() const noexcept |
 | void | [extractTo](#void-extractto-byte_t-buffer-stdsize_t-size-uint32_t-index--0--const)( byte_t* buffer, std::size_t size, uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-byte_t-buffer-uint32_t-index--0--const)( byte_t( &buffer )[N], uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-const-tstring-outdir--const)( const tstring& outDir ) const |
@@ -35,31 +35,31 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 | void | [extractTo](#void-extractto-stdmap-tstring-stdvector-byte_t---outmap--const)( std::map< tstring, std::vector< byte_t > >& outMap ) const |
 | void | [extractTo](#void-extractto-stdostream-outstream-uint32_t-index--0--const)( std::ostream& outStream, uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-stdvector-byte_t--outbuffer-uint32_t-index--0--const)( std::vector< byte_t >& outBuffer, uint32_t index = 0 ) const |
-| FileCallback | [fileCallback](#auto-filecallback-const---filecallback)() const |
-| uint32_t | [filesCount](#auto-filescount-const---uint32_t)() const |
-| BitInputArchive::ConstIterator | [find](#auto-find-const-tstring-path--const-noexcept---bitinputarchiveconstiterator)( const tstring& path ) const noexcept |
-| uint32_t | [foldersCount](#auto-folderscount-const---uint32_t)() const |
-| const BitInFormat &override | [format](#virtual-auto-format-const-noexcept---const-bitinformatoverride)() const noexcept |
-| const BitAbstractArchiveHandler & | [handler](#auto-handler-const-noexcept---const-bitabstractarchivehandler)() const noexcept |
-| bool | [hasEncryptedItems](#auto-hasencrypteditems-const---bool)() const |
-| bool | [isEncrypted](#auto-isencrypted-const---bool)() const |
-| bool | [isItemEncrypted](#auto-isitemencrypted-uint32_t-index--const---bool)( uint32_t index ) const |
-| bool | [isItemFolder](#auto-isitemfolder-uint32_t-index--const---bool)( uint32_t index ) const |
-| bool | [isMultiVolume](#auto-ismultivolume-const---bool)() const |
-| bool | [isPasswordDefined](#auto-ispassworddefined-const-noexcept---bool)() const noexcept |
-| bool | [isSolid](#auto-issolid-const---bool)() const |
-| BitArchiveItemOffset | [itemAt](#auto-itemat-uint32_t-index--const---bitarchiveitemoffset)( uint32_t index ) const |
-| BitPropVariant | [itemProperty](#auto-itemproperty-uint32_t-index-bitproperty-property--const---bitpropvariant)( uint32_t index, BitProperty property ) const |
-| vector< BitArchiveItemInfo > | [items](#auto-items-const---vector-bitarchiveiteminfo-)() const |
-| uint32_t | [itemsCount](#auto-itemscount-const---uint32_t)() const |
-| const Bit7zLibrary & | [library](#auto-library-const-noexcept---const-bit7zlibrary)() const noexcept |
-| OverwriteMode | [overwriteMode](#auto-overwritemode-const---overwritemode)() const |
-| uint64_t | [packSize](#auto-packsize-const---uint64_t)() const |
-| tstring | [password](#auto-password-const---tstring)() const |
-| PasswordCallback | [passwordCallback](#auto-passwordcallback-const---passwordcallback)() const |
-| ProgressCallback | [progressCallback](#auto-progresscallback-const---progresscallback)() const |
-| RatioCallback | [ratioCallback](#auto-ratiocallback-const---ratiocallback)() const |
-| bool | [retainDirectories](#auto-retaindirectories-const-noexcept---bool)() const noexcept |
+| FileCallback | [fileCallback](#filecallback-filecallback-const)() const |
+| uint32_t | [filesCount](#uint32_t-filescount-const)() const |
+| BitInputArchive::ConstIterator | [find](#bitinputarchiveconstiterator-find-const-tstring-path--const-noexcept)( const tstring& path ) const noexcept |
+| uint32_t | [foldersCount](#uint32_t-folderscount-const)() const |
+| const BitInFormat &override | [format](#virtual-const-bitinformat-override-format-const-noexcept)() const noexcept |
+| const BitAbstractArchiveHandler & | [handler](#const-bitabstractarchivehandler--handler-const-noexcept)() const noexcept |
+| bool | [hasEncryptedItems](#bool-hasencrypteditems-const)() const |
+| bool | [isEncrypted](#bool-isencrypted-const)() const |
+| bool | [isItemEncrypted](#bool-isitemencrypted-uint32_t-index--const)( uint32_t index ) const |
+| bool | [isItemFolder](#bool-isitemfolder-uint32_t-index--const)( uint32_t index ) const |
+| bool | [isMultiVolume](#bool-ismultivolume-const)() const |
+| bool | [isPasswordDefined](#bool-ispassworddefined-const-noexcept)() const noexcept |
+| bool | [isSolid](#bool-issolid-const)() const |
+| BitArchiveItemOffset | [itemAt](#bitarchiveitemoffset-itemat-uint32_t-index--const)( uint32_t index ) const |
+| BitPropVariant | [itemProperty](#bitpropvariant-itemproperty-uint32_t-index-bitproperty-property--const)( uint32_t index, BitProperty property ) const |
+| [vector](https://en.cppreference.com/w/cpp/container/vector)< BitArchiveItemInfo > | [items](#vector-bitarchiveiteminfo--items-const)() const |
+| uint32_t | [itemsCount](#uint32_t-itemscount-const)() const |
+| const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const-noexcept)() const noexcept |
+| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const)() const |
+| uint64_t | [packSize](#uint64_t-packsize-const)() const |
+| tstring | [password](#tstring-password-const)() const |
+| PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
+| ProgressCallback | [progressCallback](#progresscallback-progresscallback-const)() const |
+| RatioCallback | [ratioCallback](#ratiocallback-ratiocallback-const)() const |
+| bool | [retainDirectories](#bool-retaindirectories-const-noexcept)() const noexcept |
 | void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback& callback ) |
 | void | [setOverwriteMode](#void-setoverwritemode-overwritemode-mode-)( OverwriteMode mode ) |
 | void | [setPassword](#virtual-void-setpassword-const-tstring-password-)( const tstring& password ) |
@@ -68,16 +68,16 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 | void | [setRatioCallback](#void-setratiocallback-const-ratiocallback-callback-)( const RatioCallback& callback ) |
 | void | [setRetainDirectories](#void-setretaindirectories-bool-retain--noexcept)( bool retain ) noexcept |
 | void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback& callback ) |
-| uint64_t | [size](#auto-size-const---uint64_t)() const |
+| uint64_t | [size](#uint64_t-size-const)() const |
 | void | [test](#void-test-const)() const |
 | void | [testItem](#void-testitem-uint32_t-index--const)( uint32_t index ) const |
-| TotalCallback | [totalCallback](#auto-totalcallback-const---totalcallback)() const |
-| uint32_t | [volumesCount](#auto-volumescount-const---uint32_t)() const |
+| TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
+| uint32_t | [volumesCount](#uint32_t-volumescount-const)() const |
 ### Static Public Members
 | Return type | Name     |
 |------------:|----------|
-| bool | [isEncrypted](#static-auto-isencrypted-const-bit7zlibrary-lib-t-inarchive-const-bitinformat-format--bitformatauto----bool)( const Bit7zLibrary& lib, T&& inArchive, const BitInFormat& format = BitFormat::Auto ) |
-| bool | [isHeaderEncrypted](#static-auto-isheaderencrypted-const-bit7zlibrary-lib-t-inarchive-const-bitinformat-format--bitformatauto----bool)( const Bit7zLibrary& lib, T&& inArchive, const BitInFormat& format = BitFormat::Auto ) |
+| bool | [isEncrypted](#static-bool-isencrypted-const-bit7zlibrary-lib-t-inarchive-const-bitinformat-format--bitformatauto-)( const Bit7zLibrary& lib, T&& inArchive, const BitInFormat& format = BitFormat::Auto ) |
+| bool | [isHeaderEncrypted](#static-bool-isheaderencrypted-const-bit7zlibrary-lib-t-inarchive-const-bitinformat-format--bitformatauto-)( const Bit7zLibrary& lib, T&& inArchive, const BitInFormat& format = BitFormat::Auto ) |
 
 
 ## Member Function Documentation
@@ -139,19 +139,19 @@ BitArchiveReader destructor.
 
 ---
 
-### auto archivePath() const noexcept -> const [tstring](./bit7z#typedef-tstring)&
+### const [tstring](./bit7z#typedef-tstring) & archivePath() const noexcept
 
 Returns the path to the archive (the empty string for buffer/stream archives).
 
 ---
 
-### auto archiveProperties() const -> map< [BitProperty](./bit7z#enum-class-BitProperty), [BitPropVariant](./BitPropVariant) >
+### [map](https://en.cppreference.com/w/cpp/container/map)< [BitProperty](./bit7z#enum-class-BitProperty), [BitPropVariant](./BitPropVariant) > archiveProperties() const
 
 Returns a map of all the available (i.e., non-empty) archive properties and their respective values.
 
 ---
 
-### auto archiveProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
+### [BitPropVariant](./BitPropVariant) archiveProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const
 
 Gets the specified archive property.
 
@@ -163,19 +163,19 @@ Returns the current value of the archive property or an empty BitPropVariant if 
 
 ---
 
-### auto begin() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) begin() const noexcept
 
 Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### auto cbegin() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) cbegin() const noexcept
 
 Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### auto cend() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) cend() const noexcept
 
 Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
@@ -191,7 +191,7 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 ---
 
-### auto contains( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> bool
+### bool contains( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept
 
 Find if there is an item in the archive that has the given path.
 
@@ -203,19 +203,19 @@ Returns true if and only if an item with the given path exists in the archive.
 
 ---
 
-### auto detectedFormat() const noexcept -> const [BitInFormat](./BitInFormat)&
+### const [BitInFormat](./BitInFormat) & detectedFormat() const noexcept
 
 Returns the detected format of the file.
 
 ---
 
-### auto end() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) end() const noexcept
 
 Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
 ---
 
-### auto extractionFormat() const noexcept -> const [BitInFormat](./BitInFormat)&
+### const [BitInFormat](./BitInFormat) & extractionFormat() const noexcept
 
 Returns the archive format used by the archive opener.
 
@@ -308,19 +308,19 @@ _Parameters_:
 
 ---
 
-### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
+### [FileCallback](./bit7z#typedef-FileCallback) fileCallback() const
 
 Returns the current file callback.
 
 ---
 
-### auto filesCount() const -> uint32_t
+### uint32_t filesCount() const
 
 Returns the number of files contained in the archive.
 
 ---
 
-### auto find( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) find( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept
 
 Find an item in the archive that has the given path.
 
@@ -332,37 +332,37 @@ Returns an iterator to the item with the given path, or an iterator equal to the
 
 ---
 
-### auto foldersCount() const -> uint32_t
+### uint32_t foldersCount() const
 
 Returns the number of folders contained in the archive.
 
 ---
 
-### [virtual] auto format() const noexcept -> const [BitInFormat](./BitInFormat)&override
+### [virtual] const [BitInFormat](./BitInFormat) &override format() const noexcept
 
 Returns the archive format used by the archive opener.
 
 ---
 
-### auto handler() const noexcept -> const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)&
+### const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) & handler() const noexcept
 
 Returns the BitAbstractArchiveHandler object containing the settings for reading the archive.
 
 ---
 
-### auto hasEncryptedItems() const -> bool
+### bool hasEncryptedItems() const
 
 Returns true if and only if the archive has at least one encrypted item.
 
 ---
 
-### auto isEncrypted() const -> bool
+### bool isEncrypted() const
 
 Returns true if and only if the archive has only encrypted items.
 
 ---
 
-### auto isItemEncrypted( uint32_t index ) const -> bool
+### bool isItemEncrypted( uint32_t index ) const
 
 _Parameters_:
 
@@ -372,7 +372,7 @@ Returns true if and only if the item at the given index is encrypted.
 
 ---
 
-### auto isItemFolder( uint32_t index ) const -> bool
+### bool isItemFolder( uint32_t index ) const
 
 _Parameters_:
 
@@ -382,25 +382,25 @@ Returns true if and only if the item at the given index is a folder.
 
 ---
 
-### auto isMultiVolume() const -> bool
+### bool isMultiVolume() const
 
 Returns true if and only if the archive is composed by multiple volumes.
 
 ---
 
-### auto isPasswordDefined() const noexcept -> bool
+### bool isPasswordDefined() const noexcept
 
 Returns a boolean value indicating whether a password is defined or not.
 
 ---
 
-### auto isSolid() const -> bool
+### bool isSolid() const
 
 Returns true if and only if the archive was created using solid compression.
 
 ---
 
-### auto itemAt( uint32_t index ) const -> [BitArchiveItemOffset](./BitArchiveItemOffset)
+### [BitArchiveItemOffset](./BitArchiveItemOffset) itemAt( uint32_t index ) const
 
 Retrieve the item at the given index.
 
@@ -412,7 +412,7 @@ Returns the item at the given index within the archive.
 
 ---
 
-### auto itemProperty( uint32_t index, [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
+### [BitPropVariant](./BitPropVariant) itemProperty( uint32_t index, [BitProperty](./bit7z#enum-class-BitProperty) property ) const
 
 Gets the specified property of an item in the archive.
 
@@ -425,61 +425,61 @@ Returns the current value of the item property or an empty BitPropVariant if the
 
 ---
 
-### auto items() const -> vector< [BitArchiveItemInfo](./BitArchiveItemInfo) >
+### [vector](https://en.cppreference.com/w/cpp/container/vector)< [BitArchiveItemInfo](./BitArchiveItemInfo) > items() const
 
 Returns a vector of all the archive items as BitArchiveItem objects.
 
 ---
 
-### auto itemsCount() const -> uint32_t
+### uint32_t itemsCount() const
 
 Returns the number of items contained in the archive.
 
 ---
 
-### auto library() const noexcept -> const [Bit7zLibrary](./Bit7zLibrary)&
+### const [Bit7zLibrary](./Bit7zLibrary) & library() const noexcept
 
 Returns the Bit7zLibrary object used by the handler.
 
 ---
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
+### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const
 
 Returns the current OverwriteMode.
 
 ---
 
-### auto packSize() const -> uint64_t
+### uint64_t packSize() const
 
 Returns the total compressed size of the archive content.
 
 ---
 
-### auto password() const -> [tstring](./bit7z#typedef-tstring)
+### [tstring](./bit7z#typedef-tstring) password() const
 
 Returns the password used to open, extract, or encrypt the archive.
 
 ---
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
+### [PasswordCallback](./bit7z#typedef-PasswordCallback) passwordCallback() const
 
 Returns the current password callback.
 
 ---
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
+### [ProgressCallback](./bit7z#typedef-ProgressCallback) progressCallback() const
 
 Returns the current progress callback.
 
 ---
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
+### [RatioCallback](./bit7z#typedef-RatioCallback) ratioCallback() const
 
 Returns the current ratio callback.
 
 ---
 
-### auto retainDirectories() const noexcept -> bool
+### bool retainDirectories() const noexcept
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.
 
@@ -581,7 +581,7 @@ _Parameters_:
 
 ---
 
-### auto size() const -> uint64_t
+### uint64_t size() const
 
 Returns the total uncompressed size of the archive content.
 
@@ -605,19 +605,19 @@ _Parameters_:
 
 ---
 
-### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
+### [TotalCallback](./bit7z#typedef-TotalCallback) totalCallback() const
 
 Returns the current total callback.
 
 ---
 
-### auto volumesCount() const -> uint32_t
+### uint32_t volumesCount() const
 
 Returns the number of volumes composing the archive.
 
 ---
 
-### [static] auto isEncrypted( const [Bit7zLibrary](./Bit7zLibrary)& lib, T&& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto ) -> bool
+### [static] bool isEncrypted( const [Bit7zLibrary](./Bit7zLibrary)& lib, T&& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto )
 
 Checks if the given archive contains only encrypted items.
 
@@ -637,7 +637,7 @@ Returns true if and only if the archive has only encrypted items.
 
 ---
 
-### [static] auto isHeaderEncrypted( const [Bit7zLibrary](./Bit7zLibrary)& lib, T&& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto ) -> bool
+### [static] bool isHeaderEncrypted( const [Bit7zLibrary](./Bit7zLibrary)& lib, T&& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto )
 
 Checks if the given archive is header-encrypted or not.
 

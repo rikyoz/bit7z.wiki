@@ -475,4 +475,4 @@ Alias for `std::basic_string< tchar >`.<br/>
 
 | Type        | Name     | Description |
 |------------:|----------|-------------|
-| constexpr auto | bit7z::kDefaultLibrary | The default file path for the 7-zip shared library to be used by bit7z in case the user doesn't pass a path to the constructor of the Bit7zLibrary class. |
+| auto | bit7z::kDefaultLibrary | The default file path for the 7-zip shared library to be used by bit7z in case the user doesn't pass a path to the constructor of the Bit7zLibrary class. |

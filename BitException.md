@@ -16,10 +16,10 @@ _inherits from **system_error**_.
 |  | [BitException](#bitexception-const-char-message-stderror_code-code-failedfiles-files---)( const char* message, std::error_code code, FailedFiles&& files = {} ) |
 |  | [BitException](#bitexception-const-char-message-stderror_code-code-tstring-file-)( const char* message, std::error_code code, tstring&& file ) |
 |  | [BitException](#bitexception-const-stdstring-message-stderror_code-code-)( const std::string& message, std::error_code code ) |
-| const FailedFiles & | [failedFiles](#auto-failedfiles-const-noexcept---const-failedfiles)() const noexcept |
-| HRESULT | [hresultCode](#auto-hresultcode-const-noexcept---hresult)() const noexcept |
-| native_code_type | [nativeCode](#auto-nativecode-const-noexcept---native_code_type)() const noexcept |
-| int | [posixCode](#auto-posixcode-const-noexcept---int)() const noexcept |
+| const FailedFiles & | [failedFiles](#const-failedfiles--failedfiles-const-noexcept)() const noexcept |
+| HRESULT | [hresultCode](#hresult-hresultcode-const-noexcept)() const noexcept |
+| native_code_type | [nativeCode](#native_code_type-nativecode-const-noexcept)() const noexcept |
+| int | [posixCode](#int-posixcode-const-noexcept)() const noexcept |
 
 ## Member Function Documentation
 
@@ -70,25 +70,25 @@ _Parameters_:
 
 ---
 
-### auto failedFiles() const noexcept -> const [FailedFiles](./bit7z#typedef-FailedFiles)&
+### const [FailedFiles](./bit7z#typedef-FailedFiles) & failedFiles() const noexcept
 
 Returns the vector of files that caused the exception to be thrown, along with the corresponding error codes.
 
 ---
 
-### auto hresultCode() const noexcept -> HRESULT
+### HRESULT hresultCode() const noexcept
 
 Returns the HRESULT error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).
 
 ---
 
-### auto nativeCode() const noexcept -> native_code_type
+### native_code_type nativeCode() const noexcept
 
 Returns the native error code (e.g., HRESULT on Windows, int elsewhere) corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).
 
 ---
 
-### auto posixCode() const noexcept -> int
+### int posixCode() const noexcept
 
 Returns the POSIX error code corresponding to the exception's [std::error_code](https://en.cppreference.com/w/cpp/error/error_code).
 

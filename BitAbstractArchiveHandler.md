@@ -11,16 +11,16 @@ Abstract class representing a generic archive handler.
 | Return type | Name     |
 |------------:|----------|
 | void | [clearPassword](#void-clearpassword-noexcept)() noexcept |
-| FileCallback | [fileCallback](#auto-filecallback-const---filecallback)() const |
-| const BitInFormat &=0 | [format](#pure-virtual-auto-format-const---const-bitinformat--0)() const |
-| bool | [isPasswordDefined](#auto-ispassworddefined-const-noexcept---bool)() const noexcept |
-| const Bit7zLibrary & | [library](#auto-library-const-noexcept---const-bit7zlibrary)() const noexcept |
-| OverwriteMode | [overwriteMode](#auto-overwritemode-const---overwritemode)() const |
-| tstring | [password](#auto-password-const---tstring)() const |
-| PasswordCallback | [passwordCallback](#auto-passwordcallback-const---passwordcallback)() const |
-| ProgressCallback | [progressCallback](#auto-progresscallback-const---progresscallback)() const |
-| RatioCallback | [ratioCallback](#auto-ratiocallback-const---ratiocallback)() const |
-| bool | [retainDirectories](#auto-retaindirectories-const-noexcept---bool)() const noexcept |
+| FileCallback | [fileCallback](#filecallback-filecallback-const)() const |
+| const BitInFormat &=0 | [format](#pure-virtual-const-bitinformat-0-format-const)() const |
+| bool | [isPasswordDefined](#bool-ispassworddefined-const-noexcept)() const noexcept |
+| const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const-noexcept)() const noexcept |
+| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const)() const |
+| tstring | [password](#tstring-password-const)() const |
+| PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
+| ProgressCallback | [progressCallback](#progresscallback-progresscallback-const)() const |
+| RatioCallback | [ratioCallback](#ratiocallback-ratiocallback-const)() const |
+| bool | [retainDirectories](#bool-retaindirectories-const-noexcept)() const noexcept |
 | void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback& callback ) |
 | void | [setOverwriteMode](#void-setoverwritemode-overwritemode-mode-)( OverwriteMode mode ) |
 | void | [setPassword](#virtual-void-setpassword-const-tstring-password-)( const tstring& password ) |
@@ -29,7 +29,7 @@ Abstract class representing a generic archive handler.
 | void | [setRatioCallback](#void-setratiocallback-const-ratiocallback-callback-)( const RatioCallback& callback ) |
 | void | [setRetainDirectories](#void-setretaindirectories-bool-retain--noexcept)( bool retain ) noexcept |
 | void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback& callback ) |
-| TotalCallback | [totalCallback](#auto-totalcallback-const---totalcallback)() const |
+| TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
 
 ## Member Function Documentation
 
@@ -43,61 +43,61 @@ Calling clearPassword() will disable the encryption/decryption of archives.
 
 ---
 
-### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
+### [FileCallback](./bit7z#typedef-FileCallback) fileCallback() const
 
 Returns the current file callback.
 
 ---
 
-### [pure virtual] auto format() const -> const [BitInFormat](./BitInFormat)& = 0
+### [pure virtual] const [BitInFormat](./BitInFormat) &=0 format() const
 
 Returns the format used by the handler for extracting or compressing.
 
 ---
 
-### auto isPasswordDefined() const noexcept -> bool
+### bool isPasswordDefined() const noexcept
 
 Returns a boolean value indicating whether a password is defined or not.
 
 ---
 
-### auto library() const noexcept -> const [Bit7zLibrary](./Bit7zLibrary)&
+### const [Bit7zLibrary](./Bit7zLibrary) & library() const noexcept
 
 Returns the Bit7zLibrary object used by the handler.
 
 ---
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
+### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const
 
 Returns the current OverwriteMode.
 
 ---
 
-### auto password() const -> [tstring](./bit7z#typedef-tstring)
+### [tstring](./bit7z#typedef-tstring) password() const
 
 Returns the password used to open, extract, or encrypt the archive.
 
 ---
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
+### [PasswordCallback](./bit7z#typedef-PasswordCallback) passwordCallback() const
 
 Returns the current password callback.
 
 ---
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
+### [ProgressCallback](./bit7z#typedef-ProgressCallback) progressCallback() const
 
 Returns the current progress callback.
 
 ---
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
+### [RatioCallback](./bit7z#typedef-RatioCallback) ratioCallback() const
 
 Returns the current ratio callback.
 
 ---
 
-### auto retainDirectories() const noexcept -> bool
+### bool retainDirectories() const noexcept
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.
 
@@ -199,7 +199,7 @@ _Parameters_:
 
 ---
 
-### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
+### [TotalCallback](./bit7z#typedef-TotalCallback) totalCallback() const
 
 Returns the current total callback.
 

@@ -14,14 +14,14 @@ The [BitInputArchive](./BitInputArchive) class, given a handler object, allows r
 |  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-stdvector-byte_t--inbuffer-)( const BitAbstractArchiveHandler& handler, const std::vector< byte_t >& inBuffer ) |
 |  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-tstring-infile-)( const BitAbstractArchiveHandler& handler, const tstring& inFile ) |
 |  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-stdistream-instream-)( const BitAbstractArchiveHandler& handler, std::istream& inStream ) |
-| const tstring & | [archivePath](#auto-archivepath-const-noexcept---const-tstring)() const noexcept |
-| BitPropVariant | [archiveProperty](#auto-archiveproperty-bitproperty-property--const---bitpropvariant)( BitProperty property ) const |
-| BitInputArchive::ConstIterator | [begin](#auto-begin-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
-| BitInputArchive::ConstIterator | [cbegin](#auto-cbegin-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
-| BitInputArchive::ConstIterator | [cend](#auto-cend-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
-| bool | [contains](#auto-contains-const-tstring-path--const-noexcept---bool)( const tstring& path ) const noexcept |
-| const BitInFormat & | [detectedFormat](#auto-detectedformat-const-noexcept---const-bitinformat)() const noexcept |
-| BitInputArchive::ConstIterator | [end](#auto-end-const-noexcept---bitinputarchiveconstiterator)() const noexcept |
+| const tstring & | [archivePath](#const-tstring--archivepath-const-noexcept)() const noexcept |
+| BitPropVariant | [archiveProperty](#bitpropvariant-archiveproperty-bitproperty-property--const)( BitProperty property ) const |
+| BitInputArchive::ConstIterator | [begin](#bitinputarchiveconstiterator-begin-const-noexcept)() const noexcept |
+| BitInputArchive::ConstIterator | [cbegin](#bitinputarchiveconstiterator-cbegin-const-noexcept)() const noexcept |
+| BitInputArchive::ConstIterator | [cend](#bitinputarchiveconstiterator-cend-const-noexcept)() const noexcept |
+| bool | [contains](#bool-contains-const-tstring-path--const-noexcept)( const tstring& path ) const noexcept |
+| const BitInFormat & | [detectedFormat](#const-bitinformat--detectedformat-const-noexcept)() const noexcept |
+| BitInputArchive::ConstIterator | [end](#bitinputarchiveconstiterator-end-const-noexcept)() const noexcept |
 | void | [extractTo](#void-extractto-byte_t-buffer-stdsize_t-size-uint32_t-index--0--const)( byte_t* buffer, std::size_t size, uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-byte_t-buffer-uint32_t-index--0--const)( byte_t( &buffer )[N], uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-const-tstring-outdir--const)( const tstring& outDir ) const |
@@ -30,13 +30,13 @@ The [BitInputArchive](./BitInputArchive) class, given a handler object, allows r
 | void | [extractTo](#void-extractto-stdmap-tstring-stdvector-byte_t---outmap--const)( std::map< tstring, std::vector< byte_t > >& outMap ) const |
 | void | [extractTo](#void-extractto-stdostream-outstream-uint32_t-index--0--const)( std::ostream& outStream, uint32_t index = 0 ) const |
 | void | [extractTo](#void-extractto-stdvector-byte_t--outbuffer-uint32_t-index--0--const)( std::vector< byte_t >& outBuffer, uint32_t index = 0 ) const |
-| BitInputArchive::ConstIterator | [find](#auto-find-const-tstring-path--const-noexcept---bitinputarchiveconstiterator)( const tstring& path ) const noexcept |
-| const BitAbstractArchiveHandler & | [handler](#auto-handler-const-noexcept---const-bitabstractarchivehandler)() const noexcept |
-| bool | [isItemEncrypted](#auto-isitemencrypted-uint32_t-index--const---bool)( uint32_t index ) const |
-| bool | [isItemFolder](#auto-isitemfolder-uint32_t-index--const---bool)( uint32_t index ) const |
-| BitArchiveItemOffset | [itemAt](#auto-itemat-uint32_t-index--const---bitarchiveitemoffset)( uint32_t index ) const |
-| BitPropVariant | [itemProperty](#auto-itemproperty-uint32_t-index-bitproperty-property--const---bitpropvariant)( uint32_t index, BitProperty property ) const |
-| uint32_t | [itemsCount](#auto-itemscount-const---uint32_t)() const |
+| BitInputArchive::ConstIterator | [find](#bitinputarchiveconstiterator-find-const-tstring-path--const-noexcept)( const tstring& path ) const noexcept |
+| const BitAbstractArchiveHandler & | [handler](#const-bitabstractarchivehandler--handler-const-noexcept)() const noexcept |
+| bool | [isItemEncrypted](#bool-isitemencrypted-uint32_t-index--const)( uint32_t index ) const |
+| bool | [isItemFolder](#bool-isitemfolder-uint32_t-index--const)( uint32_t index ) const |
+| BitArchiveItemOffset | [itemAt](#bitarchiveitemoffset-itemat-uint32_t-index--const)( uint32_t index ) const |
+| BitPropVariant | [itemProperty](#bitpropvariant-itemproperty-uint32_t-index-bitproperty-property--const)( uint32_t index, BitProperty property ) const |
+| uint32_t | [itemsCount](#uint32_t-itemscount-const)() const |
 | void | [test](#void-test-const)() const |
 | void | [testItem](#void-testitem-uint32_t-index--const)( uint32_t index ) const |
 
@@ -86,13 +86,13 @@ _Parameters_:
 
 ---
 
-### auto archivePath() const noexcept -> const [tstring](./bit7z#typedef-tstring)&
+### const [tstring](./bit7z#typedef-tstring) & archivePath() const noexcept
 
 Returns the path to the archive (the empty string for buffer/stream archives).
 
 ---
 
-### auto archiveProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
+### [BitPropVariant](./BitPropVariant) archiveProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const
 
 Gets the specified archive property.
 
@@ -104,25 +104,25 @@ Returns the current value of the archive property or an empty BitPropVariant if 
 
 ---
 
-### auto begin() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) begin() const noexcept
 
 Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### auto cbegin() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) cbegin() const noexcept
 
 Returns an iterator to the first element of the archive; if the archive is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### auto cend() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) cend() const noexcept
 
 Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
 ---
 
-### auto contains( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> bool
+### bool contains( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept
 
 Find if there is an item in the archive that has the given path.
 
@@ -134,13 +134,13 @@ Returns true if and only if an item with the given path exists in the archive.
 
 ---
 
-### auto detectedFormat() const noexcept -> const [BitInFormat](./BitInFormat)&
+### const [BitInFormat](./BitInFormat) & detectedFormat() const noexcept
 
 Returns the detected format of the file.
 
 ---
 
-### auto end() const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) end() const noexcept
 
 Returns an iterator to the element following the last element of the archive; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
@@ -233,7 +233,7 @@ _Parameters_:
 
 ---
 
-### auto find( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept -> [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator)
+### [BitInputArchive::ConstIterator](./BitInputArchive::ConstIterator) find( const [tstring](./bit7z#typedef-tstring)& path ) const noexcept
 
 Find an item in the archive that has the given path.
 
@@ -245,13 +245,13 @@ Returns an iterator to the item with the given path, or an iterator equal to the
 
 ---
 
-### auto handler() const noexcept -> const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)&
+### const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) & handler() const noexcept
 
 Returns the BitAbstractArchiveHandler object containing the settings for reading the archive.
 
 ---
 
-### auto isItemEncrypted( uint32_t index ) const -> bool
+### bool isItemEncrypted( uint32_t index ) const
 
 _Parameters_:
 
@@ -261,7 +261,7 @@ Returns true if and only if the item at the given index is encrypted.
 
 ---
 
-### auto isItemFolder( uint32_t index ) const -> bool
+### bool isItemFolder( uint32_t index ) const
 
 _Parameters_:
 
@@ -271,7 +271,7 @@ Returns true if and only if the item at the given index is a folder.
 
 ---
 
-### auto itemAt( uint32_t index ) const -> [BitArchiveItemOffset](./BitArchiveItemOffset)
+### [BitArchiveItemOffset](./BitArchiveItemOffset) itemAt( uint32_t index ) const
 
 Retrieve the item at the given index.
 
@@ -283,7 +283,7 @@ Returns the item at the given index within the archive.
 
 ---
 
-### auto itemProperty( uint32_t index, [BitProperty](./bit7z#enum-class-BitProperty) property ) const -> [BitPropVariant](./BitPropVariant)
+### [BitPropVariant](./BitPropVariant) itemProperty( uint32_t index, [BitProperty](./bit7z#enum-class-BitProperty) property ) const
 
 Gets the specified property of an item in the archive.
 
@@ -296,7 +296,7 @@ Returns the current value of the item property or an empty BitPropVariant if the
 
 ---
 
-### auto itemsCount() const -> uint32_t
+### uint32_t itemsCount() const
 
 Returns the number of items contained in the archive.
 

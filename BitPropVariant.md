@@ -29,36 +29,36 @@ _inherits from **PROPVARIANT**_.
 |  | [BitPropVariant](#bitpropvariant-uint8_t-value--noexcept)( uint8_t value ) noexcept |
 |  | [~BitPropVariant](#bitpropvariant)() |
 | void | [clear](#void-clear-noexcept)() noexcept |
-| bool | [getBool](#auto-getbool-const---bool)() const |
-| FILETIME | [getFileTime](#auto-getfiletime-const---filetime)() const |
-| int16_t | [getInt16](#auto-getint16-const---int16_t)() const |
-| int32_t | [getInt32](#auto-getint32-const---int32_t)() const |
-| int64_t | [getInt64](#auto-getint64-const---int64_t)() const |
-| int8_t | [getInt8](#auto-getint8-const---int8_t)() const |
-| native_string | [getNativeString](#auto-getnativestring-const---native_string)() const |
-| tstring | [getString](#auto-getstring-const---tstring)() const |
-| time_type | [getTimePoint](#auto-gettimepoint-const---time_type)() const |
-| uint16_t | [getUInt16](#auto-getuint16-const---uint16_t)() const |
-| uint32_t | [getUInt32](#auto-getuint32-const---uint32_t)() const |
-| uint64_t | [getUInt64](#auto-getuint64-const---uint64_t)() const |
-| uint8_t | [getUInt8](#auto-getuint8-const---uint8_t)() const |
-| bool | [isBool](#auto-isbool-const-noexcept---bool)() const noexcept |
-| bool | [isEmpty](#auto-isempty-const-noexcept---bool)() const noexcept |
-| bool | [isFileTime](#auto-isfiletime-const-noexcept---bool)() const noexcept |
-| bool | [isInt16](#auto-isint16-const-noexcept---bool)() const noexcept |
-| bool | [isInt32](#auto-isint32-const-noexcept---bool)() const noexcept |
-| bool | [isInt64](#auto-isint64-const-noexcept---bool)() const noexcept |
-| bool | [isInt8](#auto-isint8-const-noexcept---bool)() const noexcept |
-| bool | [isString](#auto-isstring-const-noexcept---bool)() const noexcept |
-| bool | [isUInt16](#auto-isuint16-const-noexcept---bool)() const noexcept |
-| bool | [isUInt32](#auto-isuint32-const-noexcept---bool)() const noexcept |
-| bool | [isUInt64](#auto-isuint64-const-noexcept---bool)() const noexcept |
-| bool | [isUInt8](#auto-isuint8-const-noexcept---bool)() const noexcept |
-| BitPropVariant & | [operator=](#auto-operator-bitpropvariant-other--noexcept---bitpropvariant)( BitPropVariant&& other ) noexcept |
-| BitPropVariant & | [operator=](#auto-operator-const-bitpropvariant-other----bitpropvariant)( const BitPropVariant& other ) |
-| BitPropVariant & | [operator=](#auto-operator-const-t-value----bitpropvariant)( const T& value ) noexcept( std::is_integral< T >::value ) |
-| tstring | [toString](#auto-tostring-const---tstring)() const |
-| BitPropVariantType | [type](#auto-type-const---bitpropvarianttype)() const |
+| bool | [getBool](#bool-getbool-const)() const |
+| FILETIME | [getFileTime](#filetime-getfiletime-const)() const |
+| int16_t | [getInt16](#int16_t-getint16-const)() const |
+| int32_t | [getInt32](#int32_t-getint32-const)() const |
+| int64_t | [getInt64](#int64_t-getint64-const)() const |
+| int8_t | [getInt8](#int8_t-getint8-const)() const |
+| native_string | [getNativeString](#native_string-getnativestring-const)() const |
+| tstring | [getString](#tstring-getstring-const)() const |
+| time_type | [getTimePoint](#time_type-gettimepoint-const)() const |
+| uint16_t | [getUInt16](#uint16_t-getuint16-const)() const |
+| uint32_t | [getUInt32](#uint32_t-getuint32-const)() const |
+| uint64_t | [getUInt64](#uint64_t-getuint64-const)() const |
+| uint8_t | [getUInt8](#uint8_t-getuint8-const)() const |
+| bool | [isBool](#bool-isbool-const-noexcept)() const noexcept |
+| bool | [isEmpty](#bool-isempty-const-noexcept)() const noexcept |
+| bool | [isFileTime](#bool-isfiletime-const-noexcept)() const noexcept |
+| bool | [isInt16](#bool-isint16-const-noexcept)() const noexcept |
+| bool | [isInt32](#bool-isint32-const-noexcept)() const noexcept |
+| bool | [isInt64](#bool-isint64-const-noexcept)() const noexcept |
+| bool | [isInt8](#bool-isint8-const-noexcept)() const noexcept |
+| bool | [isString](#bool-isstring-const-noexcept)() const noexcept |
+| bool | [isUInt16](#bool-isuint16-const-noexcept)() const noexcept |
+| bool | [isUInt32](#bool-isuint32-const-noexcept)() const noexcept |
+| bool | [isUInt64](#bool-isuint64-const-noexcept)() const noexcept |
+| bool | [isUInt8](#bool-isuint8-const-noexcept)() const noexcept |
+| BitPropVariant & | [operator=](#bitpropvariant--operator-bitpropvariant-other--noexcept)( BitPropVariant&& other ) noexcept |
+| BitPropVariant & | [operator=](#bitpropvariant--operator-const-bitpropvariant-other-)( const BitPropVariant& other ) |
+| BitPropVariant & | [operator=](#bitpropvariant--operator-const-t-value-)( const T& value ) |
+| tstring | [toString](#tstring-tostring-const)() const |
+| BitPropVariantType | [type](#bitpropvarianttype-type-const)() const |
 
 ## Member Function Documentation
 
@@ -223,157 +223,157 @@ Clears the current value of the variant object.
 
 ---
 
-### auto getBool() const -> bool
+### bool getBool() const
 
 Returns the boolean value of this variant (it throws an exception if the variant is not a boolean value).
 
 ---
 
-### auto getFileTime() const -> FILETIME
+### FILETIME getFileTime() const
 
 Returns the FILETIME value of this variant (it throws an exception if the variant is not a filetime).
 
 ---
 
-### auto getInt16() const -> int16_t
+### int16_t getInt16() const
 
 Returns the 16-bit integer value of this variant (it throws an exception if the variant is not an 8 or 16-bit integer).
 
 ---
 
-### auto getInt32() const -> int32_t
+### int32_t getInt32() const
 
 Returns the 32-bit integer value of this variant (it throws an exception if the variant is not an 8, 16 or 32-bit integer).
 
 ---
 
-### auto getInt64() const -> int64_t
+### int64_t getInt64() const
 
 Returns the 64-bit integer value of this variant (it throws an exception if the variant is not an 8, 16, 32 or 64-bit integer).
 
 ---
 
-### auto getInt8() const -> int8_t
+### int8_t getInt8() const
 
 Returns the 8-bit integer value of this variant (it throws an exception if the variant is not an 8-bit integer).
 
 ---
 
-### auto getNativeString() const -> [native_string](./bit7z#typedef-native_string)
+### [native_string](./bit7z#typedef-native_string) getNativeString() const
 
 Returns the native string value of this variant (it throws an exception if the variant is not a string).
 
 ---
 
-### auto getString() const -> [tstring](./bit7z#typedef-tstring)
+### [tstring](./bit7z#typedef-tstring) getString() const
 
 Returns the string value of this variant (it throws an exception if the variant is not a string).
 
 ---
 
-### auto getTimePoint() const -> [time_type](./bit7z#typedef-time_type)
+### [time_type](./bit7z#typedef-time_type) getTimePoint() const
 
 Returns the FILETIME value of this variant converted to std::time_point (it throws an exception if the variant is not a filetime).
 
 ---
 
-### auto getUInt16() const -> uint16_t
+### uint16_t getUInt16() const
 
 Returns the 16-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8 or 16-bit unsigned integer).
 
 ---
 
-### auto getUInt32() const -> uint32_t
+### uint32_t getUInt32() const
 
 Returns the 32-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8, 16 or 32-bit unsigned integer).
 
 ---
 
-### auto getUInt64() const -> uint64_t
+### uint64_t getUInt64() const
 
 Returns the 64-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8, 16, 32 or 64-bit unsigned integer).
 
 ---
 
-### auto getUInt8() const -> uint8_t
+### uint8_t getUInt8() const
 
 Returns the 8-bit unsigned integer value of this variant (it throws an exception if the variant is not an 8-bit unsigned integer).
 
 ---
 
-### auto isBool() const noexcept -> bool
+### bool isBool() const noexcept
 
 Returns a boolean value indicating whether the variant is a boolean value.
 
 ---
 
-### auto isEmpty() const noexcept -> bool
+### bool isEmpty() const noexcept
 
 Returns a boolean value indicating whether the variant is empty.
 
 ---
 
-### auto isFileTime() const noexcept -> bool
+### bool isFileTime() const noexcept
 
 Returns a boolean value indicating whether the variant is a FILETIME structure.
 
 ---
 
-### auto isInt16() const noexcept -> bool
+### bool isInt16() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8 or 16-bit integer.
 
 ---
 
-### auto isInt32() const noexcept -> bool
+### bool isInt32() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8, 16 or 32-bit integer.
 
 ---
 
-### auto isInt64() const noexcept -> bool
+### bool isInt64() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8, 16, 32 or 64-bit integer.
 
 ---
 
-### auto isInt8() const noexcept -> bool
+### bool isInt8() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8-bit integer.
 
 ---
 
-### auto isString() const noexcept -> bool
+### bool isString() const noexcept
 
 Returns a boolean value indicating whether the variant is a string.
 
 ---
 
-### auto isUInt16() const noexcept -> bool
+### bool isUInt16() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8 or 16-bit unsigned integer.
 
 ---
 
-### auto isUInt32() const noexcept -> bool
+### bool isUInt32() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8, 16 or 32-bit unsigned integer.
 
 ---
 
-### auto isUInt64() const noexcept -> bool
+### bool isUInt64() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8, 16, 32 or 64-bit unsigned integer.
 
 ---
 
-### auto isUInt8() const noexcept -> bool
+### bool isUInt8() const noexcept
 
 Returns a boolean value indicating whether the variant is an 8-bit unsigned integer.
 
 ---
 
-### auto operator=( [BitPropVariant](./BitPropVariant)&& other ) noexcept -> [BitPropVariant](./BitPropVariant)&
+### [BitPropVariant](./BitPropVariant) & operator=( [BitPropVariant](./BitPropVariant)&& other ) noexcept
 
 Move assignment operator.
 
@@ -385,7 +385,7 @@ Returns a reference to *this object (with the moved values from other).
 
 ---
 
-### auto operator=( const [BitPropVariant](./BitPropVariant)& other ) -> [BitPropVariant](./BitPropVariant)&
+### [BitPropVariant](./BitPropVariant) & operator=( const [BitPropVariant](./BitPropVariant)& other )
 
 Copy assignment operator.
 
@@ -397,7 +397,7 @@ Returns a reference to *this object (with the copied values from other).
 
 ---
 
-### auto operator=( const T& value ) -> [BitPropVariant](./BitPropVariant)&
+### [BitPropVariant](./BitPropVariant) & operator=( const T& value )
 
 Assignment operator.
 
@@ -412,13 +412,13 @@ Returns a reference to *this object having the value as new variant value
 
 ---
 
-### auto toString() const -> [tstring](./bit7z#typedef-tstring)
+### [tstring](./bit7z#typedef-tstring) toString() const
 
 Returns the value of this variant converted from any supported type to [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string).
 
 ---
 
-### auto type() const -> [BitPropVariantType](./bit7z#enum-class-BitPropVariantType)
+### [BitPropVariantType](./bit7z#enum-class-BitPropVariantType) type() const
 
 Returns the BitPropVariantType of this variant.
 

@@ -20,26 +20,27 @@ _inherits from **[BitCompressor](./BitCompressor)< const [tstring](./bit7z#typed
 | void | [compress](#void-compress-const-stdvector-tstring--inpaths-const-tstring-outfile--const)( const std::vector< tstring >& inPaths, const tstring& outFile ) const |
 | void | [compress](#void-compress-const-stdvector-tstring--inpaths-stdostream-outstream--const)( const std::vector< tstring >& inPaths, std::ostream& outStream ) const |
 | void | [compressDirectory](#void-compressdirectory-const-tstring-indir-const-tstring-outfile--const)( const tstring& inDir, const tstring& outFile ) const |
+| void | [compressDirectoryContents](#void-compressdirectorycontents-const-tstring-indir-const-tstring-outfile-bool-recursive--true-const-tstring-filter----const)( const tstring& inDir, const tstring& outFile, bool recursive = true, const tstring& filter = "*" ) const |
 | void | [compressFile](#void-compressfile-const-tstring-infile-const-tstring-outfile-const-tstring-inputname----const)( const tstring& inFile, const tstring& outFile, const tstring& inputName = {} ) const |
 | void | [compressFile](#void-compressfile-const-tstring-infile-ostream-outstream-const-tstring-inputname----const)( const tstring& inFile, ostream& outStream, const tstring& inputName = {} ) const |
 | void | [compressFile](#void-compressfile-const-tstring-infile-vector-byte_t--outbuffer-const-tstring-inputname----const)( const tstring& inFile, vector< byte_t >& outBuffer, const tstring& inputName = {} ) const |
 | void | [compressFiles](#void-compressfiles-const-stdvector-tstring--infiles-const-tstring-outfile--const)( const std::vector< tstring >& inFiles, const tstring& outFile ) const |
 | void | [compressFiles](#void-compressfiles-const-tstring-indir-const-tstring-outfile-bool-recursive--true-const-tstring-filter----const)( const tstring& inDir, const tstring& outFile, bool recursive = true, const tstring& filter = "*" ) const |
-| const BitInOutFormat & | [compressionFormat](#auto-compressionformat-const-noexcept---const-bitinoutformat)() const noexcept |
-| BitCompressionLevel | [compressionLevel](#auto-compressionlevel-const-noexcept---bitcompressionlevel)() const noexcept |
-| BitCompressionMethod | [compressionMethod](#auto-compressionmethod-const-noexcept---bitcompressionmethod)() const noexcept |
-| bool | [cryptHeaders](#auto-cryptheaders-const-noexcept---bool)() const noexcept |
-| uint32_t | [dictionarySize](#auto-dictionarysize-const-noexcept---uint32_t)() const noexcept |
-| FileCallback | [fileCallback](#auto-filecallback-const---filecallback)() const |
-| const BitInFormat &override | [format](#virtual-auto-format-const-noexcept---const-bitinformatoverride)() const noexcept |
-| bool | [isPasswordDefined](#auto-ispassworddefined-const-noexcept---bool)() const noexcept |
-| const Bit7zLibrary & | [library](#auto-library-const-noexcept---const-bit7zlibrary)() const noexcept |
-| OverwriteMode | [overwriteMode](#auto-overwritemode-const---overwritemode)() const |
-| tstring | [password](#auto-password-const---tstring)() const |
-| PasswordCallback | [passwordCallback](#auto-passwordcallback-const---passwordcallback)() const |
-| ProgressCallback | [progressCallback](#auto-progresscallback-const---progresscallback)() const |
-| RatioCallback | [ratioCallback](#auto-ratiocallback-const---ratiocallback)() const |
-| bool | [retainDirectories](#auto-retaindirectories-const-noexcept---bool)() const noexcept |
+| const BitInOutFormat & | [compressionFormat](#const-bitinoutformat--compressionformat-const-noexcept)() const noexcept |
+| BitCompressionLevel | [compressionLevel](#bitcompressionlevel-compressionlevel-const-noexcept)() const noexcept |
+| BitCompressionMethod | [compressionMethod](#bitcompressionmethod-compressionmethod-const-noexcept)() const noexcept |
+| bool | [cryptHeaders](#bool-cryptheaders-const-noexcept)() const noexcept |
+| uint32_t | [dictionarySize](#uint32_t-dictionarysize-const-noexcept)() const noexcept |
+| FileCallback | [fileCallback](#filecallback-filecallback-const)() const |
+| const BitInFormat &override | [format](#virtual-const-bitinformat-override-format-const-noexcept)() const noexcept |
+| bool | [isPasswordDefined](#bool-ispassworddefined-const-noexcept)() const noexcept |
+| const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const-noexcept)() const noexcept |
+| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const)() const |
+| tstring | [password](#tstring-password-const)() const |
+| PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
+| ProgressCallback | [progressCallback](#progresscallback-progresscallback-const)() const |
+| RatioCallback | [ratioCallback](#ratiocallback-ratiocallback-const)() const |
+| bool | [retainDirectories](#bool-retaindirectories-const-noexcept)() const noexcept |
 | void | [setCompressionLevel](#void-setcompressionlevel-bitcompressionlevel-level--noexcept)( BitCompressionLevel level ) noexcept |
 | void | [setCompressionMethod](#void-setcompressionmethod-bitcompressionmethod-method-)( BitCompressionMethod method ) |
 | void | [setDictionarySize](#void-setdictionarysize-uint32_t-dictionarysize-)( uint32_t dictionarySize ) |
@@ -61,13 +62,13 @@ _inherits from **[BitCompressor](./BitCompressor)< const [tstring](./bit7z#typed
 | void | [setUpdateMode](#virtual-void-setupdatemode-updatemode-mode-)( UpdateMode mode ) |
 | void | [setVolumeSize](#void-setvolumesize-uint64_t-volumesize--noexcept)( uint64_t volumeSize ) noexcept |
 | void | [setWordSize](#void-setwordsize-uint32_t-wordsize-)( uint32_t wordSize ) |
-| bool | [solidMode](#auto-solidmode-const-noexcept---bool)() const noexcept |
-| bool | [storeSymbolicLinks](#auto-storesymboliclinks-const-noexcept---bool)() const noexcept |
-| uint32_t | [threadsCount](#auto-threadscount-const-noexcept---uint32_t)() const noexcept |
-| TotalCallback | [totalCallback](#auto-totalcallback-const---totalcallback)() const |
-| UpdateMode | [updateMode](#auto-updatemode-const-noexcept---updatemode)() const noexcept |
-| uint64_t | [volumeSize](#auto-volumesize-const-noexcept---uint64_t)() const noexcept |
-| uint32_t | [wordSize](#auto-wordsize-const-noexcept---uint32_t)() const noexcept |
+| bool | [solidMode](#bool-solidmode-const-noexcept)() const noexcept |
+| bool | [storeSymbolicLinks](#bool-storesymboliclinks-const-noexcept)() const noexcept |
+| uint32_t | [threadsCount](#uint32_t-threadscount-const-noexcept)() const noexcept |
+| TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
+| UpdateMode | [updateMode](#updatemode-updatemode-const-noexcept)() const noexcept |
+| uint64_t | [volumeSize](#uint64_t-volumesize-const-noexcept)() const noexcept |
+| uint32_t | [wordSize](#uint32_t-wordsize-const-noexcept)() const noexcept |
 
 ## Member Function Documentation
 
@@ -155,6 +156,22 @@ _Parameters_:
 
 ---
 
+### void compressDirectoryContents( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& outFile, bool recursive = true, const [tstring](./bit7z#typedef-tstring)& filter = "*" ) const
+
+Compresses the contents of a directory.
+
+> [!NOTE]
+> Unlike compressFiles, this method includes also the metadata of the sub-folders.
+
+_Parameters_:
+
+- **inDir**: the path (relative or absolute) to the input directory.
+- **outFile**: the path (relative or absolute) to the output archive file.
+- **recursive**: (optional) if true, it searches the contents inside the sub-folders of inDir.
+- **filter**: (optional) the filter to use when searching the contents inside inDir.
+
+---
+
 ### void compressFile( const [tstring](./bit7z#typedef-tstring)& inFile, const [tstring](./bit7z#typedef-tstring)& outFile, const [tstring](./bit7z#typedef-tstring)& inputName = {} ) const
 
 Compresses a single file.
@@ -218,91 +235,91 @@ _Parameters_:
 
 ---
 
-### auto compressionFormat() const noexcept -> const [BitInOutFormat](./BitInOutFormat)&
+### const [BitInOutFormat](./BitInOutFormat) & compressionFormat() const noexcept
 
 Returns the format used for creating/updating an archive.
 
 ---
 
-### auto compressionLevel() const noexcept -> [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel)
+### [BitCompressionLevel](./bit7z#enum-class-BitCompressionLevel) compressionLevel() const noexcept
 
 Returns the compression level used for creating/updating an archive.
 
 ---
 
-### auto compressionMethod() const noexcept -> [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod)
+### [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) compressionMethod() const noexcept
 
 Returns the compression method used for creating/updating an archive.
 
 ---
 
-### auto cryptHeaders() const noexcept -> bool
+### bool cryptHeaders() const noexcept
 
 Returns whether the creator crypts also the headers of archives or not.
 
 ---
 
-### auto dictionarySize() const noexcept -> uint32_t
+### uint32_t dictionarySize() const noexcept
 
 Returns the dictionary size used for creating/updating an archive.
 
 ---
 
-### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
+### [FileCallback](./bit7z#typedef-FileCallback) fileCallback() const
 
 Returns the current file callback.
 
 ---
 
-### [virtual] auto format() const noexcept -> const [BitInFormat](./BitInFormat)&override
+### [virtual] const [BitInFormat](./BitInFormat) &override format() const noexcept
 
 Returns the format used for creating/updating an archive.
 
 ---
 
-### auto isPasswordDefined() const noexcept -> bool
+### bool isPasswordDefined() const noexcept
 
 Returns a boolean value indicating whether a password is defined or not.
 
 ---
 
-### auto library() const noexcept -> const [Bit7zLibrary](./Bit7zLibrary)&
+### const [Bit7zLibrary](./Bit7zLibrary) & library() const noexcept
 
 Returns the Bit7zLibrary object used by the handler.
 
 ---
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
+### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const
 
 Returns the current OverwriteMode.
 
 ---
 
-### auto password() const -> [tstring](./bit7z#typedef-tstring)
+### [tstring](./bit7z#typedef-tstring) password() const
 
 Returns the password used to open, extract, or encrypt the archive.
 
 ---
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
+### [PasswordCallback](./bit7z#typedef-PasswordCallback) passwordCallback() const
 
 Returns the current password callback.
 
 ---
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
+### [ProgressCallback](./bit7z#typedef-ProgressCallback) progressCallback() const
 
 Returns the current progress callback.
 
 ---
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
+### [RatioCallback](./bit7z#typedef-RatioCallback) ratioCallback() const
 
 Returns the current ratio callback.
 
 ---
 
-### auto retainDirectories() const noexcept -> bool
+### bool retainDirectories() const noexcept
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.
 
@@ -559,43 +576,43 @@ _Parameters_:
 
 ---
 
-### auto solidMode() const noexcept -> bool
+### bool solidMode() const noexcept
 
 Returns whether the archive creator uses solid compression or not.
 
 ---
 
-### auto storeSymbolicLinks() const noexcept -> bool
+### bool storeSymbolicLinks() const noexcept
 
 Returns whether the archive creator stores symbolic links as links in the output archive.
 
 ---
 
-### auto threadsCount() const noexcept -> uint32_t
+### uint32_t threadsCount() const noexcept
 
 Returns the number of threads used when creating/updating an archive (a 0 value means that it will use the 7-zip default value).
 
 ---
 
-### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
+### [TotalCallback](./bit7z#typedef-TotalCallback) totalCallback() const
 
 Returns the current total callback.
 
 ---
 
-### auto updateMode() const noexcept -> [UpdateMode](./bit7z#enum-class-UpdateMode)
+### [UpdateMode](./bit7z#enum-class-UpdateMode) updateMode() const noexcept
 
 Returns the update mode used when updating existing archives.
 
 ---
 
-### auto volumeSize() const noexcept -> uint64_t
+### uint64_t volumeSize() const noexcept
 
 Returns the volume size (in bytes) used when creating multi-volume archives (a 0 value means that all files are going in a single archive).
 
 ---
 
-### auto wordSize() const noexcept -> uint32_t
+### uint32_t wordSize() const noexcept
 
 Returns the word size used for creating/updating an archive.
 

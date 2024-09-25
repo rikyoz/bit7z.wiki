@@ -10,40 +10,40 @@ The [BitItemsVector](./BitItemsVector) class represents a vector of generic inpu
 
 | Return type | Name     |
 |------------:|----------|
-| GenericInputItemVector::const_iterator | [begin](#auto-begin-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
-| GenericInputItemVector::const_iterator | [cbegin](#auto-cbegin-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
-| GenericInputItemVector::const_iterator | [cend](#auto-cend-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
-| GenericInputItemVector::const_iterator | [end](#auto-end-const-noexcept---genericinputitemvectorconst_iterator)() const noexcept |
+| GenericInputItemVector::const_iterator | [begin](#genericinputitemvectorconst_iterator-begin-const-noexcept)() const noexcept |
+| GenericInputItemVector::const_iterator | [cbegin](#genericinputitemvectorconst_iterator-cbegin-const-noexcept)() const noexcept |
+| GenericInputItemVector::const_iterator | [cend](#genericinputitemvectorconst_iterator-cend-const-noexcept)() const noexcept |
+| GenericInputItemVector::const_iterator | [end](#genericinputitemvectorconst_iterator-end-const-noexcept)() const noexcept |
 | void | [indexBuffer](#void-indexbuffer-const-stdvector-byte_t--inbuffer-const-tstring-name-)( const std::vector< byte_t >& inBuffer, const tstring& name ) |
 | void | [indexDirectory](#void-indexdirectory-const-fspath-indir-const-tstring-filter---filterpolicy-policy--filterpolicyinclude-indexingoptions-options---)( const fs::path& inDir, const tstring& filter = {}, FilterPolicy policy = FilterPolicy::Include, IndexingOptions options = {} ) |
 | void | [indexFile](#void-indexfile-const-tstring-infile-const-tstring-name---bool-followsymlinks--true-)( const tstring& inFile, const tstring& name = {}, bool followSymlinks = true ) |
 | void | [indexPaths](#void-indexpaths-const-stdvector-tstring--inpaths-indexingoptions-options---)( const std::vector< tstring >& inPaths, IndexingOptions options = {} ) |
 | void | [indexPathsMap](#void-indexpathsmap-const-stdmap-tstring-tstring--inpaths-indexingoptions-options---)( const std::map< tstring, tstring >& inPaths, IndexingOptions options = {} ) |
 | void | [indexStream](#void-indexstream-stdistream-instream-const-tstring-name-)( std::istream& inStream, const tstring& name ) |
-| const GenericInputItem & | [operator[]](#auto-operator-genericinputitemvectorsize_type-index--const---const-genericinputitem)( GenericInputItemVector::size_type index ) const |
-| std::size_t | [size](#auto-size-const---stdsize_t)() const |
+| const GenericInputItem & | [operator[]](#const-genericinputitem--operator-genericinputitemvectorsize_type-index--const)( GenericInputItemVector::size_type index ) const |
+| [std::size_t](https://en.cppreference.com/w/cpp/types/size_t) | [size](#stdsize_t-size-const)() const |
 
 ## Member Function Documentation
 
-### auto begin() const noexcept -> [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator
+### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator begin() const noexcept
 
 Returns an iterator to the first element of the vector; if the vector is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### auto cbegin() const noexcept -> [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator
+### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator cbegin() const noexcept
 
 Returns an iterator to the first element of the vector; if the vector is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### auto cend() const noexcept -> [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator
+### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator cend() const noexcept
 
 Returns an iterator to the element following the last element of the vector; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
 ---
 
-### auto end() const noexcept -> [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator
+### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator end() const noexcept
 
 Returns an iterator to the element following the last element of the vector; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
@@ -124,7 +124,7 @@ _Parameters_:
 
 ---
 
-### auto operator[]( [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::size_type index ) const -> const GenericInputItem&
+### const GenericInputItem & operator[]( [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::size_type index ) const
 
 _Parameters_:
 
@@ -134,7 +134,7 @@ Returns a constant reference to the GenericInputItem at the given index.
 
 ---
 
-### auto size() const -> [std::size_t](https://en.cppreference.com/w/cpp/types/size_t)
+### [std::size_t](https://en.cppreference.com/w/cpp/types/size_t) size() const
 
 Returns the size of the items vector.
 

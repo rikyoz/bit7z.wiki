@@ -16,6 +16,8 @@ The [BitOutputArchive](./BitOutputArchive) class, given a creator object, allows
 |  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-stdistream-instream-)( const BitAbstractArchiveCreator& creator, std::istream& inStream ) |
 |  | [~BitOutputArchive](#virtual-bitoutputarchive--default)() = default |
 | void | [addDirectory](#void-adddirectory-const-tstring-indir-)( const tstring& inDir ) |
+| void | [addDirectoryContents](#void-adddirectorycontents-const-tstring-indir-const-tstring-filter-bool-recursive-)( const tstring& inDir, const tstring& filter, bool recursive ) |
+| void | [addDirectoryContents](#void-adddirectorycontents-const-tstring-indir-const-tstring-filter---filterpolicy-policy--filterpolicyinclude-bool-recursive--true-)( const tstring& inDir, const tstring& filter = "*", FilterPolicy policy = FilterPolicy::Include, bool recursive = true ) |
 | void | [addFile](#void-addfile-const-stdvector-byte_t--inbuffer-const-tstring-name-)( const std::vector< byte_t >& inBuffer, const tstring& name ) |
 | void | [addFile](#void-addfile-const-tstring-infile-const-tstring-name---)( const tstring& inFile, const tstring& name = {} ) |
 | void | [addFile](#void-addfile-stdistream-instream-const-tstring-name-)( std::istream& inStream, const tstring& name ) |
@@ -27,9 +29,9 @@ The [BitOutputArchive](./BitOutputArchive) class, given a creator object, allows
 | void | [compressTo](#void-compressto-const-tstring-outfile-)( const tstring& outFile ) |
 | void | [compressTo](#void-compressto-stdostream-outstream-)( std::ostream& outStream ) |
 | void | [compressTo](#void-compressto-stdvector-byte_t--outbuffer-)( std::vector< byte_t >& outBuffer ) |
-| const BitAbstractArchiveCreator & | [creator](#auto-creator-const-noexcept---const-bitabstractarchivecreator)() const noexcept |
-| const BitAbstractArchiveHandler & | [handler](#auto-handler-const-noexcept---const-bitabstractarchivehandler)() const noexcept |
-| uint32_t | [itemsCount](#auto-itemscount-const---uint32_t)() const |
+| const BitAbstractArchiveCreator & | [creator](#const-bitabstractarchivecreator--creator-const-noexcept)() const noexcept |
+| const BitAbstractArchiveHandler & | [handler](#const-bitabstractarchivehandler--handler-const-noexcept)() const noexcept |
+| uint32_t | [itemsCount](#uint32_t-itemscount-const)() const |
 
 ## Member Function Documentation
 
@@ -86,11 +88,38 @@ Default destructor.
 
 ### void addDirectory( const [tstring](./bit7z#typedef-tstring)& inDir )
 
-Adds all the items inside the given directory path.
+Adds the given directory path and all its content.
 
 _Parameters_:
 
-- **inDir**: the directory where to search for items to be added to the output archive.
+- **inDir**: the path of the directory to be added to the archive.
+
+---
+
+### void addDirectoryContents( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter, bool recursive )
+
+Adds the contents of the given directory path.
+This function iterates through the specified directory and adds its contents based on the provided wildcard filter. Optionally, the operation can be recursive, meaning it will include subdirectories and their contents.
+
+_Parameters_:
+
+- **inDir**: the directory where to search for files to be added to the output archive.
+- **filter**: the wildcard filter to be used for searching the files.
+- **recursive**: recursively search the files in the given directory and all of its subdirectories.
+
+---
+
+### void addDirectoryContents( const [tstring](./bit7z#typedef-tstring)& inDir, const [tstring](./bit7z#typedef-tstring)& filter = "*", [FilterPolicy](./bit7z#enum-class-FilterPolicy) policy = [FilterPolicy](./bit7z#enum-class-FilterPolicy)::Include, bool recursive = true )
+
+Adds the contents of the given directory path.
+This function iterates through the specified directory and adds its contents based on the provided wildcard filter and policy. Optionally, the operation can be recursive, meaning it will include subdirectories and their contents.
+
+_Parameters_:
+
+- **inDir**: the directory where to search for files to be added to the output archive.
+- **filter**: (optional) the wildcard filter to be used for searching the files.
+- **recursive**: (optional) recursively search the files in the given directory and all of its subdirectories.
+- **policy**: (optional) the filtering policy to be applied to the matched items.
 
 ---
 
@@ -221,19 +250,19 @@ _Parameters_:
 
 ---
 
-### auto creator() const noexcept -> const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)&
+### const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) & creator() const noexcept
 
 Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.
 
 ---
 
-### auto handler() const noexcept -> const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)&
+### const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) & handler() const noexcept
 
 Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.
 
 ---
 
-### auto itemsCount() const -> uint32_t
+### uint32_t itemsCount() const
 
 Returns the total number of items added to the output archive object.
 

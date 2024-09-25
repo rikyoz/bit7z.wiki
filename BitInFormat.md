@@ -13,9 +13,9 @@ The [BitInFormat](./BitInFormat) class specifies an extractable archive format.
 | Return type | Name     |
 |------------:|----------|
 | constexpr | [BitInFormat](#constexpr-bitinformat-unsigned-char-value--noexcept)( unsigned char value ) noexcept |
-| bool | [operator!=](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
-| bool | [operator==](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
-| unsigned char | [value](#auto-value-const-noexcept---unsigned-char)() const noexcept |
+| bool | [operator!=](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
+| bool | [operator==](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
+| unsigned char | [value](#unsigned-char-value-const-noexcept)() const noexcept |
 
 ## Member Function Documentation
 
@@ -29,7 +29,7 @@ _Parameters_:
 
 ---
 
-### auto operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
+### bool operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept
 
 _Parameters_:
 
@@ -39,7 +39,7 @@ Returns a boolean value indicating whether this format is different from the "ot
 
 ---
 
-### auto operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
+### bool operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept
 
 _Parameters_:
 
@@ -49,7 +49,7 @@ Returns a boolean value indicating whether this format is equal to the "other" o
 
 ---
 
-### auto value() const noexcept -> unsigned char
+### unsigned char value() const noexcept
 
 Returns the value of the format in the 7z SDK.
 

@@ -15,13 +15,13 @@ _inherits from **[BitInFormat](./BitInFormat)**_.
 | Return type | Name     |
 |------------:|----------|
 | constexpr | [BitInOutFormat](#constexpr-bitinoutformat-unsigned-char-value-const-tchar-ext-bitcompressionmethod-defaultmethod-formatfeatures-features--noexcept)( unsigned char value, const tchar* ext, BitCompressionMethod defaultMethod, FormatFeatures features ) noexcept |
-| BitCompressionMethod | [defaultMethod](#auto-defaultmethod-const-noexcept---bitcompressionmethod)() const noexcept |
-| const tchar * | [extension](#auto-extension-const-noexcept---const-tchar)() const noexcept |
-| FormatFeatures | [features](#auto-features-const-noexcept---formatfeatures)() const noexcept |
-| bool | [hasFeature](#auto-hasfeature-formatfeatures-feature--const-noexcept---bool)( FormatFeatures feature ) const noexcept |
-| bool | [operator!=](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
-| bool | [operator==](#auto-operator-bitinformat-const-other--const-noexcept---bool)( BitInFormat const& other ) const noexcept |
-| unsigned char | [value](#auto-value-const-noexcept---unsigned-char)() const noexcept |
+| BitCompressionMethod | [defaultMethod](#bitcompressionmethod-defaultmethod-const-noexcept)() const noexcept |
+| const tchar * | [extension](#const-tchar--extension-const-noexcept)() const noexcept |
+| FormatFeatures | [features](#formatfeatures-features-const-noexcept)() const noexcept |
+| bool | [hasFeature](#bool-hasfeature-formatfeatures-feature--const-noexcept)( FormatFeatures feature ) const noexcept |
+| bool | [operator!=](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
+| bool | [operator==](#bool-operator-bitinformat-const-other--const-noexcept)( BitInFormat const& other ) const noexcept |
+| unsigned char | [value](#unsigned-char-value-const-noexcept)() const noexcept |
 
 ## Member Function Documentation
 
@@ -38,25 +38,25 @@ _Parameters_:
 
 ---
 
-### auto defaultMethod() const noexcept -> [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod)
+### [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) defaultMethod() const noexcept
 
 Returns the default method used for compressing the archive format.
 
 ---
 
-### auto extension() const noexcept -> const [tchar](./bit7z#typedef-tchar)*
+### const [tchar](./bit7z#typedef-tchar) * extension() const noexcept
 
 Returns the default file extension of the archive format.
 
 ---
 
-### auto features() const noexcept -> [FormatFeatures](./bit7z#enum-class-FormatFeatures)
+### [FormatFeatures](./bit7z#enum-class-FormatFeatures) features() const noexcept
 
 Returns the bitset of the features supported by the format.
 
 ---
 
-### auto hasFeature( [FormatFeatures](./bit7z#enum-class-FormatFeatures) feature ) const noexcept -> bool
+### bool hasFeature( [FormatFeatures](./bit7z#enum-class-FormatFeatures) feature ) const noexcept
 
 Checks if the format has a specific feature (see FormatFeatures enum).
 
@@ -68,7 +68,7 @@ Returns a boolean value indicating whether the format has the given feature.
 
 ---
 
-### auto operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
+### bool operator!=( [BitInFormat](./BitInFormat) const& other ) const noexcept
 
 _Parameters_:
 
@@ -78,7 +78,7 @@ Returns a boolean value indicating whether this format is different from the "ot
 
 ---
 
-### auto operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept -> bool
+### bool operator==( [BitInFormat](./BitInFormat) const& other ) const noexcept
 
 _Parameters_:
 
@@ -88,7 +88,7 @@ Returns a boolean value indicating whether this format is equal to the "other" o
 
 ---
 
-### auto value() const noexcept -> unsigned char
+### unsigned char value() const noexcept
 
 Returns the value of the format in the 7z SDK.
 

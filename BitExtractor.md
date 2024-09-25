@@ -22,22 +22,22 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**_.
 | void | [extract](#void-extract-input-inarchive-stdmap-tstring-vector-byte_t---outmap--const)( Input inArchive, std::map< tstring, vector< byte_t > >& outMap ) const |
 | void | [extract](#void-extract-input-inarchive-stdostream-outstream-uint32_t-index--0--const)( Input inArchive, std::ostream& outStream, uint32_t index = 0 ) const |
 | void | [extract](#void-extract-input-inarchive-vector-byte_t--outbuffer-uint32_t-index--0--const)( Input inArchive, vector< byte_t >& outBuffer, uint32_t index = 0 ) const |
-| const BitInFormat & | [extractionFormat](#auto-extractionformat-const-noexcept---const-bitinformat)() const noexcept |
+| const BitInFormat & | [extractionFormat](#const-bitinformat--extractionformat-const-noexcept)() const noexcept |
 | void | [extractItems](#void-extractitems-input-inarchive-const-stdvector-uint32_t--indices-const-tstring-outdir----const)( Input inArchive, const std::vector< uint32_t >& indices, const tstring& outDir = {} ) const |
 | void | [extractMatching](#void-extractmatching-input-inarchive-const-tstring-itemfilter-const-tstring-outdir---filterpolicy-policy--filterpolicyinclude--const)( Input inArchive, const tstring& itemFilter, const tstring& outDir = {}, FilterPolicy policy = FilterPolicy::Include ) const |
 | void | [extractMatching](#void-extractmatching-input-inarchive-const-tstring-itemfilter-vector-byte_t--outbuffer-filterpolicy-policy--filterpolicyinclude--const)( Input inArchive, const tstring& itemFilter, vector< byte_t >& outBuffer, FilterPolicy policy = FilterPolicy::Include ) const |
 | void | [extractMatchingRegex](#void-extractmatchingregex-input-inarchive-const-tstring-regex-const-tstring-outdir---filterpolicy-policy--filterpolicyinclude--const)( Input inArchive, const tstring& regex, const tstring& outDir = {}, FilterPolicy policy = FilterPolicy::Include ) const |
 | void | [extractMatchingRegex](#void-extractmatchingregex-input-inarchive-const-tstring-regex-vector-byte_t--outbuffer-filterpolicy-policy--filterpolicyinclude--const)( Input inArchive, const tstring& regex, vector< byte_t >& outBuffer, FilterPolicy policy = FilterPolicy::Include ) const |
-| FileCallback | [fileCallback](#auto-filecallback-const---filecallback)() const |
-| const BitInFormat &override | [format](#virtual-auto-format-const-noexcept---const-bitinformatoverride)() const noexcept |
-| bool | [isPasswordDefined](#auto-ispassworddefined-const-noexcept---bool)() const noexcept |
-| const Bit7zLibrary & | [library](#auto-library-const-noexcept---const-bit7zlibrary)() const noexcept |
-| OverwriteMode | [overwriteMode](#auto-overwritemode-const---overwritemode)() const |
-| tstring | [password](#auto-password-const---tstring)() const |
-| PasswordCallback | [passwordCallback](#auto-passwordcallback-const---passwordcallback)() const |
-| ProgressCallback | [progressCallback](#auto-progresscallback-const---progresscallback)() const |
-| RatioCallback | [ratioCallback](#auto-ratiocallback-const---ratiocallback)() const |
-| bool | [retainDirectories](#auto-retaindirectories-const-noexcept---bool)() const noexcept |
+| FileCallback | [fileCallback](#filecallback-filecallback-const)() const |
+| const BitInFormat &override | [format](#virtual-const-bitinformat-override-format-const-noexcept)() const noexcept |
+| bool | [isPasswordDefined](#bool-ispassworddefined-const-noexcept)() const noexcept |
+| const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const-noexcept)() const noexcept |
+| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const)() const |
+| tstring | [password](#tstring-password-const)() const |
+| PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
+| ProgressCallback | [progressCallback](#progresscallback-progresscallback-const)() const |
+| RatioCallback | [ratioCallback](#ratiocallback-ratiocallback-const)() const |
+| bool | [retainDirectories](#bool-retaindirectories-const-noexcept)() const noexcept |
 | void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback& callback ) |
 | void | [setOverwriteMode](#void-setoverwritemode-overwritemode-mode-)( OverwriteMode mode ) |
 | void | [setPassword](#virtual-void-setpassword-const-tstring-password-)( const tstring& password ) |
@@ -47,7 +47,7 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**_.
 | void | [setRetainDirectories](#void-setretaindirectories-bool-retain--noexcept)( bool retain ) noexcept |
 | void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback& callback ) |
 | void | [test](#void-test-input-inarchive--const)( Input inArchive ) const |
-| TotalCallback | [totalCallback](#auto-totalcallback-const---totalcallback)() const |
+| TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
 
 ## Member Function Documentation
 
@@ -122,7 +122,7 @@ _Parameters_:
 
 ---
 
-### auto extractionFormat() const noexcept -> const [BitInFormat](./BitInFormat)&
+### const [BitInFormat](./BitInFormat) & extractionFormat() const noexcept
 
 Returns the archive format used by the archive opener.
 
@@ -198,61 +198,61 @@ _Parameters_:
 
 ---
 
-### auto fileCallback() const -> [FileCallback](./bit7z#typedef-FileCallback)
+### [FileCallback](./bit7z#typedef-FileCallback) fileCallback() const
 
 Returns the current file callback.
 
 ---
 
-### [virtual] auto format() const noexcept -> const [BitInFormat](./BitInFormat)&override
+### [virtual] const [BitInFormat](./BitInFormat) &override format() const noexcept
 
 Returns the archive format used by the archive opener.
 
 ---
 
-### auto isPasswordDefined() const noexcept -> bool
+### bool isPasswordDefined() const noexcept
 
 Returns a boolean value indicating whether a password is defined or not.
 
 ---
 
-### auto library() const noexcept -> const [Bit7zLibrary](./Bit7zLibrary)&
+### const [Bit7zLibrary](./Bit7zLibrary) & library() const noexcept
 
 Returns the Bit7zLibrary object used by the handler.
 
 ---
 
-### auto overwriteMode() const -> [OverwriteMode](./bit7z#enum-class-OverwriteMode)
+### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const
 
 Returns the current OverwriteMode.
 
 ---
 
-### auto password() const -> [tstring](./bit7z#typedef-tstring)
+### [tstring](./bit7z#typedef-tstring) password() const
 
 Returns the password used to open, extract, or encrypt the archive.
 
 ---
 
-### auto passwordCallback() const -> [PasswordCallback](./bit7z#typedef-PasswordCallback)
+### [PasswordCallback](./bit7z#typedef-PasswordCallback) passwordCallback() const
 
 Returns the current password callback.
 
 ---
 
-### auto progressCallback() const -> [ProgressCallback](./bit7z#typedef-ProgressCallback)
+### [ProgressCallback](./bit7z#typedef-ProgressCallback) progressCallback() const
 
 Returns the current progress callback.
 
 ---
 
-### auto ratioCallback() const -> [RatioCallback](./bit7z#typedef-RatioCallback)
+### [RatioCallback](./bit7z#typedef-RatioCallback) ratioCallback() const
 
 Returns the current ratio callback.
 
 ---
 
-### auto retainDirectories() const noexcept -> bool
+### bool retainDirectories() const noexcept
 
 Returns a boolean value indicating whether the directory structure must be preserved while extracting or compressing the archive.
 
@@ -365,7 +365,7 @@ _Parameters_:
 
 ---
 
-### auto totalCallback() const -> [TotalCallback](./bit7z#typedef-TotalCallback)
+### [TotalCallback](./bit7z#typedef-TotalCallback) totalCallback() const
 
 Returns the current total callback.
 

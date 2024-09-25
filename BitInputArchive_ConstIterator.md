@@ -10,16 +10,16 @@ An iterator for the elements contained in an archive.
 
 | Return type | Name     |
 |------------:|----------|
-| bool | [operator!=](#auto-operator-const-constiterator-other--const-noexcept---bool)( const ConstIterator& other ) const noexcept |
-| reference | [operator*](#auto-operator-const-noexcept---reference)() const noexcept |
-| ConstIterator & | [operator++](#auto-operator-noexcept---constiterator)() noexcept |
-| ConstIterator | [operator++](#auto-operator-int--noexcept---constiterator)( int ) noexcept |
-| pointer | [operator->](#auto-operator--const-noexcept---pointer)() const noexcept |
-| bool | [operator==](#auto-operator-const-constiterator-other--const-noexcept---bool)( const ConstIterator& other ) const noexcept |
+| bool | [operator!=](#bool-operator-const-constiterator-other--const-noexcept)( const ConstIterator& other ) const noexcept |
+| reference | [operator*](#reference-operator-const-noexcept)() const noexcept |
+| ConstIterator & | [operator++](#constiterator--operator-noexcept)() noexcept |
+| ConstIterator | [operator++](#constiterator-operator-int--noexcept)( int ) noexcept |
+| pointer | [operator->](#pointer-operator--const-noexcept)() const noexcept |
+| bool | [operator==](#bool-operator-const-constiterator-other--const-noexcept)( const ConstIterator& other ) const noexcept |
 
 ## Member Function Documentation
 
-### auto operator!=( const ConstIterator& other ) const noexcept -> bool
+### bool operator!=( const ConstIterator& other ) const noexcept
 
 Compares the iterator with another iterator.
 
@@ -31,7 +31,7 @@ Returns whether the two iterators point to the different elements in the archive
 
 ---
 
-### auto operator*() const noexcept -> reference
+### reference operator*() const noexcept
 
 Accesses the pointed-to element in the archive.
 
@@ -39,7 +39,7 @@ Returns a reference to the pointed-to element in the archive.
 
 ---
 
-### auto operator++() noexcept -> ConstIterator&
+### ConstIterator & operator++() noexcept
 
 Advances the iterator to the next element in the archive.
 
@@ -47,7 +47,7 @@ Returns the iterator pointing to the next element in the archive.
 
 ---
 
-### auto operator++( int ) noexcept -> ConstIterator
+### ConstIterator operator++( int ) noexcept
 
 Advances the iterator to the next element in the archive.
 
@@ -55,7 +55,7 @@ Returns the iterator before the advancement.
 
 ---
 
-### auto operator->() const noexcept -> pointer
+### pointer operator->() const noexcept
 
 Accesses the pointed-to element in the archive.
 
@@ -63,7 +63,7 @@ Returns a pointer to the pointed-to element in the archive.
 
 ---
 
-### auto operator==( const ConstIterator& other ) const noexcept -> bool
+### bool operator==( const ConstIterator& other ) const noexcept
 
 Compares the iterator with another iterator.
 
