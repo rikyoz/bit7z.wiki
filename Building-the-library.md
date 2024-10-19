@@ -1,17 +1,20 @@
 ## 🧰 Requirements
 
-+ **Operating System:** Windows, Linux, macOS[^1].
-+ **Compiler:** MSVC 2015 or later[^2], MinGW v6.4 or later, GCC v4.9 or later, Clang 3.5 or later.
++ **Operating System:** Windows, Linux, macOS.
++ **Compiler:** MSVC 2015 or later, MinGW v6.4 or later, GCC v4.9 or later, Clang 3.5 or later.
 + **Build Automation:** CMake v3.11 or later
-+ **Third-party libraries:** 7-zip's source code (any version, e.g. v23.01) [^3]
++ **Third-party libraries:** 7-zip's source code (any version, e.g. v23.01)
 
-[^1]: On Windows, you should link your program _also_ with _oleaut32_ (e.g., `-lbit7z -loleaut32`).<br/> On Linux and macOS, you should link your program _also_ with _dl_ (e.g., `-lbit7z -ldl`).<br/> If you are using the library via CMake, these dependencies will be linked automatically to your project.
+### Notes:
 
-[^2]: MSVC 2010 was supported until v2.x, MSVC 2012/2013 until v3.x.
-
-[^3]: Since the stable v4, the source code of 7-zip is automatically downloaded when configuring/using the bit7z project via CMake; you can specify the version of 7-zip to be used for compiling bit7z by passing the option `BIT7Z_7ZIP_VERSION` to CMake (e.g., `-DBIT7Z_7ZIP_VERSION="22.01"`). Alternatively, you can manually specify the path to the 7-zip source code using the `BIT7Z_CUSTOM_7ZIP_PATH`  CMake option.
-
-_Note:_ you should _preferably_ use the same 7-zip version used to build the shared libraries you are going to employ in your software.
++ If you are using the library via CMake, all bit7z's dependencies will be linked automatically to your project.
+  + On Windows, you should link your program _also_ with the `oleaut32` library (e.g., `-lbit7z -loleaut32`).
+  + On Linux and macOS, you should link your program _also_ with the `dl` library (e.g., `-lbit7z -ldl`).<br/> 
+  + When using MinGW, you should link your program also with the `libuuid` library (e.g. `-lbit7z -loleaut32 -luuid`).
++ MSVC 2010 was supported until v2.x, MSVC 2012/2013 until v3.x.
++ Since the stable v4, the source code of 7-zip is automatically downloaded when configuring/using the bit7z project via CMake; you can specify the version of 7-zip to be used for compiling bit7z by passing the option `BIT7Z_7ZIP_VERSION` to CMake (e.g., `-DBIT7Z_7ZIP_VERSION="22.01"`).
+  + Alternatively, you can manually specify the path to the 7-zip source code using the `BIT7Z_CUSTOM_7ZIP_PATH` CMake option.
+  + You should _preferably_ use the same 7-zip version used to build the shared libraries you are going to employ in your software.
 
 ### ⚙️ How to Build
 
