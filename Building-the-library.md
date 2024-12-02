@@ -44,21 +44,21 @@ target_link_libraries( ${YOUR_TARGET} PRIVATE bit7z )
 
 The library is highly customizable; here's a list of the available build options:
 
-| Build Option                        | Description                                                  |
-| ----------------------------------- | ------------------------------------------------------------ |
-| `BIT7Z_7ZIP_VERSION`                | The version of 7-zip to be used by bit7z (default: `23.01`). <br />*Note:* if `BIT7Z_CUSTOM_7ZIP_PATH` is specified, this option is not available. |
-| `BIT7Z_AUTO_FORMAT`                 | Enables the automatic format detection of input archives (default: `OFF`). |
-| `BIT7Z_BUILD_TESTS`                 | Enables building the testing executables (default: `OFF`).   |
-| `BIT7Z_BUILD_DOCS`                  | Enables building the Doxygen documentation (default: `OFF`). |
-| `BIT7Z_CUSTOM_7ZIP_PATH`            | A custom path to the 7-zip source code (default: `""`).      |
-| `BIT7Z_DISABLE_USE_STD_FILESYSTEM`  | Disable using the standard filesystem library and always use ghc::filesystem (default: `OFF`). |
-| `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK` | Disables checking if passwords are ASCII when compressing using the Zip format (default: `OFF`). |
-| `BIT7Z_ENABLE_SANITIZERS`           | Enables compiler's sanitizers (default: `OFF`).              |
-| `BIT7Z_GENERATE_PIC`                | Enables generating Position Independent Code (default: `OFF`). |
-| `BIT7Z_REGEX_MATCHING`              | Enables the support for extracting files matching regular expressions (default: `OFF`). |
-| `BIT7Z_USE_NATIVE_STRING`           | Enables using the OS native string type (i.e., `std::wstring` on Windows, `std::string` elsewhere; default: `OFF`). |
-| `BIT7Z_USE_STD_BYTE`                | Enables using a type-safe byte type (like C++17's `std::byte`) for buffers (default: `OFF`). |
-| `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     | Force using Visual Studio output library name and directory structure convention when using other CMake generators than Visual Studio ones (default: `OFF`). |
+| Build Option                        | Description                                                  | Changes the Public API |
+| ----------------------------------- | ------------------------------------------------------------ | :--------------------: |
+| `BIT7Z_7ZIP_VERSION`                | The version of 7-zip to be used by bit7z (default: `23.01`). <br />*Note:* if `BIT7Z_CUSTOM_7ZIP_PATH` is specified, this option is not available. |                        |
+| `BIT7Z_AUTO_FORMAT`                 | Enables the automatic format detection of input archives (default: `OFF`). |           ☑️            |
+| `BIT7Z_BUILD_TESTS`                 | Enables building the testing executables (default: `OFF`).   |                        |
+| `BIT7Z_BUILD_DOCS`                  | Enables building the Doxygen documentation (default: `OFF`). |                        |
+| `BIT7Z_CUSTOM_7ZIP_PATH`            | A custom path to the 7-zip source code (default: `""`).      |                        |
+| `BIT7Z_DISABLE_USE_STD_FILESYSTEM`  | Disable using the standard filesystem library and always use ghc::filesystem (default: `OFF`). |                        |
+| `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK` | Disables checking if passwords are ASCII when compressing using the Zip format (default: `OFF`). |                        |
+| `BIT7Z_ENABLE_SANITIZERS`           | Enables compiler's sanitizers (default: `OFF`).              |                        |
+| `BIT7Z_GENERATE_PIC`                | Enables generating Position Independent Code (default: `OFF`). |                        |
+| `BIT7Z_REGEX_MATCHING`              | Enables the support for extracting files matching regular expressions (default: `OFF`). |           ☑️            |
+| `BIT7Z_USE_NATIVE_STRING`           | Enables using the OS native string type (i.e., `std::wstring` on Windows, `std::string` elsewhere; default: `OFF`). |           ☑️            |
+| `BIT7Z_USE_STD_BYTE`                | Enables using a type-safe byte type (like C++17's `std::byte`) for buffers (default: `OFF`). |           ☑️            |
+| `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     | Force using Visual Studio output library name and directory structure convention when using other CMake generators than Visual Studio ones (default: `OFF`). |                        |
 
 ##### Windows-only options
 
