@@ -9,6 +9,8 @@
 #### Getting Started
 
 - [[Building the library]]
+  - [[Build options]]
+- [[Installing the library]]
 - [[Requirements]]
   - [[7z DLLs]]
 - [[Basic Usage]]
