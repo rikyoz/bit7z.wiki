@@ -7,7 +7,7 @@ The library is highly customizable; here's a list of the available build options
 | `BIT7Z_BUILD_TESTS`                 | Enables building the testing executables (default: `OFF`).   |                        |
 | `BIT7Z_BUILD_DOCS`                  | Enables building the Doxygen documentation (default: `OFF`). |                        |
 | `BIT7Z_CUSTOM_7ZIP_PATH`            | A custom path to the 7-zip source code (default: `""`).      |                        |
-| `BIT7Z_DISABLE_USE_STD_FILESYSTEM`  | Disable using the standard filesystem library and always use ghc::filesystem (default: `OFF`). |                        |
+| `BIT7Z_DISABLE_USE_STD_FILESYSTEM`  | Disable using the standard filesystem library and always use ghc::filesystem (default: `OFF`). |           ☑️            |
 | `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK` | Disables checking if passwords are ASCII when compressing using the Zip format (default: `OFF`). |                        |
 | `BIT7Z_ENABLE_SANITIZERS`           | Enables compiler's sanitizers (default: `OFF`).              |                        |
 | `BIT7Z_GENERATE_PIC`                | Enables generating Position Independent Code (default: `OFF`). |                        |

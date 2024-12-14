@@ -27,7 +27,7 @@ cmake --build . -j --config Release
 
 A `.lib`/`.a` library file will be produced in the `<bit7z folder>/lib/<arch>/` folder.
 
-Once built, you can integrate the library in your project by manually link it.
+Once built, you can integrate the library in your project by [manually link](https://github.com/rikyoz/bit7z/wiki/Installing-the-library#manually-linking) it.
 
 ### 🛠️ Build options
 
