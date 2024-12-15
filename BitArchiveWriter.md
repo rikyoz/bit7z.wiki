@@ -13,8 +13,11 @@ _inherits from **[BitAbstractArchiveCreator](./BitAbstractArchiveCreator)**, **[
 | Return type | Name     |
 |------------:|----------|
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-bitinoutformat-format-)( const Bit7zLibrary& lib, const BitInOutFormat& format ) |
+|  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-buffer_t-inarchive-archivestartoffset-startoffset-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const buffer_t& inArchive, ArchiveStartOffset startOffset, const BitInOutFormat& format, const tstring& password = {} ) |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-stdvector-byte_t--inarchive-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const std::vector< byte_t >& inArchive, const BitInOutFormat& format, const tstring& password = {} ) |
+|  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-tstring-inarchive-archivestartoffset-startoffset-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const tstring& inArchive, ArchiveStartOffset startOffset, const BitInOutFormat& format, const tstring& password = {} ) |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-tstring-inarchive-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const tstring& inArchive, const BitInOutFormat& format, const tstring& password = {} ) |
+|  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-stdistream-inarchive-archivestartoffset-startoffset-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, std::istream& inArchive, ArchiveStartOffset startOffset, const BitInOutFormat& format, const tstring& password = {} ) |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-stdistream-inarchive-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, std::istream& inArchive, const BitInOutFormat& format, const tstring& password = {} ) |
 | void | [addDirectory](#void-adddirectory-const-tstring-indir-)( const tstring& inDir ) |
 | void | [addDirectoryContents](#void-adddirectorycontents-const-tstring-indir-const-tstring-filter-bool-recursive-)( const tstring& inDir, const tstring& filter, bool recursive ) |
@@ -91,6 +94,20 @@ _Parameters_:
 
 ---
 
+### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, const buffer_t& inArchive, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} )
+
+Constructs a BitArchiveWriter object, reading the archive in the given buffer.
+
+_Parameters_:
+
+- **lib**: the 7z library to use.
+- **inArchive**: the buffer containing the input archive.
+- **startOffset**: whether to search for the archive's start throughout the entire file or only at the beginning.
+- **format**: the input/output archive format.
+- **password**: (optional) the password needed to read the input archive.
+
+---
+
 ### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inArchive, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} )
 
 Constructs a BitArchiveWriter object, reading the archive in the given buffer.
@@ -104,6 +121,20 @@ _Parameters_:
 
 ---
 
+### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [tstring](./bit7z#typedef-tstring)& inArchive, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} )
+
+Constructs a BitArchiveWriter object, reading the given archive file path.
+
+_Parameters_:
+
+- **lib**: the 7z library to use.
+- **inArchive**: the path to an input archive file.
+- **startOffset**: whether to search for the archive's start throughout the entire file or only at the beginning.
+- **format**: the input/output archive format.
+- **password**: (optional) the password needed to read the input archive.
+
+---
+
 ### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [tstring](./bit7z#typedef-tstring)& inArchive, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} )
 
 Constructs a BitArchiveWriter object, reading the given archive file path.
@@ -112,6 +143,20 @@ _Parameters_:
 
 - **lib**: the 7z library to use.
 - **inArchive**: the path to an input archive file.
+- **format**: the input/output archive format.
+- **password**: (optional) the password needed to read the input archive.
+
+---
+
+### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} )
+
+Constructs a BitArchiveWriter object, reading the archive from the given standard input stream.
+
+_Parameters_:
+
+- **lib**: the 7z library to use.
+- **inArchive**: the standard stream of the input archive.
+- **startOffset**: whether to search for the archive's start throughout the entire file or only at the beginning.
 - **format**: the input/output archive format.
 - **password**: (optional) the password needed to read the input archive.
 

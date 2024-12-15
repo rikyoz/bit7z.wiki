@@ -10,10 +10,10 @@ The [BitInputArchive](./BitInputArchive) class, given a handler object, allows r
 
 | Return type | Name     |
 |------------:|----------|
-|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-fspath-arcpath-)( const BitAbstractArchiveHandler& handler, const fs::path& arcPath ) |
-|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-stdvector-byte_t--inbuffer-)( const BitAbstractArchiveHandler& handler, const std::vector< byte_t >& inBuffer ) |
-|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-tstring-infile-)( const BitAbstractArchiveHandler& handler, const tstring& inFile ) |
-|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-stdistream-instream-)( const BitAbstractArchiveHandler& handler, std::istream& inStream ) |
+|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-buffer_t-inbuffer-archivestartoffset-startoffset--archivestartoffsetnone-)( const BitAbstractArchiveHandler& handler, const buffer_t& inBuffer, ArchiveStartOffset startOffset = ArchiveStartOffset::None ) |
+|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-fspath-arcpath-archivestartoffset-startoffset--archivestartoffsetnone-)( const BitAbstractArchiveHandler& handler, const fs::path& arcPath, ArchiveStartOffset startOffset = ArchiveStartOffset::None ) |
+|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-const-tstring-infile-archivestartoffset-startoffset--archivestartoffsetnone-)( const BitAbstractArchiveHandler& handler, const tstring& inFile, ArchiveStartOffset startOffset = ArchiveStartOffset::None ) |
+|  | [BitInputArchive](#bitinputarchive-const-bitabstractarchivehandler-handler-stdistream-instream-archivestartoffset-startoffset--archivestartoffsetnone-)( const BitAbstractArchiveHandler& handler, std::istream& inStream, ArchiveStartOffset startOffset = ArchiveStartOffset::None ) |
 | const tstring & | [archivePath](#const-tstring--archivepath-const-noexcept)() const noexcept |
 | BitPropVariant | [archiveProperty](#bitpropvariant-archiveproperty-bitproperty-property--const)( BitProperty property ) const |
 | BitInputArchive::ConstIterator | [begin](#bitinputarchiveconstiterator-begin-const-noexcept)() const noexcept |
@@ -39,21 +39,12 @@ The [BitInputArchive](./BitInputArchive) class, given a handler object, allows r
 | uint32_t | [itemsCount](#uint32_t-itemscount-const)() const |
 | void | [test](#void-test-const)() const |
 | void | [testItem](#void-testitem-uint32_t-index--const)( uint32_t index ) const |
+| void | [useFormatProperty](#void-useformatproperty-const-wchar_t-name-const-bitpropvariant-property--const)( const wchar_t* name, const BitPropVariant& property ) const |
+| void | [useFormatProperty](#void-useformatproperty-const-wchar_t-name-t-value--const)( const wchar_t* name, T&& value ) const |
 
 ## Member Function Documentation
 
-### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const fs::path& arcPath )
-
-Constructs a BitInputArchive object, opening the input file archive.
-
-_Parameters_:
-
-- **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
-- **arcPath**: the path to the input archive file
-
----
-
-### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer )
+### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const buffer_t& inBuffer, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset = [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset)::None )
 
 Constructs a BitInputArchive object, opening the archive given in the input buffer.
 
@@ -61,10 +52,23 @@ _Parameters_:
 
 - **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
 - **inBuffer**: the buffer containing the input archive
+- **startOffset**: (optional) whether to search for the archive's start throughout the entire file or only at the beginning. The default behavior is to search at the beginning.
 
 ---
 
-### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const [tstring](./bit7z#typedef-tstring)& inFile )
+### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const fs::path& arcPath, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset = [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset)::None )
+
+Constructs a BitInputArchive object, opening the input file archive.
+
+_Parameters_:
+
+- **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
+- **arcPath**: the path to the input archive file
+- **startOffset**: (optional) whether to search for the archive's start throughout the entire file or only at the beginning. The default behavior is to search at the beginning.
+
+---
+
+### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, const [tstring](./bit7z#typedef-tstring)& inFile, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset = [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset)::None )
 
 Constructs a BitInputArchive object, opening the input file archive.
 
@@ -72,10 +76,11 @@ _Parameters_:
 
 - **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
 - **inFile**: the path to the input archive file
+- **startOffset**: (optional) specifies whether to search for the archive's start throughout the entire file or only at the beginning. The default behavior is to search at the beginning.
 
 ---
 
-### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream )
+### BitInputArchive( const [BitAbstractArchiveHandler](./BitAbstractArchiveHandler)& handler, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset = [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset)::None )
 
 Constructs a BitInputArchive object, opening the archive by reading the given input stream.
 
@@ -83,6 +88,7 @@ _Parameters_:
 
 - **handler**: the reference to the [BitAbstractArchiveHandler](./BitAbstractArchiveHandler) object containing all the settings to be used for reading the input archive
 - **inStream**: the standard input stream of the input archive
+- **startOffset**: (optional) whether to search for the archive's start throughout the entire file or only at the beginning. The default behavior is to search at the beginning.
 
 ---
 
@@ -317,5 +323,27 @@ If the archive is not valid, or there's no item at the given index, a BitExcepti
 _Parameters_:
 
 - **index**: the index of the file to be tested.
+
+---
+
+### void useFormatProperty( const wchar_t* name, const [BitPropVariant](./BitPropVariant)& property ) const
+
+Use the given format property to read the archive.
+
+_Parameters_:
+
+- **name**: the name of the property.
+- **property**: the property value.
+
+---
+
+### void useFormatProperty( const wchar_t* name, T&& value ) const
+
+Use the given format property to read the archive.
+
+_Parameters_:
+
+- **name**: the name of the property.
+- **value**: the property value.
 
 ---

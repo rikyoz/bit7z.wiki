@@ -4,6 +4,7 @@ The main namespace of the bit7z library.
 
 |             | Name     |
 |------------:|----------|
+| enum class | [ArchiveStartOffset](#enum-class-archivestartoffset) { None, FileStart } |
 | enum class | [BitCompressionLevel](#enum-class-bitcompressionlevel) { None, Fastest, Fast, Normal, Max, Ultra } |
 | enum class | [BitCompressionMethod](#enum-class-bitcompressionmethod) { Copy, Deflate, Deflate64, BZip2, Lzma, Lzma2, Ppmd } |
 | enum class | [BitError](#enum-class-biterror) { Fail, FilterNotSpecified, FormatFeatureNotSupported, IndicesNotSpecified, InvalidArchivePath, InvalidOutputBufferSize, InvalidCompressionMethod, InvalidDictionarySize, InvalidIndex, InvalidWordSize, ItemIsAFolder, ItemMarkedAsDeleted, NoMatchingItems, NoMatchingSignature, NonEmptyOutputBuffer, NullOutputBuffer, RequestedWrongVariantType, UnsupportedOperation, UnsupportedVariantType, WrongUpdateMode, InvalidZipPassword } |
@@ -27,6 +28,21 @@ The main namespace of the bit7z library.
 | typedef | [tstring](#typedef-tstring) |
 
 ## Types Documentation
+
+### enum class ArchiveStartOffset
+
+Offset from where the archive starts within the input file.
+
+| Constant | Value | Description |
+|----------|-------|-------------|
+| None | 0 | Don't specify an archive start offset. For some formats, like Zip archives, this means that the whole input file will be searched for the archive's start. |
+| FileStart | 1 | Check only the file start for the archive's start. |
+
+```cpp
+#include <bit7z/bitinputarchive.hpp>
+```
+
+<br/>
 
 ### enum class BitCompressionLevel
 

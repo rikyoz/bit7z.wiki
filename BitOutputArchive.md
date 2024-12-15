@@ -11,9 +11,9 @@ The [BitOutputArchive](./BitOutputArchive) class, given a creator object, allows
 | Return type | Name     |
 |------------:|----------|
 |  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-)( const BitAbstractArchiveCreator& creator ) |
-|  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-const-stdvector-byte_t--inbuffer-)( const BitAbstractArchiveCreator& creator, const std::vector< byte_t >& inBuffer ) |
-|  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-const-tstring-infile-)( const BitAbstractArchiveCreator& creator, const tstring& inFile ) |
-|  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-stdistream-instream-)( const BitAbstractArchiveCreator& creator, std::istream& inStream ) |
+|  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-const-buffer_t-inbuffer-archivestartoffset-startoffset--archivestartoffsetnone-)( const BitAbstractArchiveCreator& creator, const buffer_t& inBuffer, ArchiveStartOffset startOffset = ArchiveStartOffset::None ) |
+|  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-const-tstring-infile-archivestartoffset-startoffset--archivestartoffsetnone-)( const BitAbstractArchiveCreator& creator, const tstring& inFile, ArchiveStartOffset startOffset = ArchiveStartOffset::None ) |
+|  | [BitOutputArchive](#bitoutputarchive-const-bitabstractarchivecreator-creator-stdistream-instream-archivestartoffset-startoffset--archivestartoffsetnone-)( const BitAbstractArchiveCreator& creator, std::istream& inStream, ArchiveStartOffset startOffset = ArchiveStartOffset::None ) |
 |  | [~BitOutputArchive](#virtual-bitoutputarchive--default)() = default |
 | void | [addDirectory](#void-adddirectory-const-tstring-indir-)( const tstring& inDir ) |
 | void | [addDirectoryContents](#void-adddirectorycontents-const-tstring-indir-const-tstring-filter-bool-recursive-)( const tstring& inDir, const tstring& filter, bool recursive ) |
@@ -45,7 +45,7 @@ _Parameters_:
 
 ---
 
-### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer )
+### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const buffer_t& inBuffer, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset = [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset)::None )
 
 Constructs a BitOutputArchive object, opening an input file archive from the given buffer.
 If a non-empty input buffer is passed, the archive file it contains will be opened and used as a base for the creation of the new archive. Otherwise, the class will behave as if it is creating a completely new archive.
@@ -57,7 +57,7 @@ _Parameters_:
 
 ---
 
-### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [tstring](./bit7z#typedef-tstring)& inFile )
+### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, const [tstring](./bit7z#typedef-tstring)& inFile, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset = [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset)::None )
 
 Constructs a BitOutputArchive object, opening an (optional) input file archive.
 If a non-empty input file path is passed, the corresponding archive will be opened and used as a base for the creation of the new archive. Otherwise, the class will behave as if it is creating a completely new archive.
@@ -69,7 +69,7 @@ _Parameters_:
 
 ---
 
-### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream )
+### BitOutputArchive( const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator)& creator, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset = [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset)::None )
 
 Constructs a BitOutputArchive object, reading an input file archive from the given [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream).
 

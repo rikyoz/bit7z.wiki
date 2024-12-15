@@ -12,8 +12,11 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 
 | Return type | Name     |
 |------------:|----------|
+|  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-const-buffer_t-inarchive-archivestartoffset-archivestart-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, const buffer_t& inArchive, ArchiveStartOffset archiveStart, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
 |  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-const-stdvector-byte_t--inarchive-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, const std::vector< byte_t >& inArchive, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
+|  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-const-tstring-inarchive-archivestartoffset-archivestart-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, const tstring& inArchive, ArchiveStartOffset archiveStart, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
 |  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-const-tstring-inarchive-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, const tstring& inArchive, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
+|  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-stdistream-inarchive-archivestartoffset-archivestart-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, std::istream& inArchive, ArchiveStartOffset archiveStart, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
 |  | [BitArchiveReader](#bitarchivereader-const-bit7zlibrary-lib-stdistream-inarchive-const-bitinformat-format--bitformatauto-const-tstring-password---)( const Bit7zLibrary& lib, std::istream& inArchive, const BitInFormat& format = BitFormat::Auto, const tstring& password = {} ) |
 |  | [~BitArchiveReader](#bitarchivereader-override--default)() override = default |
 | const tstring & | [archivePath](#const-tstring--archivepath-const-noexcept)() const noexcept |
@@ -72,6 +75,8 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 | void | [test](#void-test-const)() const |
 | void | [testItem](#void-testitem-uint32_t-index--const)( uint32_t index ) const |
 | TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
+| void | [useFormatProperty](#void-useformatproperty-const-wchar_t-name-const-bitpropvariant-property--const)( const wchar_t* name, const BitPropVariant& property ) const |
+| void | [useFormatProperty](#void-useformatproperty-const-wchar_t-name-t-value--const)( const wchar_t* name, T&& value ) const |
 | uint32_t | [volumesCount](#uint32_t-volumescount-const)() const |
 ### Static Public Members
 | Return type | Name     |
@@ -81,6 +86,23 @@ _inherits from **[BitAbstractArchiveOpener](./BitAbstractArchiveOpener)**, **[Bi
 
 
 ## Member Function Documentation
+
+### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, const buffer_t& inArchive, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) archiveStart, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z#typedef-tstring)& password = {} )
+
+Constructs a BitArchiveReader object, opening the archive in the input buffer.
+
+> [!NOTE]
+> When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
+
+_Parameters_:
+
+- **lib**: the 7z library used.
+- **inArchive**: the input buffer containing the archive to be read.
+- **archiveStart**: whether to search for the archive's start throughout the entire file or only at the beginning.
+- **format**: the format of the input archive.
+- **password**: (optional) the password needed for opening the input archive.
+
+---
 
 ### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inArchive, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z#typedef-tstring)& password = {} )
 
@@ -94,7 +116,24 @@ _Parameters_:
 - **lib**: the 7z library used.
 - **inArchive**: the input buffer containing the archive to be read.
 - **format**: the format of the input archive.
-- **password**: the password needed for opening the input archive.
+- **password**: (optional) the password needed for opening the input archive.
+
+---
+
+### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [tstring](./bit7z#typedef-tstring)& inArchive, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) archiveStart, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z#typedef-tstring)& password = {} )
+
+Constructs a BitArchiveReader object, opening the input file archive.
+
+> [!NOTE]
+> When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
+
+_Parameters_:
+
+- **lib**: the 7z library used.
+- **inArchive**: the path to the archive to be read.
+- **archiveStart**: whether to search for the archive's start throughout the entire file or only at the beginning.
+- **format**: the format of the input archive.
+- **password**: (optional) the password needed for opening the input archive.
 
 ---
 
@@ -110,7 +149,24 @@ _Parameters_:
 - **lib**: the 7z library used.
 - **inArchive**: the path to the archive to be read.
 - **format**: the format of the input archive.
-- **password**: the password needed for opening the input archive.
+- **password**: (optional) the password needed for opening the input archive.
+
+---
+
+### BitArchiveReader( const [Bit7zLibrary](./Bit7zLibrary)& lib, [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inArchive, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) archiveStart, const [BitInFormat](./BitInFormat)& format = BitFormat::Auto, const [tstring](./bit7z#typedef-tstring)& password = {} )
+
+Constructs a BitArchiveReader object, opening the archive from the standard input stream.
+
+> [!NOTE]
+> When bit7z is compiled using the `BIT7Z_AUTO_FORMAT` option, the format argument has the default value BitFormat::Auto (automatic format detection of the input archive). On the contrary, when `BIT7Z_AUTO_FORMAT` is not defined (i.e., no auto format detection available), the format argument must be specified.
+
+_Parameters_:
+
+- **lib**: the 7z library used.
+- **inArchive**: the standard input stream of the archive to be read.
+- **archiveStart**: whether to search for the archive's start throughout the entire file or only at the beginning.
+- **format**: the format of the input archive.
+- **password**: (optional) the password needed for opening the input archive.
 
 ---
 
@@ -126,7 +182,7 @@ _Parameters_:
 - **lib**: the 7z library used.
 - **inArchive**: the standard input stream of the archive to be read.
 - **format**: the format of the input archive.
-- **password**: the password needed for opening the input archive.
+- **password**: (optional) the password needed for opening the input archive.
 
 ---
 
@@ -608,6 +664,28 @@ _Parameters_:
 ### [TotalCallback](./bit7z#typedef-TotalCallback) totalCallback() const
 
 Returns the current total callback.
+
+---
+
+### void useFormatProperty( const wchar_t* name, const [BitPropVariant](./BitPropVariant)& property ) const
+
+Use the given format property to read the archive.
+
+_Parameters_:
+
+- **name**: the name of the property.
+- **property**: the property value.
+
+---
+
+### void useFormatProperty( const wchar_t* name, T&& value ) const
+
+Use the given format property to read the archive.
+
+_Parameters_:
+
+- **name**: the name of the property.
+- **value**: the property value.
 
 ---
 
