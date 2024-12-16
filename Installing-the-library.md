@@ -58,7 +58,7 @@ target_link_libraries(${YOUR_TARGET} PRIVATE ${BIT7Z_LIB}
 >
 > As noted in the [list of build options](Build-options), some options modify the public API provided by the library.
 >
-> If you change any of these options and build and link the library manually, you'll also need to define the option either as a preprocessor flag (e.g., `target_compile_option(${YOUR_TARGET} PRIVATE BIT7Z_<OPTION_NAME>)` in CMake) or by uncommenting the corresponding `#define` in the `include/bit7z/bitdefines.hpp` header).
+> If you change any of these options and build and link the library manually, you'll also need to define the option either as a preprocessor flag (e.g., `target_compile_definitions(${YOUR_TARGET} PRIVATE BIT7Z_<OPTION_NAME>)` in CMake) or by uncommenting the corresponding `#define` in the `include/bit7z/bitdefines.hpp` header).
 
 > [!IMPORTANT]
 >
