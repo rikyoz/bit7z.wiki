@@ -36,6 +36,9 @@ Destructs the Bit7zLibrary object, freeing the loaded shared library.
 
 ### void setLargePageMode()
 
+> [!WARNING]
+> **Deprecated:** Since v4.1. Please use the useLargePages() method.
+
 Set the 7-zip shared library to use large memory pages.
 
 ---

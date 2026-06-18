@@ -583,6 +583,9 @@ _Parameters_:
 
 ### void setPassword( const [tstring](./bit7z#typedef-tstring)& password, bool cryptHeaders )
 
+> [!WARNING]
+> **Deprecated:** Since v4.1. Please use the overloaded function that takes an EncryptionScope enumerator.
+
 Sets up a password for the output archive.
 When setting a password, the produced archive will be encrypted using the default cryptographic method of the output format. If the format is 7z, and the option "cryptHeaders" is set to true, the headers of the archive will be encrypted, resulting in a password request every time the output file will be opened.
 
@@ -761,9 +764,10 @@ _Parameters_:
 
 ### void setUpdateMode( bool canUpdate )
 
-Sets whether the creator can update existing archives or not.
 > [!WARNING]
-> Deprecated since v4.0. It is provided just for an easier transition from the old v3 API.
+> **Deprecated:** since v4.0. It is provided just for an easier transition from the old v3 API.
+
+Sets whether the creator can update existing archives or not.
 
 > [!NOTE]
 > If set to false, a subsequent compression operation may throw an exception if it targets an existing archive.
