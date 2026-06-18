@@ -29,6 +29,7 @@
 - [[BitFileExtractor]]
 - [[BitMemCompressor]]
 - [[BitMemExtractor]]
+- [[BitNestedArchiveReader]]
 - [[BitStreamCompressor]]
 - [[BitStreamExtractor]]
 - [[BitInFormat]]
@@ -36,6 +37,7 @@
 
 ##### _other classes_
 
+- [[Bit7zLibraryLoader]]
 - [[BitAbstractArchiveHandler]]
   - [[BitAbstractArchiveCreator]]
   - [[BitAbstractArchiveOpener]]
@@ -44,8 +46,10 @@
   - [[BitArchiveItemOffset]]
 - [[BitCompressor]]
 - [[BitExtractor]]
+- [[BitIndicesView]]
 - [[BitInputArchive]]
   - [[BitInputArchive::ConstIterator|BitInputArchive_ConstIterator]]
+- [[BitInputItem]]
 - [[BitItemsVector]]
 - [[BitOutputArchive]]
 - [[BitPropVariant]]

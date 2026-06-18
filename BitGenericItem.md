@@ -10,35 +10,35 @@ The [BitGenericItem](./BitGenericItem) interface class represents a generic item
 
 | Return type | Name     |
 |------------:|----------|
-| uint32_t=0 | [attributes](#pure-virtual-uint32_t0-attributes-const)() const |
-| bool=0 | [isDir](#pure-virtual-bool0-isdir-const)() const |
-| bool=0 | [isSymLink](#pure-virtual-bool0-issymlink-const)() const |
-| BitPropVariant=0 | [itemProperty](#pure-virtual-bitpropvariant0-itemproperty-bitproperty-property--const)( BitProperty property ) const |
-| tstring=0 | [name](#pure-virtual-tstring0-name-const)() const |
-| tstring=0 | [path](#pure-virtual-tstring0-path-const)() const |
-| uint64_t=0 | [size](#pure-virtual-uint64_t0-size-const)() const |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [attributes](#pure-virtual-stduint32_t-attributes-const--0)() const = 0 |
+| bool | [isDir](#pure-virtual-bool-isdir-const--0)() const = 0 |
+| bool | [isSymLink](#pure-virtual-bool-issymlink-const--0)() const = 0 |
+| BitPropVariant | [itemProperty](#pure-virtual-bitpropvariant-itemproperty-bitproperty-property--const--0)( BitProperty property ) const = 0 |
+| tstring | [name](#pure-virtual-tstring-name-const--0)() const = 0 |
+| tstring | [path](#pure-virtual-tstring-path-const--0)() const = 0 |
+| [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) | [size](#pure-virtual-stduint64_t-size-const--0)() const = 0 |
 
 ## Member Function Documentation
 
-### [pure virtual] uint32_t=0 attributes() const
+### [pure virtual] [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) attributes() const = 0
 
 Returns the item attributes.
 
 ---
 
-### [pure virtual] bool=0 isDir() const
+### [pure virtual] bool isDir() const = 0
 
 Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).
 
 ---
 
-### [pure virtual] bool=0 isSymLink() const
+### [pure virtual] bool isSymLink() const = 0
 
 Returns true if and only if the item is a symbolic link.
 
 ---
 
-### [pure virtual] [BitPropVariant](./BitPropVariant)=0 itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const
+### [pure virtual] [BitPropVariant](./BitPropVariant) itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const = 0
 
 Gets the specified item property.
 
@@ -50,19 +50,19 @@ Returns the value of the item property, if available, or an empty BitPropVariant
 
 ---
 
-### [pure virtual] [tstring](./bit7z#typedef-tstring)=0 name() const
+### [pure virtual] [tstring](./bit7z#typedef-tstring) name() const = 0
 
 Returns the name of the item, if available or inferable from the path, or an empty string otherwise.
 
 ---
 
-### [pure virtual] [tstring](./bit7z#typedef-tstring)=0 path() const
+### [pure virtual] [tstring](./bit7z#typedef-tstring) path() const = 0
 
 Returns the path of the item.
 
 ---
 
-### [pure virtual] uint64_t=0 size() const
+### [pure virtual] [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) size() const = 0
 
 Returns the uncompressed size of the item.
 

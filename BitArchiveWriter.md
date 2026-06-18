@@ -12,9 +12,11 @@ _inherits from **[BitAbstractArchiveCreator](./BitAbstractArchiveCreator)**, **[
 
 | Return type | Name     |
 |------------:|----------|
+|  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-buffer_t-inarchive-archivestartoffset-startoffset-const-bitinoutformat-format-const-tstring-password-----delete)( const Bit7zLibrary& lib, buffer_t&& inArchive, ArchiveStartOffset startOffset, const BitInOutFormat& format, const tstring& password = {} ) = delete |
+|  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-buffer_t-inarchive-const-bitinoutformat-format-const-tstring-password-----delete)( const Bit7zLibrary& lib, buffer_t&& inArchive, const BitInOutFormat& format, const tstring& password = {} ) = delete |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-bitinoutformat-format-)( const Bit7zLibrary& lib, const BitInOutFormat& format ) |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-buffer_t-inarchive-archivestartoffset-startoffset-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const buffer_t& inArchive, ArchiveStartOffset startOffset, const BitInOutFormat& format, const tstring& password = {} ) |
-|  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-stdvector-byte_t--inarchive-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const std::vector< byte_t >& inArchive, const BitInOutFormat& format, const tstring& password = {} ) |
+|  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-buffer_t-inarchive-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const buffer_t& inArchive, const BitInOutFormat& format, const tstring& password = {} ) |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-tstring-inarchive-archivestartoffset-startoffset-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const tstring& inArchive, ArchiveStartOffset startOffset, const BitInOutFormat& format, const tstring& password = {} ) |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-const-tstring-inarchive-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, const tstring& inArchive, const BitInOutFormat& format, const tstring& password = {} ) |
 |  | [BitArchiveWriter](#bitarchivewriter-const-bit7zlibrary-lib-stdistream-inarchive-archivestartoffset-startoffset-const-bitinoutformat-format-const-tstring-password---)( const Bit7zLibrary& lib, std::istream& inArchive, ArchiveStartOffset startOffset, const BitInOutFormat& format, const tstring& password = {} ) |
@@ -22,66 +24,91 @@ _inherits from **[BitAbstractArchiveCreator](./BitAbstractArchiveCreator)**, **[
 | void | [addDirectory](#void-adddirectory-const-tstring-indir-)( const tstring& inDir ) |
 | void | [addDirectoryContents](#void-adddirectorycontents-const-tstring-indir-const-tstring-filter-bool-recursive-)( const tstring& inDir, const tstring& filter, bool recursive ) |
 | void | [addDirectoryContents](#void-adddirectorycontents-const-tstring-indir-const-tstring-filter---filterpolicy-policy--filterpolicyinclude-bool-recursive--true-)( const tstring& inDir, const tstring& filter = "*", FilterPolicy policy = FilterPolicy::Include, bool recursive = true ) |
-| void | [addFile](#void-addfile-const-stdvector-byte_t--inbuffer-const-tstring-name-)( const std::vector< byte_t >& inBuffer, const tstring& name ) |
-| void | [addFile](#void-addfile-const-tstring-infile-const-tstring-name---)( const tstring& inFile, const tstring& name = {} ) |
-| void | [addFile](#void-addfile-stdistream-instream-const-tstring-name-)( std::istream& inStream, const tstring& name ) |
+| BitInputItem & | [addFile](#bitinputitem--addfile-buffer_t-inbuffer-const-tstring-name---delete)( buffer_t&& inBuffer, const tstring& name ) = delete |
+| BitInputItem & | [addFile](#bitinputitem--addfile-const-buffer_t-inbuffer-const-tstring-name-)( const buffer_t& inBuffer, const tstring& name ) |
+| BitInputItem & | [addFile](#bitinputitem--addfile-const-tstring-infile-const-tstring-name---)( const tstring& inFile, const tstring& name = {} ) |
+| BitInputItem & | [addFile](#bitinputitem--addfile-stdistream-instream-const-tstring-name-)( std::istream& inStream, const tstring& name ) |
 | void | [addFiles](#void-addfiles-const-stdvector-tstring--infiles-)( const std::vector< tstring >& inFiles ) |
 | void | [addFiles](#void-addfiles-const-tstring-indir-const-tstring-filter-bool-recursive-)( const tstring& inDir, const tstring& filter, bool recursive ) |
 | void | [addFiles](#void-addfiles-const-tstring-indir-const-tstring-filter---filterpolicy-policy--filterpolicyinclude-bool-recursive--true-)( const tstring& inDir, const tstring& filter = "*", FilterPolicy policy = FilterPolicy::Include, bool recursive = true ) |
 | void | [addItems](#void-additems-const-stdmap-tstring-tstring--inpaths-)( const std::map< tstring, tstring >& inPaths ) |
+| void | [addItems](#void-additems-const-stdvector-stdpair-tstring-tstring---inpaths-)( const std::vector< std::pair< tstring, tstring > >& inPaths ) |
 | void | [addItems](#void-additems-const-stdvector-tstring--inpaths-)( const std::vector< tstring >& inPaths ) |
 | void | [clearPassword](#void-clearpassword-noexcept)() noexcept |
 | const BitInOutFormat & | [compressionFormat](#const-bitinoutformat--compressionformat-const-noexcept)() const noexcept |
 | BitCompressionLevel | [compressionLevel](#bitcompressionlevel-compressionlevel-const-noexcept)() const noexcept |
 | BitCompressionMethod | [compressionMethod](#bitcompressionmethod-compressionmethod-const-noexcept)() const noexcept |
+| void | [compressTo](#void-compressto-buffer_t-outbuffer-)( buffer_t& outBuffer ) |
 | void | [compressTo](#void-compressto-const-tstring-outfile-)( const tstring& outFile ) |
 | void | [compressTo](#void-compressto-stdostream-outstream-)( std::ostream& outStream ) |
-| void | [compressTo](#void-compressto-stdvector-byte_t--outbuffer-)( std::vector< byte_t >& outBuffer ) |
 | const BitAbstractArchiveCreator & | [creator](#const-bitabstractarchivecreator--creator-const-noexcept)() const noexcept |
 | bool | [cryptHeaders](#bool-cryptheaders-const-noexcept)() const noexcept |
-| uint32_t | [dictionarySize](#uint32_t-dictionarysize-const-noexcept)() const noexcept |
-| FileCallback | [fileCallback](#filecallback-filecallback-const)() const |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [dictionarySize](#stduint32_t-dictionarysize-const-noexcept)() const noexcept |
+| const FileCallback & | [fileCallback](#const-filecallback--filecallback-const)() const |
 | const BitInFormat &override | [format](#virtual-const-bitinformat-override-format-const-noexcept)() const noexcept |
 | const BitAbstractArchiveHandler & | [handler](#const-bitabstractarchivehandler--handler-const-noexcept)() const noexcept |
 | bool | [isPasswordDefined](#bool-ispassworddefined-const-noexcept)() const noexcept |
-| uint32_t | [itemsCount](#uint32_t-itemscount-const)() const |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [itemsCount](#stduint32_t-itemscount-const)() const |
 | const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const-noexcept)() const noexcept |
-| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const)() const |
-| tstring | [password](#tstring-password-const)() const |
-| PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
-| ProgressCallback | [progressCallback](#progresscallback-progresscallback-const)() const |
-| RatioCallback | [ratioCallback](#ratiocallback-ratiocallback-const)() const |
+| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const-noexcept)() const noexcept |
+| const tstring & | [password](#const-tstring--password-const)() const |
+| const PasswordCallback & | [passwordCallback](#const-passwordcallback--passwordcallback-const)() const |
+| const ProgressCallback & | [progressCallback](#const-progresscallback--progresscallback-const)() const |
+| const RatioCallback & | [ratioCallback](#const-ratiocallback--ratiocallback-const)() const |
 | bool | [retainDirectories](#bool-retaindirectories-const-noexcept)() const noexcept |
 | void | [setCompressionLevel](#void-setcompressionlevel-bitcompressionlevel-level--noexcept)( BitCompressionLevel level ) noexcept |
 | void | [setCompressionMethod](#void-setcompressionmethod-bitcompressionmethod-method-)( BitCompressionMethod method ) |
-| void | [setDictionarySize](#void-setdictionarysize-uint32_t-dictionarysize-)( uint32_t dictionarySize ) |
+| void | [setDictionarySize](#void-setdictionarysize-stduint32_t-dictionarysize-)( std::uint32_t dictionarySize ) |
 | void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback& callback ) |
 | void | [setFormatProperty](#void-setformatproperty-const-wchar_t-name-const-t-value--noexcept)( const wchar_t( &name )[N], const T& value ) noexcept |
 | void | [setFormatProperty](#void-setformatproperty-const-wchar_t-name-t-value--noexcept)( const wchar_t( &name )[N], T value ) noexcept |
 | void | [setOverwriteMode](#void-setoverwritemode-overwritemode-mode-)( OverwriteMode mode ) |
 | void | [setPassword](#virtual-void-setpassword-const-tstring-password--override)( const tstring& password ) override |
 | void | [setPassword](#void-setpassword-const-tstring-password-bool-cryptheaders-)( const tstring& password, bool cryptHeaders ) |
+| void | [setPassword](#void-setpassword-const-tstring-password-encryptionscope-scope-)( const tstring& password, EncryptionScope scope ) |
 | void | [setPasswordCallback](#void-setpasswordcallback-const-passwordcallback-callback-)( const PasswordCallback& callback ) |
 | void | [setProgressCallback](#void-setprogresscallback-const-progresscallback-callback-)( const ProgressCallback& callback ) |
 | void | [setRatioCallback](#void-setratiocallback-const-ratiocallback-callback-)( const RatioCallback& callback ) |
 | void | [setRetainDirectories](#void-setretaindirectories-bool-retain--noexcept)( bool retain ) noexcept |
 | void | [setSolidMode](#void-setsolidmode-bool-solidmode--noexcept)( bool solidMode ) noexcept |
+| void | [setStoreCreationTime](#void-setstorecreationtime-bool-storecreationtime--noexcept)( bool storeCreationTime ) noexcept |
+| void | [setStoreLastAccessTime](#void-setstorelastaccesstime-bool-storelastaccesstime--noexcept)( bool storeLastAccessTime ) noexcept |
+| void | [setStoreLastWriteTime](#void-setstorelastwritetime-bool-storelastwritetime--noexcept)( bool storeLastWriteTime ) noexcept |
+| void | [setStoreOpenFiles](#void-setstoreopenfiles-bool-storeopenfiles--noexcept)( bool storeOpenFiles ) noexcept |
 | void | [setStoreSymbolicLinks](#void-setstoresymboliclinks-bool-storesymlinks--noexcept)( bool storeSymlinks ) noexcept |
-| void | [setThreadsCount](#void-setthreadscount-uint32_t-threadscount--noexcept)( uint32_t threadsCount ) noexcept |
+| void | [setThreadsCount](#void-setthreadscount-stduint32_t-threadscount--noexcept)( std::uint32_t threadsCount ) noexcept |
 | void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback& callback ) |
 | void | [setUpdateMode](#void-setupdatemode-bool-canupdate-)( bool canUpdate ) |
 | void | [setUpdateMode](#virtual-void-setupdatemode-updatemode-mode-)( UpdateMode mode ) |
-| void | [setVolumeSize](#void-setvolumesize-uint64_t-volumesize--noexcept)( uint64_t volumeSize ) noexcept |
-| void | [setWordSize](#void-setwordsize-uint32_t-wordsize-)( uint32_t wordSize ) |
+| void | [setVolumeSize](#void-setvolumesize-stduint64_t-volumesize--noexcept)( std::uint64_t volumeSize ) noexcept |
+| void | [setWordSize](#void-setwordsize-stduint32_t-wordsize-)( std::uint32_t wordSize ) |
 | bool | [solidMode](#bool-solidmode-const-noexcept)() const noexcept |
+| bool | [storeCreationTime](#bool-storecreationtime-const-noexcept)() const noexcept |
+| bool | [storeLastAccessTime](#bool-storelastaccesstime-const-noexcept)() const noexcept |
+| bool | [storeLastWriteTime](#bool-storelastwritetime-const-noexcept)() const noexcept |
+| bool | [storeOpenFiles](#bool-storeopenfiles-const-noexcept)() const noexcept |
 | bool | [storeSymbolicLinks](#bool-storesymboliclinks-const-noexcept)() const noexcept |
-| uint32_t | [threadsCount](#uint32_t-threadscount-const-noexcept)() const noexcept |
-| TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [threadsCount](#stduint32_t-threadscount-const-noexcept)() const noexcept |
+| const TotalCallback & | [totalCallback](#const-totalcallback--totalcallback-const)() const |
 | UpdateMode | [updateMode](#updatemode-updatemode-const-noexcept)() const noexcept |
-| uint64_t | [volumeSize](#uint64_t-volumesize-const-noexcept)() const noexcept |
-| uint32_t | [wordSize](#uint32_t-wordsize-const-noexcept)() const noexcept |
+| [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) | [volumeSize](#stduint64_t-volumesize-const-noexcept)() const noexcept |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [wordSize](#stduint32_t-wordsize-const-noexcept)() const noexcept |
 
 ## Member Function Documentation
+
+### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, buffer_t&& inArchive, [ArchiveStartOffset](./bit7z#enum-class-ArchiveStartOffset) startOffset, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} ) = delete
+
+Deleted overload preventing the use of a temporary input buffer.
+The input archive's bytes are read lazily while compressing (to copy retained items), so the buffer must outlive the BitArchiveWriter; a temporary would dangle.
+
+---
+
+### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, buffer_t&& inArchive, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} ) = delete
+
+Deleted overload preventing the use of a temporary input buffer.
+The input archive's bytes are read lazily while compressing (to copy retained items), so the buffer must outlive the BitArchiveWriter; a temporary would dangle.
+
+---
 
 ### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [BitInOutFormat](./BitInOutFormat)& format )
 
@@ -108,7 +135,7 @@ _Parameters_:
 
 ---
 
-### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inArchive, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} )
+### BitArchiveWriter( const [Bit7zLibrary](./Bit7zLibrary)& lib, const buffer_t& inArchive, const [BitInOutFormat](./BitInOutFormat)& format, const [tstring](./bit7z#typedef-tstring)& password = {} )
 
 Constructs a BitArchiveWriter object, reading the archive in the given buffer.
 
@@ -212,7 +239,14 @@ _Parameters_:
 
 ---
 
-### void addFile( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& inBuffer, const [tstring](./bit7z#typedef-tstring)& name )
+### [BitInputItem](./BitInputItem) & addFile( buffer_t&& inBuffer, const [tstring](./bit7z#typedef-tstring)& name ) = delete
+
+Deleted overload preventing the addition of a temporary buffer.
+The added item only keeps a reference to the buffer, which is read later when compressing; a temporary would dangle, so passing one is rejected at compile time.
+
+---
+
+### [BitInputItem](./BitInputItem) & addFile( const buffer_t& inBuffer, const [tstring](./bit7z#typedef-tstring)& name )
 
 Adds the given buffer file, using the given name as a path when compressed in the output archive.
 
@@ -221,9 +255,11 @@ _Parameters_:
 - **inBuffer**: the buffer containing the file to be added to the output archive.
 - **name**: user-defined path to be used inside the output archive.
 
+Returns a reference to the input item just added, valid until the next call that adds items to the archive.
+
 ---
 
-### void addFile( const [tstring](./bit7z#typedef-tstring)& inFile, const [tstring](./bit7z#typedef-tstring)& name = {} )
+### [BitInputItem](./BitInputItem) & addFile( const [tstring](./bit7z#typedef-tstring)& inFile, const [tstring](./bit7z#typedef-tstring)& name = {} )
 
 Adds the given file path, with an optional user-defined path to be used in the output archive.
 
@@ -235,9 +271,11 @@ _Parameters_:
 - **inFile**: the path to the filesystem file to be added to the output archive.
 - **name**: (optional) user-defined path to be used inside the output archive.
 
+Returns a reference to the input item just added, valid until the next call that adds items to the archive.
+
 ---
 
-### void addFile( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, const [tstring](./bit7z#typedef-tstring)& name )
+### [BitInputItem](./BitInputItem) & addFile( [std::istream](https://en.cppreference.com/w/cpp/io/basic_istream)& inStream, const [tstring](./bit7z#typedef-tstring)& name )
 
 Adds the given standard input stream, using the given name as a path when compressed in the output archive.
 
@@ -245,6 +283,8 @@ _Parameters_:
 
 - **inStream**: the input stream to be added.
 - **name**: the name of the file inside the output archive.
+
+Returns a reference to the input item just added, valid until the next call that adds items to the archive.
 
 ---
 
@@ -288,7 +328,17 @@ _Parameters_:
 
 ### void addItems( const [std::map](https://en.cppreference.com/w/cpp/container/map)< [tstring](./bit7z#typedef-tstring), [tstring](./bit7z#typedef-tstring) >& inPaths )
 
-Adds all the items that can be found by indexing the keys of the given map of filesystem paths; the corresponding mapped values are the user-defined paths wanted inside the output archive.
+Adds all the items that can be found by indexing the keys of the given filesystem paths map; the corresponding mapped values are the user-defined paths wanted inside the output archive.
+
+_Parameters_:
+
+- **inPaths**: map of filesystem paths with the corresponding user-defined path desired inside the output archive.
+
+---
+
+### void addItems( const [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [std::pair](https://en.cppreference.com/w/cpp/utility/pair)< [tstring](./bit7z#typedef-tstring), [tstring](./bit7z#typedef-tstring) > >& inPaths )
+
+Adds all the items that can be found by indexing the keys of the given filesystem paths map; the corresponding mapped values are the user-defined paths wanted inside the output archive.
 
 _Parameters_:
 
@@ -334,6 +384,16 @@ Returns the compression method used for creating/updating an archive.
 
 ---
 
+### void compressTo( buffer_t& outBuffer )
+
+Compresses all the items added to this object to the specified buffer.
+
+_Parameters_:
+
+- **outBuffer**: the output buffer.
+
+---
+
 ### void compressTo( const [tstring](./bit7z#typedef-tstring)& outFile )
 
 Compresses all the items added to this object to the specified archive file path.
@@ -357,16 +417,6 @@ _Parameters_:
 
 ---
 
-### void compressTo( [std::vector](https://en.cppreference.com/w/cpp/container/vector)< [byte_t](./bit7z#typedef-byte_t) >& outBuffer )
-
-Compresses all the items added to this object to the specified buffer.
-
-_Parameters_:
-
-- **outBuffer**: the output buffer.
-
----
-
 ### const [BitAbstractArchiveCreator](./BitAbstractArchiveCreator) & creator() const noexcept
 
 Returns a constant reference to the BitAbstractArchiveHandler object containing the settings for writing the output archive.
@@ -379,13 +429,13 @@ Returns whether the creator crypts also the headers of archives or not.
 
 ---
 
-### uint32_t dictionarySize() const noexcept
+### [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) dictionarySize() const noexcept
 
 Returns the dictionary size used for creating/updating an archive.
 
 ---
 
-### [FileCallback](./bit7z#typedef-FileCallback) fileCallback() const
+### const [FileCallback](./bit7z#typedef-FileCallback) & fileCallback() const
 
 Returns the current file callback.
 
@@ -409,7 +459,7 @@ Returns a boolean value indicating whether a password is defined or not.
 
 ---
 
-### uint32_t itemsCount() const
+### [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) itemsCount() const
 
 Returns the total number of items added to the output archive object.
 
@@ -421,31 +471,31 @@ Returns the Bit7zLibrary object used by the handler.
 
 ---
 
-### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const
+### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const noexcept
 
 Returns the current OverwriteMode.
 
 ---
 
-### [tstring](./bit7z#typedef-tstring) password() const
+### const [tstring](./bit7z#typedef-tstring) & password() const
 
 Returns the password used to open, extract, or encrypt the archive.
 
 ---
 
-### [PasswordCallback](./bit7z#typedef-PasswordCallback) passwordCallback() const
+### const [PasswordCallback](./bit7z#typedef-PasswordCallback) & passwordCallback() const
 
 Returns the current password callback.
 
 ---
 
-### [ProgressCallback](./bit7z#typedef-ProgressCallback) progressCallback() const
+### const [ProgressCallback](./bit7z#typedef-ProgressCallback) & progressCallback() const
 
 Returns the current progress callback.
 
 ---
 
-### [RatioCallback](./bit7z#typedef-RatioCallback) ratioCallback() const
+### const [RatioCallback](./bit7z#typedef-RatioCallback) & ratioCallback() const
 
 Returns the current ratio callback.
 
@@ -477,7 +527,7 @@ _Parameters_:
 
 ---
 
-### void setDictionarySize( uint32_t dictionarySize )
+### void setDictionarySize( [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) dictionarySize )
 
 Sets the dictionary size to be used when creating/updating an archive.
 
@@ -568,6 +618,27 @@ _Parameters_:
 
 ---
 
+### void setPassword( const [tstring](./bit7z#typedef-tstring)& password, [EncryptionScope](./bit7z#enum-class-EncryptionScope) scope )
+
+Sets up a password for the output archive, specifying the encryption scope.
+When setting a password, the produced archive will be encrypted using the default cryptographic method of the output format. If the format is 7z and the scope is EncryptionScope::DataAndHeaders, the archive headers will also be encrypted, resulting in a password request every time the output file will be opened.
+
+> [!NOTE]
+> Calling setPassword when the output format doesn't support archive encryption (e.g., GZip, BZip2, etc...) does not have any effects (in other words, it doesn't throw exceptions, and it has no effects on compression operations).
+
+> [!NOTE]
+> Using EncryptionScope::DataAndHeaders does not have effects on formats other than 7z.
+
+> [!NOTE]
+> After a password has been set, it will be used for every subsequent operation. To disable the use of the password, you need to call the clearPassword method (inherited from BitAbstractArchiveHandler), which is equivalent to setPassword(L"").
+
+_Parameters_:
+
+- **password**: the password to be used when creating/updating archives.
+- **scope**: the scope of encryption; use [EncryptionScope](./bit7z#enum-class-EncryptionScope)::DataAndHeaders to also encrypt the archive headers (valid only for the 7z format).
+
+---
+
 ### void setPasswordCallback( const [PasswordCallback](./bit7z#typedef-PasswordCallback)& callback )
 
 Sets the function to be called when a password is needed to complete the ongoing operation.
@@ -627,6 +698,53 @@ _Parameters_:
 
 ---
 
+### void setStoreCreationTime( bool storeCreationTime ) noexcept
+
+Sets whether the creator will store creation timestamps of items.
+
+_Parameters_:
+
+- **storeCreationTime**: if true, creation timestamps of items will be stored in the output archive.
+
+---
+
+### void setStoreLastAccessTime( bool storeLastAccessTime ) noexcept
+
+Sets whether the creator will store last access timestamps of items.
+
+_Parameters_:
+
+- **storeLastAccessTime**: if true, last access timestamps of items will be stored in the output archive.
+
+---
+
+### void setStoreLastWriteTime( bool storeLastWriteTime ) noexcept
+
+Sets whether the creator will store last write timestamps of items.
+
+> [!NOTE]
+> By default, all archive formats store last write timestamps; pass false to suppress them.
+
+_Parameters_:
+
+- **storeLastWriteTime**: if false, last write timestamps will be omitted from the output archive.
+
+---
+
+### void setStoreOpenFiles( bool storeOpenFiles ) noexcept
+
+Sets whether the creator will attempt to compress files that are locked by other processes.
+When enabled, the creator opens files with shared read/write access on Windows, which is equivalent to 7-zip's -ssw switch. This allows compressing files that another process has open for writing.
+
+> [!NOTE]
+> On non-Windows platforms this setting has no effect.
+
+_Parameters_:
+
+- **storeOpenFiles**: if true, the creator will attempt to compress files open by other processes.
+
+---
+
 ### void setStoreSymbolicLinks( bool storeSymlinks ) noexcept
 
 Sets whether the creator will store symbolic links as links in the output archive.
@@ -637,7 +755,7 @@ _Parameters_:
 
 ---
 
-### void setThreadsCount( uint32_t threadsCount ) noexcept
+### void setThreadsCount( [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) threadsCount ) noexcept
 
 Sets the number of threads to be used when creating/updating an archive.
 
@@ -661,7 +779,7 @@ _Parameters_:
 
 Sets whether the creator can update existing archives or not.
 > [!WARNING]
-> Deprecated since v4.0; it is provided just for an easier transition from the old v3 API.
+> Deprecated since v4.0. It is provided just for an easier transition from the old v3 API.
 
 > [!NOTE]
 > If set to false, a subsequent compression operation may throw an exception if it targets an existing archive.
@@ -685,7 +803,7 @@ _Parameters_:
 
 ---
 
-### void setVolumeSize( uint64_t volumeSize ) noexcept
+### void setVolumeSize( [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) volumeSize ) noexcept
 
 Sets the volumeSize (in bytes) of the output archive volumes.
 
@@ -698,7 +816,7 @@ _Parameters_:
 
 ---
 
-### void setWordSize( uint32_t wordSize )
+### void setWordSize( [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) wordSize )
 
 Sets the word size to be used when creating/updating an archive.
 
@@ -714,19 +832,43 @@ Returns whether the archive creator uses solid compression or not.
 
 ---
 
+### bool storeCreationTime() const noexcept
+
+Returns true if the creator has been explicitly configured to store creation timestamps of items.
+
+---
+
+### bool storeLastAccessTime() const noexcept
+
+Returns true if the creator has been explicitly configured to store last access timestamps of items.
+
+---
+
+### bool storeLastWriteTime() const noexcept
+
+Returns true if the creator has been explicitly configured to store last write timestamps of items.
+
+---
+
+### bool storeOpenFiles() const noexcept
+
+Returns whether the creator will attempt to compress files that are locked by other processes.
+
+---
+
 ### bool storeSymbolicLinks() const noexcept
 
 Returns whether the archive creator stores symbolic links as links in the output archive.
 
 ---
 
-### uint32_t threadsCount() const noexcept
+### [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) threadsCount() const noexcept
 
-Returns the number of threads used when creating/updating an archive (a 0 value means that it will use the 7-zip default value).
+Returns the number of threads used when creating/updating an archive (a zero value means that it will use the 7-zip default value).
 
 ---
 
-### [TotalCallback](./bit7z#typedef-TotalCallback) totalCallback() const
+### const [TotalCallback](./bit7z#typedef-TotalCallback) & totalCallback() const
 
 Returns the current total callback.
 
@@ -738,13 +880,13 @@ Returns the update mode used when updating existing archives.
 
 ---
 
-### uint64_t volumeSize() const noexcept
+### [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) volumeSize() const noexcept
 
-Returns the volume size (in bytes) used when creating multi-volume archives (a 0 value means that all files are going in a single archive).
+Returns the volume size (in bytes) used when creating multi-volume archives (a zero value means that all files are going in a single archive).
 
 ---
 
-### uint32_t wordSize() const noexcept
+### [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) wordSize() const noexcept
 
 Returns the word size used for creating/updating an archive.
 

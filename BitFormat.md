@@ -3,9 +3,11 @@ The namespace that contains a set of archive formats usable with bit7z classes.
 
 | Type        | Name     | Description |
 |------------:|----------|-------------|
+| const [BitInFormat](./BitInFormat) | BitFormat::APFS | APFS Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::APM | APM Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Arj | ARJ Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Auto | Automatic Format Detection (available only when compiling bit7z using the `BIT7Z_AUTO_FORMAT` option). |
+| const [BitInFormat](./BitInFormat) | BitFormat::AVB | AVB Archive Format. |
 | const [BitInOutFormat](./BitInOutFormat) | BitFormat::BZip2 | BZIP2 Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Cab | CAB Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Chm | CHM Archive Format. |
@@ -25,6 +27,8 @@ The namespace that contains a set of archive formats usable with bit7z classes.
 | const [BitInFormat](./BitInFormat) | BitFormat::Hxs | HXS Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::IHex | IHEX Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Iso | ISO Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::LP | LP Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::LVM | LVM Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Lzh | LZH Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Lzma | LZMA Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Lzma86 | LZMA86 Archive Format. |
@@ -41,6 +45,7 @@ The namespace that contains a set of archive formats usable with bit7z classes.
 | const [BitInFormat](./BitInFormat) | BitFormat::Rar5 | RAR5 Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Rpm | RPM Archive Format. |
 | const [BitInOutFormat](./BitInOutFormat) | BitFormat::SevenZip | 7Z Archive Format |
+| const [BitInFormat](./BitInFormat) | BitFormat::Sparse | Sparse Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Split | SPLIT Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::SquashFS | SquashFS Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Swf | SWF Archive Format. |
@@ -59,3 +64,4 @@ The namespace that contains a set of archive formats usable with bit7z classes.
 | const [BitInOutFormat](./BitInOutFormat) | BitFormat::Xz | XZ Archive Format. |
 | const [BitInFormat](./BitInFormat) | BitFormat::Z | Z Archive Format. |
 | const [BitInOutFormat](./BitInOutFormat) | BitFormat::Zip | ZIP Archive Format. |
+| const [BitInFormat](./BitInFormat) | BitFormat::Zstd | ZSTD Archive Format. |

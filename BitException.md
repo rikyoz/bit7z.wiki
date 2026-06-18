@@ -30,7 +30,7 @@ Constructs a BitException object with the given message, and the specific file t
 _Parameters_:
 
 - **message**: the message associated with the exception object.
-- **code**: the HRESULT code associated with the exception object.
+- **code**: the error code associated with the exception object.
 - **file**: the file that failed during the operation.
 
 ---
@@ -43,7 +43,7 @@ _Parameters_:
 
 - **message**: the message associated with the exception object.
 - **files**: the vector of files that failed, with the corresponding error codes.
-- **code**: the HRESULT code associated with the exception object.
+- **code**: the error code associated with the exception object.
 
 ---
 
@@ -54,7 +54,7 @@ Constructs a BitException object with the given message, and the specific file t
 _Parameters_:
 
 - **message**: the message associated with the exception object.
-- **code**: the HRESULT code associated with the exception object.
+- **code**: the error code associated with the exception object.
 - **file**: the file that failed during the operation.
 
 ---

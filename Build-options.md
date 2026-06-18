@@ -11,10 +11,13 @@ The library is highly customizable; here's a list of the available build options
 | `BIT7Z_DISABLE_ZIP_ASCII_PWD_CHECK` | Disables checking if passwords are ASCII when compressing using the Zip format (default: `OFF`). |                        |
 | `BIT7Z_ENABLE_SANITIZERS`           | Enables compiler's sanitizers (default: `OFF`).              |                        |
 | `BIT7Z_GENERATE_PIC`                | Enables generating Position Independent Code (default: `OFF`). |                        |
+| `BIT7Z_INSTALL`                     | Controls whether bit7z generates install rules and CMake package config files so the library can be installed and consumed via `find_package(bit7z)` (default `ON`). |                        |
 | `BIT7Z_REGEX_MATCHING`              | Enables the support for extracting files matching regular expressions (default: `OFF`). |           ☑️            |
 | `BIT7Z_USE_NATIVE_STRING`           | Enables using the OS native string type (i.e., `std::wstring` on Windows, `std::string` elsewhere; default: `OFF`). |           ☑️            |
+| `BIT7Z_USE_SYSTEM_DEPENDENCIES`     | Resolves the library's dependencies (e.g., 7-Zip) via `find_package()` first, falling back to CPM.cmake downloads, improving integration with system package managers like vcpkg (default: `OFF`). |                        |
 | `BIT7Z_USE_STD_BYTE`                | Enables using a type-safe byte type (like C++17's `std::byte`) for buffers (default: `OFF`). |           ☑️            |
-| `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     | Force using Visual Studio output library name and directory structure convention when using other CMake generators than Visual Studio ones (default: `OFF`). |                        |
+| `BIT7Z_VS_LIBNAME_OUTDIR_STYLE`     | Forces using Visual Studio output library name and directory structure convention when using other CMake generators than Visual Studio ones (default: `OFF`). |                        |
+| `BIT7Z_WARNINGS_AS_ERRORS`          | Forces the compiler to treat warnings as errors (default: same value of `BIT7Z_BUILD_TESTS` option). |                        |
 
 ##### Windows-only options
 

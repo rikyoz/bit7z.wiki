@@ -24,22 +24,33 @@ It supports compression and extraction to and from the filesystem or the memory,
 + **Renaming**, **updating**, or **deleting** old items in existing file archives.
 + **Compression and extraction _to and from_ memory** and **C++ standard streams**.
 + Compression using **custom path aliases** for the items in the output archives.
-+ **Selective extraction** of only specified files/folders **using wildcards** and **regexes**.
-+ Creation of **encrypted archives** (strong AES-256 encryption &mdash; only for 7z and ZIP formats).
++ **Selective extraction** of only specified files/folders **using wildcards** and **regular expressions**.
++ **Selective extraction of folders**, and **extraction of an archive's root folder content**.
++ **Renaming** the extracted items **via a callback**.
++ **Reading raw extracted data** through a callback.
++ **Reading and extracting nested and sub-archives** without writing the intermediate files.
++ Creation of **encrypted archives** (strong AES-256 encryption; only for 7z and ZIP formats).
 + **Archive header encryption** (only for 7z format).
 + Possibility to choose the **compression level** (if supported by the archive format), the **compression method** ([supported methods](https://github.com/rikyoz/bit7z/wiki/Advanced-Usage#compression-methods "Wiki page on bit7z's supported compression methods")), the **dictionary size**, and the **word size**.
 + **Automatic input archive format detection**.
++ Opening **self-extracting (SFX) archives** and executables with appended data.
++ **Deferred loading** of the 7-Zip shared library.
 + **Solid archives** (only for 7z).
 + **Multi-volume archives**.
 + **Operation callbacks** for obtaining real-time information about ongoing operations.
 + **Canceling** or **pausing** the current operation.
 
-### Notes
+> [!NOTE]
+>
+> The presence or not of some of the above features depends on the specific 7-Zip shared library used. 
+>
+> For example, 7z.dll should support all these features, 7za.dll should work only with the 7z file format, and 7zxa.dll can only extract 7z files.
+>
+> For more information about the 7-Zip DLLs, please check this [wiki page](https://github.com/rikyoz/bit7z/wiki/7z-DLLs).
 
-The presence or not of some of the above features depends on the particular shared library used along with bit7z.<br/>
-For example, 7z.dll should support all these features, 7za.dll should work only with the 7z file format, and 7zxa.dll can only extract 7z files. For more information about the 7-zip DLLs, please see this [wiki page](https://github.com/rikyoz/bit7z/wiki/7z-DLLs).
-
-In the end, some other features (e.g., _automatic format detection_ and _selective extraction using regexes_) are disabled by default, and macro definitions must be used during compilation to have them available ([wiki](https://github.com/rikyoz/bit7z/wiki/Building-the-library)).
+> [!NOTE]
+>
+> Some features (e.g., _automatic format detection_ and _selective extraction using regular expressions_) are disabled by default, and macro definitions must be used during compilation to have them available ([wiki](https://github.com/rikyoz/bit7z/wiki/Building-the-library)).
 
 ## ☕️ Donate
 

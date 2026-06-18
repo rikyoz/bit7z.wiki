@@ -14,15 +14,15 @@ _inherits from **[BitAbstractArchiveHandler](./BitAbstractArchiveHandler)**_.
 |------------:|----------|
 | void | [clearPassword](#void-clearpassword-noexcept)() noexcept |
 | const BitInFormat & | [extractionFormat](#const-bitinformat--extractionformat-const-noexcept)() const noexcept |
-| FileCallback | [fileCallback](#filecallback-filecallback-const)() const |
+| const FileCallback & | [fileCallback](#const-filecallback--filecallback-const)() const |
 | const BitInFormat &override | [format](#virtual-const-bitinformat-override-format-const-noexcept)() const noexcept |
 | bool | [isPasswordDefined](#bool-ispassworddefined-const-noexcept)() const noexcept |
 | const Bit7zLibrary & | [library](#const-bit7zlibrary--library-const-noexcept)() const noexcept |
-| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const)() const |
-| tstring | [password](#tstring-password-const)() const |
-| PasswordCallback | [passwordCallback](#passwordcallback-passwordcallback-const)() const |
-| ProgressCallback | [progressCallback](#progresscallback-progresscallback-const)() const |
-| RatioCallback | [ratioCallback](#ratiocallback-ratiocallback-const)() const |
+| OverwriteMode | [overwriteMode](#overwritemode-overwritemode-const-noexcept)() const noexcept |
+| const tstring & | [password](#const-tstring--password-const)() const |
+| const PasswordCallback & | [passwordCallback](#const-passwordcallback--passwordcallback-const)() const |
+| const ProgressCallback & | [progressCallback](#const-progresscallback--progresscallback-const)() const |
+| const RatioCallback & | [ratioCallback](#const-ratiocallback--ratiocallback-const)() const |
 | bool | [retainDirectories](#bool-retaindirectories-const-noexcept)() const noexcept |
 | void | [setFileCallback](#void-setfilecallback-const-filecallback-callback-)( const FileCallback& callback ) |
 | void | [setOverwriteMode](#void-setoverwritemode-overwritemode-mode-)( OverwriteMode mode ) |
@@ -32,7 +32,7 @@ _inherits from **[BitAbstractArchiveHandler](./BitAbstractArchiveHandler)**_.
 | void | [setRatioCallback](#void-setratiocallback-const-ratiocallback-callback-)( const RatioCallback& callback ) |
 | void | [setRetainDirectories](#void-setretaindirectories-bool-retain--noexcept)( bool retain ) noexcept |
 | void | [setTotalCallback](#void-settotalcallback-const-totalcallback-callback-)( const TotalCallback& callback ) |
-| TotalCallback | [totalCallback](#totalcallback-totalcallback-const)() const |
+| const TotalCallback & | [totalCallback](#const-totalcallback--totalcallback-const)() const |
 
 ## Member Function Documentation
 
@@ -52,7 +52,7 @@ Returns the archive format used by the archive opener.
 
 ---
 
-### [FileCallback](./bit7z#typedef-FileCallback) fileCallback() const
+### const [FileCallback](./bit7z#typedef-FileCallback) & fileCallback() const
 
 Returns the current file callback.
 
@@ -76,31 +76,31 @@ Returns the Bit7zLibrary object used by the handler.
 
 ---
 
-### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const
+### [OverwriteMode](./bit7z#enum-class-OverwriteMode) overwriteMode() const noexcept
 
 Returns the current OverwriteMode.
 
 ---
 
-### [tstring](./bit7z#typedef-tstring) password() const
+### const [tstring](./bit7z#typedef-tstring) & password() const
 
 Returns the password used to open, extract, or encrypt the archive.
 
 ---
 
-### [PasswordCallback](./bit7z#typedef-PasswordCallback) passwordCallback() const
+### const [PasswordCallback](./bit7z#typedef-PasswordCallback) & passwordCallback() const
 
 Returns the current password callback.
 
 ---
 
-### [ProgressCallback](./bit7z#typedef-ProgressCallback) progressCallback() const
+### const [ProgressCallback](./bit7z#typedef-ProgressCallback) & progressCallback() const
 
 Returns the current progress callback.
 
 ---
 
-### [RatioCallback](./bit7z#typedef-RatioCallback) ratioCallback() const
+### const [RatioCallback](./bit7z#typedef-RatioCallback) & ratioCallback() const
 
 Returns the current ratio callback.
 
@@ -208,7 +208,7 @@ _Parameters_:
 
 ---
 
-### [TotalCallback](./bit7z#typedef-TotalCallback) totalCallback() const
+### const [TotalCallback](./bit7z#typedef-TotalCallback) & totalCallback() const
 
 Returns the current total callback.
 

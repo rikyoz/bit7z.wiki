@@ -11,8 +11,9 @@ The [Bit7zLibrary](./Bit7zLibrary) class allows accessing the basic functionalit
 | Return type | Name     |
 |------------:|----------|
 |  | [Bit7zLibrary](#bit7zlibrary-const-tstring-librarypath--kdefaultlibrary-)( const tstring& libraryPath = kDefaultLibrary ) |
-|  | [~Bit7zLibrary](#bit7zlibrary)() |
+|  | [~Bit7zLibrary](#bit7zlibrary--default)() = default |
 | void | [setLargePageMode](#void-setlargepagemode)() |
+| void | [useLargePages](#void-uselargepages-const)() const |
 
 ## Member Function Documentation
 
@@ -27,13 +28,19 @@ _Parameters_:
 
 ---
 
-### ~Bit7zLibrary()
+### ~Bit7zLibrary() = default
 
 Destructs the Bit7zLibrary object, freeing the loaded shared library.
 
 ---
 
 ### void setLargePageMode()
+
+Set the 7-zip shared library to use large memory pages.
+
+---
+
+### void useLargePages() const
 
 Set the 7-zip shared library to use large memory pages.
 

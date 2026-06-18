@@ -12,32 +12,35 @@ _inherits from **[BitArchiveItem](./BitArchiveItem)**_.
 
 | Return type | Name     |
 |------------:|----------|
-| uint32_t override | [attributes](#virtual-uint32_t-override-attributes-const)() const |
-| uint32_t | [crc](#uint32_t-crc-const)() const |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [attributes](#virtual-stduint32_t-attributes-const-final)() const final |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [crc](#stduint32_t-crc-const)() const |
 | time_type | [creationTime](#time_type-creationtime-const)() const |
 | tstring | [extension](#tstring-extension-const)() const |
-| uint32_t | [index](#uint32_t-index-const-noexcept)() const noexcept |
-| bool override | [isDir](#virtual-bool-override-isdir-const)() const |
+| bool | [hasProperty](#bool-hasproperty-bitproperty-property--const)( BitProperty property ) const |
+| [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) | [index](#stduint32_t-index-const-noexcept)() const noexcept |
+| bool | [isDir](#virtual-bool-isdir-const-final)() const final |
 | bool | [isEncrypted](#bool-isencrypted-const)() const |
-| bool override | [isSymLink](#virtual-bool-override-issymlink-const)() const |
-| BitPropVariant override | [itemProperty](#virtual-bitpropvariant-override-itemproperty-bitproperty-property--const)( BitProperty property ) const |
+| bool | [isSymLink](#virtual-bool-issymlink-const-final)() const final |
+| BitPropVariant | [itemProperty](#virtual-bitpropvariant-itemproperty-bitproperty-property--const-override)( BitProperty property ) const override |
 | time_type | [lastAccessTime](#time_type-lastaccesstime-const)() const |
 | time_type | [lastWriteTime](#time_type-lastwritetime-const)() const |
-| tstring override | [name](#virtual-tstring-override-name-const)() const |
+| tstring | [name](#virtual-tstring-name-const-final)() const final |
+| native_string | [nativeName](#native_string-nativename-const)() const |
 | native_string | [nativePath](#native_string-nativepath-const)() const |
-| uint64_t | [packSize](#uint64_t-packsize-const)() const |
-| tstring override | [path](#virtual-tstring-override-path-const)() const |
-| uint64_t override | [size](#virtual-uint64_t-override-size-const)() const |
+| [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) | [packSize](#stduint64_t-packsize-const)() const |
+| tstring | [path](#virtual-tstring-path-const-final)() const final |
+| sevenzip_string | [rawPath](#sevenzip_string-rawpath-const)() const |
+| [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) | [size](#virtual-stduint64_t-size-const-final)() const final |
 
 ## Member Function Documentation
 
-### [virtual] uint32_t override attributes() const
+### [virtual] [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) attributes() const final
 
 Returns the item attributes.
 
 ---
 
-### uint32_t crc() const
+### [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) crc() const
 
 Returns the CRC value of the item.
 
@@ -55,13 +58,25 @@ Returns the extension of the item, if available or if it can be inferred from th
 
 ---
 
-### uint32_t index() const noexcept
+### bool hasProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const
+
+Checks whether the item has the specified property or not.
+
+_Parameters_:
+
+- **property**: the property to be checked.
+
+Returns true if the item has the property, false otherwise.
+
+---
+
+### [std::uint32_t](https://en.cppreference.com/w/cpp/types/integer) index() const noexcept
 
 Returns the index of the item in the archive.
 
 ---
 
-### [virtual] bool override isDir() const
+### [virtual] bool isDir() const final
 
 Returns true if and only if the item is a directory (i.e., it has the property BitProperty::IsDir).
 
@@ -73,13 +88,13 @@ Returns true if and only if the item is encrypted.
 
 ---
 
-### [virtual] bool override isSymLink() const
+### [virtual] bool isSymLink() const final
 
 Returns true if and only if the item is a symbolic link (either has a non-empty BitProperty::SymLink, or it has POSIX/Win32 symbolic link file attributes).
 
 ---
 
-### [virtual] [BitPropVariant](./BitPropVariant) override itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const
+### [virtual] [BitPropVariant](./BitPropVariant) itemProperty( [BitProperty](./bit7z#enum-class-BitProperty) property ) const override
 
 Gets the specified item property.
 
@@ -103,9 +118,18 @@ Returns the item last write time.
 
 ---
 
-### [virtual] [tstring](./bit7z#typedef-tstring) override name() const
+### [virtual] [tstring](./bit7z#typedef-tstring) name() const final
 
 Returns the item's name; if not available, it tries to get it from the element's path or, if not possible, it returns an empty string.
+
+---
+
+### [native_string](./bit7z#typedef-native_string) nativeName() const
+
+> [!NOTE]
+> Same as name(), but returning a native string (i.e., [std::wstring](https://en.cppreference.com/w/cpp/string/basic_string) on Windows, [std::string](https://en.cppreference.com/w/cpp/string/basic_string) elsewhere).
+
+Returns the name of the item in the archive, if available or inferable from the path, or an empty string otherwise.
 
 ---
 
@@ -118,19 +142,28 @@ Returns the path of the item in the archive, if available or inferable from the 
 
 ---
 
-### uint64_t packSize() const
+### [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) packSize() const
 
 Returns the compressed size of the item.
 
 ---
 
-### [virtual] [tstring](./bit7z#typedef-tstring) override path() const
+### [virtual] [tstring](./bit7z#typedef-tstring) path() const final
 
 Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.
 
 ---
 
-### [virtual] uint64_t override size() const
+### [sevenzip_string](./bit7z#typedef-sevenzip_string) rawPath() const
+
+> [!NOTE]
+> Same as path(), but returning a wide string (the internal string type used by 7-Zip on all OSes).
+
+Returns the path of the item in the archive, if available or inferable from the name, or an empty string otherwise.
+
+---
+
+### [virtual] [std::uint64_t](https://en.cppreference.com/w/cpp/types/integer) size() const final
 
 Returns the uncompressed size of the item.
 

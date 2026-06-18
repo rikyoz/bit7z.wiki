@@ -1,4 +1,4 @@
-The [BitItemsVector](./BitItemsVector) class represents a vector of generic input items, i.e., items that can come from the filesystem, from memory buffers, or from standard streams.
+The [BitItemsVector](./bit7z#typedef-BitItemsVector) class represents a vector of generic input items, i.e., items that can come from the filesystem, from memory buffers, or from standard streams.
 
 ```cpp
 #include <bit7z/bititemsvector.hpp>
@@ -25,25 +25,25 @@ The [BitItemsVector](./BitItemsVector) class represents a vector of generic inpu
 
 ## Member Function Documentation
 
-### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator begin() const noexcept
+### GenericInputItemVector::const_iterator begin() const noexcept
 
 Returns an iterator to the first element of the vector; if the vector is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator cbegin() const noexcept
+### GenericInputItemVector::const_iterator cbegin() const noexcept
 
 Returns an iterator to the first element of the vector; if the vector is empty, the returned iterator will be equal to the end() iterator.
 
 ---
 
-### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator cend() const noexcept
+### GenericInputItemVector::const_iterator cend() const noexcept
 
 Returns an iterator to the element following the last element of the vector; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
 ---
 
-### [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::const_iterator end() const noexcept
+### GenericInputItemVector::const_iterator end() const noexcept
 
 Returns an iterator to the element following the last element of the vector; this element acts as a placeholder: attempting to access it results in undefined behavior.
 
@@ -124,7 +124,7 @@ _Parameters_:
 
 ---
 
-### const GenericInputItem & operator[]( [GenericInputItemVector](./bit7z#typedef-GenericInputItemVector)::size_type index ) const
+### const GenericInputItem & operator[]( GenericInputItemVector::size_type index ) const
 
 _Parameters_:
 
