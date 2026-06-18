@@ -588,12 +588,12 @@ Type trait that is true if and only if From is explicitly (but not implicitly) c
 
 ### typedef LegacyRenameCallback
 
+> [!WARNING]
+> **Deprecated:** Since v4.1; it will be removed in v4.2. Use RenameCallback, which receives the BitArchiveItem being extracted (its index and path are available via the item).
+
 Alias for `std::function< tstring(std::uint32_t, const tstring &) >`.<br/>
 
 The (index, path) form of [RenameCallback](./bit7z#typedef-RenameCallback).
-
-> [!WARNING]
-> Deprecated Since v4.1; it will be removed in v4.2. Use [RenameCallback](./bit7z#typedef-RenameCallback), which receives the [BitArchiveItem](./BitArchiveItem) being extracted (its index and path are available via the item).
 
 ```cpp
 #include <bit7z/bitabstractarchivehandler.hpp>
