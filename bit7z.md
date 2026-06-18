@@ -92,13 +92,13 @@ The [BitCompressionMethod](./bit7z#enum-class-BitCompressionMethod) enum represe
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| Copy | 0 |  |
-| Deflate | 1 |  |
-| Deflate64 | 2 |  |
-| BZip2 | 3 |  |
-| Lzma | 4 |  |
-| Lzma2 | 5 |  |
-| Ppmd | 6 |  |
+| Copy | 0 | No compression (the data is stored as-is). |
+| Deflate | 1 | The Deflate compression method. |
+| Deflate64 | 2 | The Deflate64 compression method. |
+| BZip2 | 3 | The BZip2 compression method. |
+| Lzma | 4 | The LZMA compression method. |
+| Lzma2 | 5 | The LZMA2 compression method. |
+| Ppmd | 6 | The PPMd compression method. |
 
 ```cpp
 #include <bit7z/bitcompressionmethod.hpp>
@@ -112,32 +112,32 @@ The [BitError](./bit7z#enum-class-BitError) enum struct values represent bit7z s
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| Fail | 1 |  |
-| FilterNotSpecified | 1 |  |
-| FormatFeatureNotSupported | 2 |  |
-| IndicesNotSpecified | 3 |  |
-| InvalidArchivePath | 4 |  |
-| InvalidOutputBufferSize | 5 |  |
-| InvalidCompressionMethod | 6 |  |
-| InvalidDictionarySize | 7 |  |
-| InvalidIndex | 8 |  |
-| InvalidWordSize | 9 |  |
-| ItemIsAFolder | 10 |  |
-| ItemMarkedAsDeleted | 11 |  |
-| NoMatchingItems | 12 |  |
-| NoMatchingFile | 13 |  |
-| NoMatchingSignature | 14 |  |
-| NonEmptyOutputBuffer | 15 |  |
-| NullOutputBuffer | 16 |  |
-| RequestedWrongVariantType | 17 |  |
-| UnsupportedOperation | 18 |  |
-| UnsupportedVariantType | 19 |  |
-| WrongUpdateMode | 20 |  |
-| InvalidZipPassword | 21 |  |
-| InvalidDirectoryPath | 22 |  |
-| ItemPathOutsideOutputDirectory | 23 |  |
-| ItemHasAbsolutePath | 24 |  |
-| InvalidItemPath | 25 |  |
+| Fail | 1 | Unspecified error. |
+| FilterNotSpecified | 1 | No item filter was specified. |
+| FormatFeatureNotSupported | 2 | The requested feature is not supported by the archive format. |
+| IndicesNotSpecified | 3 | No item indices were specified. |
+| InvalidArchivePath | 4 | Invalid archive path. |
+| InvalidOutputBufferSize | 5 | Invalid output buffer size. |
+| InvalidCompressionMethod | 6 | Invalid compression method for the chosen archive format. |
+| InvalidDictionarySize | 7 | Invalid dictionary size for the chosen compression method. |
+| InvalidIndex | 8 | Invalid item index. |
+| InvalidWordSize | 9 | Invalid word size for the chosen compression method. |
+| ItemIsAFolder | 10 | The item is a folder, but a file was expected. |
+| ItemMarkedAsDeleted | 11 | The item is marked as deleted. |
+| NoMatchingItems | 12 | No matching item was found in the archive. |
+| NoMatchingFile | 13 | No matching file was found in the archive. |
+| NoMatchingSignature | 14 | No known archive signature was found. |
+| NonEmptyOutputBuffer | 15 | The given output buffer is not empty. |
+| NullOutputBuffer | 16 | The given output buffer is null. |
+| RequestedWrongVariantType | 17 | The wrong variant type was requested. |
+| UnsupportedOperation | 18 | Unsupported operation. |
+| UnsupportedVariantType | 19 | Unsupported variant type. |
+| WrongUpdateMode | 20 | Wrong update mode. |
+| InvalidZipPassword | 21 | The Zip format only supports printable ASCII characters in passwords. |
+| InvalidDirectoryPath | 22 | Invalid directory path. |
+| ItemPathOutsideOutputDirectory | 23 | The extracted item path would be outside the output directory. |
+| ItemHasAbsolutePath | 24 | The item has an absolute path. |
+| InvalidItemPath | 25 | The item has an invalid path. |
 
 ```cpp
 #include <bit7z/biterror.hpp>
@@ -153,19 +153,19 @@ They can be used for performing queries on bit7z's `error_code`s, for the purpos
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| CRCError | 0 |  |
-| DataAfterEnd | 1 |  |
-| DataError | 2 |  |
-| InvalidArchive | 3 |  |
-| InvalidArgument | 4 |  |
-| FormatDetectionError | 5 |  |
-| HeadersError | 6 |  |
-| NoSuchItem | 7 |  |
-| OperationNotSupported | 8 |  |
-| OperationNotPermitted | 9 |  |
-| UnavailableData | 10 |  |
-| UnexpectedEnd | 11 |  |
-| WrongPassword | 12 |  |
+| CRCError | 0 | A CRC check failed. |
+| DataAfterEnd | 1 | Some data was found after the end of the payload data. |
+| DataError | 2 | A data error was encountered. |
+| InvalidArchive | 3 | The input is not a valid archive. |
+| InvalidArgument | 4 | An invalid argument was provided. |
+| FormatDetectionError | 5 | The archive format could not be detected. |
+| HeadersError | 6 | An error was encountered while reading the archive headers. |
+| NoSuchItem | 7 | The requested item does not exist. |
+| OperationNotSupported | 8 | The requested operation is not supported. |
+| OperationNotPermitted | 9 | The requested operation is not permitted. |
+| UnavailableData | 10 | The requested data is unavailable. |
+| UnexpectedEnd | 11 | An unexpected end of data was reached. |
+| WrongPassword | 12 | A wrong password was provided. |
 
 ```cpp
 #include <bit7z/biterror.hpp>
@@ -179,102 +179,102 @@ The [BitProperty](./bit7z#enum-class-BitProperty) enum represents the archive/it
 
 | Constant | Value | Description |
 |----------|-------|-------------|
-| NoProperty | 0 |  |
-| MainSubfile | 1 |  |
-| HandlerItemIndex | 2 |  |
-| Path | 3 |  |
-| Name | 4 |  |
-| Extension | 5 |  |
-| IsDir | 6 |  |
-| Size | 7 |  |
-| PackSize | 8 |  |
-| Attrib | 9 |  |
-| CTime | 10 |  |
-| ATime | 11 |  |
-| MTime | 12 |  |
-| Solid | 13 |  |
-| Commented | 14 |  |
-| Encrypted | 15 |  |
-| SplitBefore | 16 |  |
-| SplitAfter | 17 |  |
-| DictionarySize | 18 |  |
-| CRC | 19 |  |
-| Type | 20 |  |
-| IsAnti | 21 |  |
-| Method | 22 |  |
-| HostOS | 23 |  |
-| FileSystem | 24 |  |
-| User | 25 |  |
-| Group | 26 |  |
-| Block | 27 |  |
-| Comment | 28 |  |
-| Position | 29 |  |
-| Prefix | 30 |  |
-| NumSubDirs | 31 |  |
-| NumSubFiles | 32 |  |
-| UnpackVer | 33 |  |
-| Volume | 34 |  |
-| IsVolume | 35 |  |
-| Offset | 36 |  |
-| Links | 37 |  |
-| NumBlocks | 38 |  |
-| NumVolumes | 39 |  |
-| TimeType | 40 |  |
-| Bit64 | 41 |  |
-| BigEndian | 42 |  |
-| Cpu | 43 |  |
-| PhySize | 44 |  |
-| HeadersSize | 45 |  |
-| Checksum | 46 |  |
-| Characts | 47 |  |
-| Va | 48 |  |
-| Id | 49 |  |
-| ShortName | 50 |  |
-| CreatorApp | 51 |  |
-| SectorSize | 52 |  |
-| PosixAttrib | 53 |  |
-| SymLink | 54 |  |
-| Error | 55 |  |
-| TotalSize | 56 |  |
-| FreeSpace | 57 |  |
-| ClusterSize | 58 |  |
-| VolumeName | 59 |  |
-| LocalName | 60 |  |
-| Provider | 61 |  |
-| NtSecure | 62 |  |
-| IsAltStream | 63 |  |
-| IsAux | 64 |  |
-| IsDeleted | 65 |  |
-| IsTree | 66 |  |
-| Sha1 | 67 |  |
-| Sha256 | 68 |  |
-| ErrorType | 69 |  |
-| NumErrors | 70 |  |
-| ErrorFlags | 71 |  |
-| WarningFlags | 72 |  |
-| Warning | 73 |  |
-| NumStreams | 74 |  |
-| NumAltStreams | 75 |  |
-| AltStreamsSize | 76 |  |
-| VirtualSize | 77 |  |
-| UnpackSize | 78 |  |
-| TotalPhySize | 79 |  |
-| VolumeIndex | 80 |  |
-| SubType | 81 |  |
-| ShortComment | 82 |  |
-| CodePage | 83 |  |
-| IsNotArcType | 84 |  |
-| PhySizeCantBeDetected | 85 |  |
-| ZerosTailIsAllowed | 86 |  |
-| TailSize | 87 |  |
-| EmbeddedStubSize | 88 |  |
-| NtReparse | 89 |  |
-| HardLink | 90 |  |
-| INode | 91 |  |
-| StreamId | 92 |  |
-| ReadOnly | 93 |  |
-| OutName | 94 |  |
-| CopyLink | 95 |  |
+| NoProperty | 0 | No property (placeholder for an invalid or unset property). |
+| MainSubfile | 1 | The index of the main subfile of the archive. |
+| HandlerItemIndex | 2 | The internal item index used by the archive handler. |
+| Path | 3 | The path of the item. |
+| Name | 4 | The name of the item. |
+| Extension | 5 | The file extension of the item. |
+| IsDir | 6 | Whether the item is a directory. |
+| Size | 7 | The uncompressed size of the item. |
+| PackSize | 8 | The compressed size of the item. |
+| Attrib | 9 | The attributes of the item. |
+| CTime | 10 | The creation time of the item. |
+| ATime | 11 | The last access time of the item. |
+| MTime | 12 | The last write time of the item. |
+| Solid | 13 | Whether the item uses solid compression. |
+| Commented | 14 | Whether the item has a comment. |
+| Encrypted | 15 | Whether the item is encrypted. |
+| SplitBefore | 16 | Whether the item is continued from a previous volume. |
+| SplitAfter | 17 | Whether the item is continued in the next volume. |
+| DictionarySize | 18 | The dictionary size used to compress the item. |
+| CRC | 19 | The CRC checksum of the item. |
+| Type | 20 | The type of the item. |
+| IsAnti | 21 | Whether the item is an anti-item (a deletion marker). |
+| Method | 22 | The compression method used for the item. |
+| HostOS | 23 | The host OS on which the item was created. |
+| FileSystem | 24 | The file system on which the item was stored. |
+| User | 25 | The user owning the item. |
+| Group | 26 | The group owning the item. |
+| Block | 27 | The index of the block containing the item. |
+| Comment | 28 | The comment associated with the item. |
+| Position | 29 | The position of the item. |
+| Prefix | 30 | The path prefix of the item. |
+| NumSubDirs | 31 | The number of subdirectories contained in the item. |
+| NumSubFiles | 32 | The number of subfiles contained in the item. |
+| UnpackVer | 33 | The format version required to extract the item. |
+| Volume | 34 | The volume the item belongs to. |
+| IsVolume | 35 | Whether the archive is a multi-volume archive. |
+| Offset | 36 | The offset of the item. |
+| Links | 37 | The number of hard links to the item. |
+| NumBlocks | 38 | The number of blocks in the archive. |
+| NumVolumes | 39 | The number of volumes composing the archive. |
+| TimeType | 40 | The type (precision) of the item timestamps. |
+| Bit64 | 41 | Whether the archive uses 64-bit values. |
+| BigEndian | 42 | Whether the values are stored in big-endian byte order. |
+| Cpu | 43 | The target CPU architecture. |
+| PhySize | 44 | The physical size of the archive. |
+| HeadersSize | 45 | The size of the archive headers. |
+| Checksum | 46 | The checksum of the item. |
+| Characts | 47 | The characteristics of the item. |
+| Va | 48 | The virtual address of the item. |
+| Id | 49 | The identifier of the item. |
+| ShortName | 50 | The short (DOS 8.3) name of the item. |
+| CreatorApp | 51 | The application that created the archive. |
+| SectorSize | 52 | The sector size of the volume. |
+| PosixAttrib | 53 | The POSIX attributes of the item. |
+| SymLink | 54 | The symbolic link target of the item. |
+| Error | 55 | An error associated with the item. |
+| TotalSize | 56 | The total size of the volume. |
+| FreeSpace | 57 | The free space available on the volume. |
+| ClusterSize | 58 | The cluster size of the volume. |
+| VolumeName | 59 | The label of the volume. |
+| LocalName | 60 | The local name of the item. |
+| Provider | 61 | The provider of the item. |
+| NtSecure | 62 | The NT security descriptor of the item. |
+| IsAltStream | 63 | Whether the item is an alternate data stream. |
+| IsAux | 64 | Whether the item is an auxiliary item. |
+| IsDeleted | 65 | Whether the item is marked as deleted. |
+| IsTree | 66 | Whether the archive items are organized as a tree. |
+| Sha1 | 67 | The SHA-1 hash of the item. |
+| Sha256 | 68 | The SHA-256 hash of the item. |
+| ErrorType | 69 | The type of error detected while opening the archive. |
+| NumErrors | 70 | The number of errors detected in the archive. |
+| ErrorFlags | 71 | The flags describing the errors detected while opening the archive. |
+| WarningFlags | 72 | The flags describing the warnings detected while opening the archive. |
+| Warning | 73 | A warning associated with the archive. |
+| NumStreams | 74 | The number of streams in the archive. |
+| NumAltStreams | 75 | The number of alternate data streams of the item. |
+| AltStreamsSize | 76 | The total size of the alternate data streams of the item. |
+| VirtualSize | 77 | The virtual size of the item. |
+| UnpackSize | 78 | The uncompressed size of the archive. |
+| TotalPhySize | 79 | The total physical size of the multi-volume archive. |
+| VolumeIndex | 80 | The index of the volume containing the item. |
+| SubType | 81 | The subtype of the archive. |
+| ShortComment | 82 | A short comment describing the archive. |
+| CodePage | 83 | The code page used to encode the item. |
+| IsNotArcType | 84 | Whether the file is not of the detected archive type. |
+| PhySizeCantBeDetected | 85 | Whether the physical size of the archive cannot be detected. |
+| ZerosTailIsAllowed | 86 | Whether a tail of zero bytes is allowed after the archive data. |
+| TailSize | 87 | The size of the data following the archive (tail). |
+| EmbeddedStubSize | 88 | The size of the executable stub embedded before the archive data. |
+| NtReparse | 89 | The NT reparse point data of the item. |
+| HardLink | 90 | The hard link target of the item. |
+| INode | 91 | The inode number of the item. |
+| StreamId | 92 | The identifier of the data stream of the item. |
+| ReadOnly | 93 | Whether the item is read-only. |
+| OutName | 94 | The suggested output name for the item. |
+| CopyLink | 95 | The copy link of the item. |
 
 ```cpp
 #include <bit7z/bitpropvariant.hpp>
