@@ -110,7 +110,7 @@ Works for **any** of the five bundles.
    | arm64 | `vcvarsamd64_arm64.bat` |
 
    ```bat
-   %comspec% /k "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+   %comspec% /k "%PROGRAMFILES%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
    ```
 
 2. Build the bundle you chose:
