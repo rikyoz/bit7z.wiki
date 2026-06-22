@@ -111,7 +111,7 @@ Works for **any** of the five bundles.
 
    For example:
    ```bat
-   %comspec% /k "%vcinstalldir%\Auxiliary\Build\vcvars64.bat"
+   %comspec% /k "%programfiles%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
    ```
 
 2. Build the bundle you chose:
