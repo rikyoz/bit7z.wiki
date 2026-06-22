@@ -66,7 +66,8 @@ cd CPP/7zip/Bundles/Format7zF && make -j -f makefile.gcc CC=gcc CXX=g++ # or min
 cd CPP/7zip/Bundles/Format7zF && make -j -f makefile.gcc
 
 # Cross-compile for Windows from Linux; produces _o/7z.dll
-cd CPP/7zip/Bundles/Format7zF && CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ RC=x86_64-w64-mingw32-windres \
+cd CPP/7zip/Bundles/Format7zF && \
+CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ RC=x86_64-w64-mingw32-windres \
 make -j -f makefile.gcc IS_MINGW=1
 ```
 
