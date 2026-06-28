@@ -4,8 +4,8 @@
 
 + **Operating System:** Windows, Linux, macOS.
 + **Compiler:** MSVC 2015 or later, MinGW v6.4 or later, GCC v4.9 or later, Clang 3.5 or later.
-+ **Build Automation:** CMake v3.11 or later
-+ **Third-party libraries:** 7-zip's source code (any version, e.g. v23.01)
++ **Build Automation:** CMake v3.14 or later
++ **Third-party libraries:** 7-zip's source code (any version, e.g. v26.01)
 
 > [!NOTE]
 >
